@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-03T03:25:00Z",
+  "last_updated_utc": "2026-12-03T04:46:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4087,6 +4087,29 @@
       "universal_brick_compliant": true,
       "privacy_boundary": "STRICT_ZERO_PII",
       "last_audited_utc": "2026-11-28T04:02:00Z"
+    },
+    "ID_YOUTUBE_ANALYTICS": {
+      "name": "YouTube_Analytics_Engine",
+      "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
+      "status": "standalone_ready",
+      "domain_pillar": "P4_Creative_Brand / P2_Wealth",
+      "relay_status": "STANDALONE_OUTSIDE_HUB_FOR_OAUTH_TEST",
+      "live_tabs": [
+        "\ud83d\udcca YT_EXECUTIVE_HUD",
+        "\ud83e\uddee METRICS_ENGINE",
+        "\ud83c\udf31 GROWTH_LEDGER",
+        "\ud83d\udce5 RAW_CHANNEL_DAILY",
+        "\ud83d\udce5 RAW_VIDEO_SNAPSHOT",
+        "\ud83d\udce5 RAW_TRAFFIC_WEEKLY",
+        "LOOKER_YOUTUBE",
+        "\u2699\ufe0f CHANNEL_REGISTRY",
+        "\ud83c\udf9b\ufe0f PARAM_CONFIG_HUB",
+        "\ud83e\udde9 MODULE_META",
+        "\ud83d\udce1 CONTEXT_IN",
+        "\ud83d\udce4 SIGNALS_OUT"
+      ],
+      "looker_export_tab": "LOOKER_YOUTUBE",
+      "privacy_boundary": "STRICT_ZERO_PII"
     }
   },
   "unmapped_discovered": [

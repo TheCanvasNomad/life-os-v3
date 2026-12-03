@@ -1,0 +1,395 @@
+/**
+ * ============================================================================
+ * LIFE OS v3.0 — TWO-TIER QUOTA-SAFE YOUTUBE DATA & ANALYTICS API SYNC
+ * Module: youtube_analytics_brick/gas_modules/yt_api_sync.gs
+ * ============================================================================
+ * Scales cleanly to 1,600+ videos without hitting Apps Script's 6-min timeout:
+ *   - Tier 1 (Channel Daily Upsert): 3-day rolling lookback (today-3..today-1)
+ *     auto-healing YouTube's 48h analytics lag; Monetized_Flag guards revenue/CPM.
+ *   - Tier 2 (Video Snapshot Two-Pass):
+ *       Pass A: playlistItems.list (uploads playlist) + batched videos.list
+ *               (1 quota unit per 50 videos; NEVER search.list!).
+ *       Pass B: YouTube Analytics API v2 top 50 videos by views (maxResults=50)
+ *               for engagedViews, watch minutes, subs, cards & end-screens.
+ *   - Weekly Traffic Sources: insightTrafficSourceType dimensional upsert.
+ * ============================================================================
+ */
+
+/**
+ * Executes an authenticated GET request against YouTube Data or Analytics APIs.
+ *
+ * @param {string} url
+ * @param {string} accessToken
+ * @return {Object} Parsed JSON response
+ */
+function ytApiGet_(url, accessToken) {
+  const resp = UrlFetchApp.fetch(url, {
+    method: 'get',
+    headers: { Authorization: 'Bearer ' + accessToken },
+    muteHttpExceptions: true
+  });
+  const code = resp.getResponseCode();
+  const text = resp.getContentText() || '{}';
+  if (code < 200 || code >= 300) {
+    throw new Error('YouTube API HTTP ' + code + ' on ' + url.split('?')[0] + ': ' + text);
+  }
+  return JSON.parse(text);
+}
+
+/**
+ * Builds the Analytics API v2 metrics list respecting Monetized_Flag so
+ * unmonetized channels never trigger a 403 Forbidden error.
+ *
+ * @param {boolean} monetizedFlag
+ * @param {boolean} forVideoPass
+ * @return {Array<string>}
+ */
+function buildAnalyticsMetricsList_(monetizedFlag, forVideoPass) {
+  if (forVideoPass) {
+    const base = [
+      'views', 'engagedViews', 'estimatedMinutesWatched', 'subscribersGained',
+      'cardClicks', 'cardImpressions', 'endScreenClicks', 'endScreenImpressions'
+    ];
+    if (monetizedFlag) base.push('estimatedRevenue');
+    return base;
+  }
+
+  const base = [
+    'views', 'engagedViews', 'estimatedMinutesWatched', 'likes',
+    'comments', 'shares', 'subscribersGained', 'subscribersLost'
+  ];
+  if (monetizedFlag) {
+    base.push('estimatedRevenue', 'adRevenue', 'monetizedPlaybacks', 'cpm');
+  }
+  return base;
+}
+
+/**
+ * Runs full Two-Tier sync across all authorized channels in ⚙️ CHANNEL_REGISTRY.
+ *
+ * @param {GoogleAppsScript.Spreadsheet.Spreadsheet} ss
+ * @return {{channelsSynced: number, dailyRows: number, videosIndexed: number}}
+ */
+function syncAllRegisteredYouTubeChannels_(ss) {
+  const params = readParamConfig_(ss);
+  const channels = readChannelRegistry_(ss);
+  const props = PropertiesService.getScriptProperties();
+
+  const dailySheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_DAILY);
+  const videoSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_VIDEOS);
+  const trafficSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_TRAFFIC);
+
+  let channelsSynced = 0;
+  let totalDailyRows = 0;
+  let totalVideosIndexed = 0;
+
+  for (let i = 0; i < channels.length; i++) {
+    const ch = channels[i];
+    if (!props.getProperty(ch.oauthPropKey)) {
+      Logger.log('Skipping unauthorized channel: ' + ch.channelKey);
+      continue;
+    }
+
+    try {
+      const token = getAccessTokenForChannel(ch.channelKey, ch.oauthPropKey);
+      const chInfo = fetchAuthorizedChannelInfo_(token);
+      const channelId = chInfo.channelId || ch.channelId;
+      const uploadsPlaylistId = chInfo.uploadsPlaylistId;
+
+      // Pass A + Pass B Video Snapshot (returns publish counts by date for Daily Spine!)
+      const videoResult = syncVideoSnapshotTwoPass_(
+        ch, token, uploadsPlaylistId, params, videoSheet
+      );
+      totalVideosIndexed += videoResult.videoCount;
+
+      // Tier 1: Channel Daily 3-day rolling lookback upsert (today-lookback..today-1)
+      const dailyCount = syncChannelDailyMetrics_(
+        ch, token, params, videoResult.publishedByDate, dailySheet
+      );
+      totalDailyRows += dailyCount;
+
+      // Weekly Traffic Sources rollup
+      syncTrafficSourcesWeekly_(ch, token, trafficSheet);
+
+      updateChannelRegistryStatus_(ss, ch.rowNumber, channelId, 'SYNCED_OK');
+      channelsSynced++;
+
+      // Zero-PII Calendar Milestone Check (subscriber milestones + Momentum >= 1.50)
+      checkAndLogYouTubeMilestones_(ss, ch, chInfo.subscriberCount);
+    } catch (err) {
+      Logger.log('Sync error for ' + ch.channelKey + ': ' + err.message);
+      updateChannelRegistryStatus_(ss, ch.rowNumber, ch.channelId, 'ERROR: ' + String(err.message).slice(0, 60));
+    }
+  }
+
+  return {
+    channelsSynced: channelsSynced,
+    dailyRows: totalDailyRows,
+    videosIndexed: totalVideosIndexed
+  };
+}
+
+/**
+ * Fetches authorized channel's ID, uploads playlist ID, and lifetime subscriber count
+ * (1 quota unit via channels.list).
+ *
+ * @param {string} accessToken
+ * @return {{channelId: string, uploadsPlaylistId: string, subscriberCount: number}}
+ */
+function fetchAuthorizedChannelInfo_(accessToken) {
+  const url = 'https://www.googleapis.com/youtube/v3/channels?part=contentDetails,statistics&mine=true';
+  const data = ytApiGet_(url, accessToken);
+  if (!data.items || data.items.length === 0) {
+    throw new Error('No YouTube channel returned for authorized OAuth token.');
+  }
+  const item = data.items[0];
+  return {
+    channelId: item.id || '',
+    uploadsPlaylistId: item.contentDetails && item.contentDetails.relatedPlaylists
+      ? item.contentDetails.relatedPlaylists.uploads
+      : '',
+    subscriberCount: Number((item.statistics && item.statistics.subscriberCount) || 0)
+  };
+}
+
+/**
+ * TIER 1: Channel Daily Upsert (today - Upsert_Lookback_Days through today - 1).
+ * Auto-heals YouTube's 48-hour reporting lag.
+ *
+ * @param {Object} ch
+ * @param {string} accessToken
+ * @param {Object} params
+ * @param {Object<string, number>} publishedByDate
+ * @param {GoogleAppsScript.Spreadsheet.Sheet} dailySheet
+ * @return {number} Number of daily rows upserted
+ */
+function syncChannelDailyMetrics_(ch, accessToken, params, publishedByDate, dailySheet) {
+  const lookback = Math.max(3, Number(params.Upsert_Lookback_Days) || 3);
+  const startDate = formatUtcDateOffset_(-lookback);
+  const endDate = formatUtcDateOffset_(-1);
+  const metrics = buildAnalyticsMetricsList_(ch.monetizedFlag, false);
+
+  const url =
+    'https://youtubeanalytics.googleapis.com/v2/reports' +
+    '?ids=channel==MINE' +
+    '&startDate=' + startDate +
+    '&endDate=' + endDate +
+    '&metrics=' + encodeURIComponent(metrics.join(',')) +
+    '&dimensions=day' +
+    '&sort=day';
+
+  const data = ytApiGet_(url, accessToken);
+  const colNames = (data.columnHeaders || []).map(function (h) { return h.name; });
+  const rows = data.rows || [];
+  const incoming = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const rowMap = {};
+    for (let c = 0; c < colNames.length; c++) {
+      rowMap[colNames[c]] = rows[i][c];
+    }
+    const dayStr = String(rowMap.day || '');
+    if (!dayStr) continue;
+    const compKey = ch.channelKey + '|' + dayStr;
+
+    incoming.push([
+      compKey,
+      dayStr,
+      ch.channelKey,
+      Number(rowMap.views || 0),
+      Number(rowMap.engagedViews || 0),
+      Number(rowMap.estimatedMinutesWatched || 0),
+      Number(rowMap.likes || 0),
+      Number(rowMap.comments || 0),
+      Number(rowMap.shares || 0),
+      Number(rowMap.subscribersGained || 0),
+      Number(rowMap.subscribersLost || 0),
+      Number(publishedByDate[dayStr] || 0),
+      ch.monetizedFlag ? Number(rowMap.estimatedRevenue || 0) : '',
+      ch.monetizedFlag ? Number(rowMap.adRevenue || 0) : '',
+      ch.monetizedFlag ? Number(rowMap.monetizedPlaybacks || 0) : '',
+      '' // Ad_Impressions populated if ad-impressions metric added
+    ]);
+  }
+
+  upsertByCompositeKey_(dailySheet, incoming, 16, true);
+  return incoming.length;
+}
+
+/**
+ * TIER 2: Video Snapshot Two-Pass Quota-Safe Sync (scales to 1,600+ videos).
+ *   Pass A: playlistItems.list + batched videos.list (50 IDs/call = 1 unit/50 vids).
+ *   Pass B: YouTube Analytics API v2 top N videos by views (maxResults=50).
+ *
+ * @param {Object} ch
+ * @param {string} accessToken
+ * @param {string} uploadsPlaylistId
+ * @param {Object} params
+ * @param {GoogleAppsScript.Spreadsheet.Sheet} videoSheet
+ * @return {{videoCount: number, publishedByDate: Object<string, number>}}
+ */
+function syncVideoSnapshotTwoPass_(ch, accessToken, uploadsPlaylistId, params, videoSheet) {
+  const shortMaxSec = Number(params.Short_Max_Duration_Sec) || 180;
+  const topLimit = Math.min(200, Math.max(10, Number(params.Analytics_Top_Videos_Limit) || 50));
+  const publishedByDate = {};
+  const videoIds = [];
+
+  // PASS A.1: Paginate uploads playlist (1 quota unit per 50 items; NEVER search.list)
+  if (uploadsPlaylistId) {
+    let pageToken = '';
+    do {
+      const url =
+        'https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50' +
+        '&playlistId=' + encodeURIComponent(uploadsPlaylistId) +
+        (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+      const resp = ytApiGet_(url, accessToken);
+      const items = resp.items || [];
+      for (let i = 0; i < items.length; i++) {
+        const vid = items[i].contentDetails && items[i].contentDetails.videoId;
+        if (vid) videoIds.push(vid);
+      }
+      pageToken = resp.nextPageToken || '';
+    } while (pageToken);
+  }
+
+  // PASS A.2: Batched videos.list (50 IDs per call = 1 quota unit per 50 videos)
+  const catalogById = {};
+  const nowUtc = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC';
+  for (let start = 0; start < videoIds.length; start += 50) {
+    const batch = videoIds.slice(start, start + 50);
+    const url =
+      'https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics' +
+      '&id=' + encodeURIComponent(batch.join(','));
+    const resp = ytApiGet_(url, accessToken);
+    const items = resp.items || [];
+
+    for (let i = 0; i < items.length; i++) {
+      const v = items[i];
+      const vid = v.id;
+      const snip = v.snippet || {};
+      const stat = v.statistics || {};
+      const durSec = parseIsoDurationToSeconds_(v.contentDetails && v.contentDetails.duration);
+      const pubAt = String(snip.publishedAt || '');
+      const pubDate = pubAt.slice(0, 10);
+      if (pubDate) {
+        publishedByDate[pubDate] = (publishedByDate[pubDate] || 0) + 1;
+      }
+
+      catalogById[vid] = {
+        videoId: vid,
+        channelKey: ch.channelKey,
+        title: String(snip.title || '').slice(0, 140),
+        publishedAt: pubDate,
+        durationSec: durSec,
+        formatType: classifyVideoFormat_(durSec, shortMaxSec),
+        views: Number(stat.viewCount || 0),
+        engagedViews: '',
+        watchMinutes: '',
+        likes: Number(stat.likeCount || 0),
+        comments: Number(stat.commentCount || 0),
+        shares: '',
+        subsGained: '',
+        cardClicks: '',
+        cardImpressions: '',
+        endScreenClicks: '',
+        endScreenImpressions: '',
+        estimatedRevenue: '',
+        lastUpdated: nowUtc
+      };
+    }
+  }
+
+  // PASS B: YouTube Analytics API v2 top N videos by views (avoids 6-min timeout)
+  const metrics = buildAnalyticsMetricsList_(ch.monetizedFlag, true);
+  const startDate = '2015-01-01';
+  const endDate = formatUtcDateOffset_(-1);
+  try {
+    const url =
+      'https://youtubeanalytics.googleapis.com/v2/reports' +
+      '?ids=channel==MINE' +
+      '&startDate=' + startDate +
+      '&endDate=' + endDate +
+      '&metrics=' + encodeURIComponent(metrics.join(',')) +
+      '&dimensions=video' +
+      '&sort=-views' +
+      '&maxResults=' + topLimit;
+
+    const aData = ytApiGet_(url, accessToken);
+    const colNames = (aData.columnHeaders || []).map(function (h) { return h.name; });
+    const aRows = aData.rows || [];
+
+    for (let i = 0; i < aRows.length; i++) {
+      const m = {};
+      for (let c = 0; c < colNames.length; c++) m[colNames[c]] = aRows[i][c];
+      const vid = String(m.video || '');
+      if (!vid || !catalogById[vid]) continue;
+
+      const rec = catalogById[vid];
+      rec.engagedViews = Number(m.engagedViews || 0);
+      rec.watchMinutes = Number(m.estimatedMinutesWatched || 0);
+      rec.subsGained = Number(m.subscribersGained || 0);
+      rec.cardClicks = Number(m.cardClicks || 0);
+      rec.cardImpressions = Number(m.cardImpressions || 0);
+      rec.endScreenClicks = Number(m.endScreenClicks || 0);
+      rec.endScreenImpressions = Number(m.endScreenImpressions || 0);
+      if (ch.monetizedFlag && m.estimatedRevenue !== undefined) {
+        rec.estimatedRevenue = Number(m.estimatedRevenue || 0);
+      }
+    }
+  } catch (err) {
+    Logger.log('Pass B top-video analytics skipped for ' + ch.channelKey + ': ' + err.message);
+  }
+
+  // Upsert atomic rows into 📥 RAW_VIDEO_SNAPSHOT (preserves other channels' videos)
+  const incoming = Object.keys(catalogById).map(function (vid) {
+    const r = catalogById[vid];
+    return [
+      r.videoId, r.channelKey, r.title, r.publishedAt, r.durationSec,
+      r.formatType, r.views, r.engagedViews, r.watchMinutes,
+      r.likes, r.comments, r.shares, r.subsGained,
+      r.cardClicks, r.cardImpressions, r.endScreenClicks, r.endScreenImpressions,
+      r.estimatedRevenue, r.lastUpdated
+    ];
+  });
+
+  upsertByCompositeKey_(videoSheet, incoming, 19, false);
+  return { videoCount: incoming.length, publishedByDate: publishedByDate };
+}
+
+/**
+ * Weekly Traffic Source breakdown upsert into 📥 RAW_TRAFFIC_WEEKLY (last 7 days).
+ *
+ * @param {Object} ch
+ * @param {string} accessToken
+ * @param {GoogleAppsScript.Spreadsheet.Sheet} trafficSheet
+ */
+function syncTrafficSourcesWeekly_(ch, accessToken, trafficSheet) {
+  const startDate = formatUtcDateOffset_(-7);
+  const endDate = formatUtcDateOffset_(-1);
+  const url =
+    'https://youtubeanalytics.googleapis.com/v2/reports' +
+    '?ids=channel==MINE' +
+    '&startDate=' + startDate +
+    '&endDate=' + endDate +
+    '&metrics=' + encodeURIComponent('views,engagedViews,estimatedMinutesWatched') +
+    '&dimensions=insightTrafficSourceType' +
+    '&sort=-views';
+
+  const data = ytApiGet_(url, accessToken);
+  const rows = data.rows || [];
+  const incoming = [];
+  for (let i = 0; i < rows.length; i++) {
+    const source = String(rows[i][0] || '').trim();
+    if (!source) continue;
+    incoming.push([
+      ch.channelKey + '|' + startDate + '|' + source,
+      startDate,
+      ch.channelKey,
+      source,
+      Number(rows[i][1] || 0),
+      Number(rows[i][2] || 0),
+      Number(rows[i][3] || 0)
+    ]);
+  }
+  upsertByCompositeKey_(trafficSheet, incoming, 7, true);
+}

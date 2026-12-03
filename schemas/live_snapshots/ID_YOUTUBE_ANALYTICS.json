@@ -1,0 +1,30 @@
+{
+  "registry_key": "ID_YOUTUBE_ANALYTICS",
+  "name": "YouTube_Analytics_Engine",
+  "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
+  "audited_utc": "2026-12-03T04:46:00Z",
+  "relay_status": "STANDALONE_MODE",
+  "privacy_boundary": "STRICT_ZERO_PII",
+  "tab_count": 12,
+  "live_tabs": [
+    "\ud83d\udcca YT_EXECUTIVE_HUD",
+    "\ud83e\uddee METRICS_ENGINE",
+    "\ud83c\udf31 GROWTH_LEDGER",
+    "\ud83d\udce5 RAW_CHANNEL_DAILY",
+    "\ud83d\udce5 RAW_VIDEO_SNAPSHOT",
+    "\ud83d\udce5 RAW_TRAFFIC_WEEKLY",
+    "LOOKER_YOUTUBE",
+    "\u2699\ufe0f CHANNEL_REGISTRY",
+    "\ud83c\udf9b\ufe0f PARAM_CONFIG_HUB",
+    "\ud83e\udde9 MODULE_META",
+    "\ud83d\udce1 CONTEXT_IN",
+    "\ud83d\udce4 SIGNALS_OUT"
+  ],
+  "formula_errors": 0,
+  "total_merges": 0,
+  "hide_gridlines_all": true,
+  "channels_seeded": [
+    "CANVAS_NOMAD",
+    "GILDED_AI"
+  ]
+}
