@@ -16,8 +16,9 @@ function onOpen() {
     .addItem('⏪ Backfill Day-1 Historical Data', 'backfillHistoricalYouTubeData')
     .addItem('4. Install Daily 4:00 AM Trigger', 'installDailyYouTubeTrigger')
     .addSeparator()
+    .addItem('📈 Build Exports Dashboard', 'buildYouTubeExportsDashboard')
     .addItem('🔍 Check OAuth & Sync Status', 'showYouTubeEngineStatus')
-    .addItem('🩺 Audit All 16 Tabs for Formula Errors', 'auditAndEnhanceYouTubeEngine')
+    .addItem('🩺 Audit All Tabs for Formula Errors', 'auditAndEnhanceYouTubeEngine')
     .addToUi();
 }
 

@@ -2,11 +2,11 @@
   "registry_key": "ID_YOUTUBE_ANALYTICS",
   "name": "YouTube_Analytics_Engine",
   "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
-  "audited_utc": "2026-12-03T07:22:00Z",
-  "version": "1.4.0",
+  "audited_utc": "2026-12-03T21:47:00Z",
+  "version": "1.5.0",
   "relay_status": "STANDALONE_MODE",
   "privacy_boundary": "STRICT_ZERO_PII",
-  "tab_count": 17,
+  "tab_count": 28,
   "live_tabs": [
     "\ud83d\udcca YT_EXECUTIVE_HUD",
     "\ud83e\udded HUD_CANVAS_NOMAD",
@@ -24,7 +24,18 @@
     "\ud83e\udde9 MODULE_META",
     "\ud83d\udce1 CONTEXT_IN",
     "\ud83d\udce4 SIGNALS_OUT",
-    "\ud83d\udce5 RAW_VIDEO_METADATA"
+    "\ud83d\udce5 RAW_VIDEO_METADATA",
+    "\ud83d\udcc2 EXPORT_HISTORICAL_TOP500",
+    "\ud83d\udcc2 EXPORT_RECENT_28D_WINDOW",
+    "\ud83d\udcc2 EXPORT_DAILY_ARCHIVE",
+    "\ud83d\udcc2 EXPORT_STUDIO_AUDIT_HUD",
+    "\ud83d\udcc8 EXPORTS_DASHBOARD",
+    "\ud83d\uddd3\ufe0f EXPORT_MONTHLY_TRENDS",
+    "\ud83c\udfac EXPORT_UNIFIED_VIDEOS",
+    "\ud83d\udcdc EXPORT_HIST_TOP500",
+    "\u26a1 EXPORT_RECENT_2025",
+    "\ud83d\udcda EXPORT_MASTER_1512",
+    "\u23f1\ufe0f EXPORT_DAILY_1219"
   ],
   "signals_count": 11,
   "looker_rows": 27,
@@ -64,5 +75,14 @@
       "sf_views_90d": 0,
       "catalog_views": 3197
     }
+  },
+  "exports_dashboard_tab": "\ud83d\udcc8 EXPORTS_DASHBOARD",
+  "exports_tabs_loaded": {
+    "EXPORT_MASTER_1512": 1512,
+    "EXPORT_DAILY_1219": 1219,
+    "EXPORT_UNIFIED_VIDEOS": 832,
+    "EXPORT_HIST_TOP500": 500,
+    "EXPORT_RECENT_2025": 500,
+    "EXPORT_MONTHLY_TRENDS": 41
   }
 }

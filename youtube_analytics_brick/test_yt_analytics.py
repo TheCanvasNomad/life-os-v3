@@ -289,21 +289,43 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         funcs = re.findall(r"^function\s+([A-Za-z0-9_]+)\s*\(", txt, re.M)
         self.assertEqual(len(funcs), len(set(funcs)), f"Duplicate functions in bundle: {funcs}")
 
-        # Required entrypoints present (incl. Day-1 backfill menu & auditAndEnhanceYouTubeEngine)
+        # Required entrypoints present (incl. Day-1 backfill, Exports Dashboard & auditAndEnhanceYouTubeEngine)
         for req_fn in (
             "onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel",
             "runManualYouTubeSync", "installDailyYouTubeTrigger", "syncAllChannelPlaylists",
             "syncChannelDailyFormatSplit_", "backfillHistoricalYouTubeData",
             "backfillHistoricalYouTubeDaily", "auditAndEnhanceYouTubeEngine",
+            "buildYouTubeExportsDashboard", "ingestYouTubeExportPayload",
         ):
             self.assertIn(req_fn, funcs)
         self.assertIn("⏪ Backfill Day-1 Historical Data", txt)
+        self.assertIn("📈 Build Exports Dashboard", txt)
 
         # Never uses search.list (100 quota units/call)
         self.assertNotIn("youtube/v3/search", txt)
         # Zero hardcoded OAuth client secrets or refresh tokens
         self.assertNotRegex(txt, r"GOCSPX-[A-Za-z0-9_-]+")
         self.assertNotRegex(txt, r"1//[0-9A-Za-z_-]{20,}")
+
+    def test_youtube_exports_helpers(self):
+        from ingest_youtube_exports import (
+            classify_export_format,
+            format_seconds_label,
+            infer_topic_cluster,
+            parse_clock_duration,
+        )
+        self.assertEqual(parse_clock_duration("0:09"), 9)
+        self.assertEqual(parse_clock_duration("3:28"), 208)
+        self.assertEqual(parse_clock_duration("29:31:00"), 1771)
+        self.assertEqual(parse_clock_duration("1:02:15"), 3735)
+        self.assertEqual(parse_clock_duration("Invalid input format"), 0)
+        self.assertEqual(format_seconds_label(1771), "29m 31s")
+        self.assertEqual(format_seconds_label(9), "9s")
+        self.assertEqual(classify_export_format(9), ("Short_Form", "Classic_Short (<=60s)"))
+        self.assertEqual(classify_export_format(120), ("Short_Form", "Extended_Short (61-180s)"))
+        self.assertEqual(classify_export_format(208), ("Long_Form", "Long_Form (>180s)"))
+        self.assertEqual(infer_topic_cluster("🇵🇭 Jose Rizal Old Gravesite in Paco Park"), "Philippines")
+        self.assertEqual(infer_topic_cluster("Exploring Pattaya's LK Metro Alley"), "Thailand")
 
 
 if __name__ == "__main__":
