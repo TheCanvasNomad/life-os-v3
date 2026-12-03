@@ -289,17 +289,22 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         funcs = re.findall(r"^function\s+([A-Za-z0-9_]+)\s*\(", txt, re.M)
         self.assertEqual(len(funcs), len(set(funcs)), f"Duplicate functions in bundle: {funcs}")
 
-        # Required entrypoints present (incl. Day-1 backfill, Exports Dashboard & auditAndEnhanceYouTubeEngine)
+        # Required entrypoints present (incl. Day-1 backfill, Sparkline Consolidation & unified metadata sync)
         for req_fn in (
             "onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel",
             "runManualYouTubeSync", "installDailyYouTubeTrigger", "syncAllChannelPlaylists",
-            "syncChannelDailyFormatSplit_", "backfillHistoricalYouTubeData",
-            "backfillHistoricalYouTubeDaily", "auditAndEnhanceYouTubeEngine",
-            "buildYouTubeExportsDashboard", "ingestYouTubeExportPayload",
+            "syncChannelDailyFormatSplit_", "syncChannelVideoMetadata_",
+            "backfillHistoricalYouTubeData", "backfillHistoricalYouTubeDaily",
+            "auditAndEnhanceYouTubeEngine", "consolidateAndUpgradeToSparklines",
         ):
             self.assertIn(req_fn, funcs)
         self.assertIn("⏪ Backfill Day-1 Historical Data", txt)
-        self.assertIn("📈 Build Exports Dashboard", txt)
+        self.assertIn("✨ Consolidate & Sparkline Upgrade", txt)
+        self.assertEqual(len(RAW_VIDEO_SNAPSHOT_HEADERS), 25)
+        self.assertEqual(
+            RAW_VIDEO_SNAPSHOT_HEADERS[19:25],
+            ["Category_ID", "Privacy_Status", "Default_Language", "Tags", "Description_Snippet", "Thumbnail_High_URL"],
+        )
 
         # Never uses search.list (100 quota units/call)
         self.assertNotIn("youtube/v3/search", txt)

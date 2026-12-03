@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-03T21:47:00Z",
+  "last_updated_utc": "2026-12-03T22:00:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4099,7 +4099,6 @@
         "\ud83e\udded HUD_CANVAS_NOMAD",
         "\ud83e\udd16 HUD_GILDED_AI",
         "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
-        "\ud83d\udcc8 EXPORTS_DASHBOARD",
         "LOOKER_YOUTUBE",
         "\ud83d\udce4 SIGNALS_OUT"
       ],
@@ -4122,12 +4121,10 @@
         "\ud83e\udde9 MODULE_META",
         "\ud83d\udce1 CONTEXT_IN",
         "\ud83d\udce4 SIGNALS_OUT",
-        "\ud83d\udce5 RAW_VIDEO_METADATA",
-        "\ud83d\udcc2 EXPORT_HISTORICAL_TOP500",
-        "\ud83d\udcc2 EXPORT_RECENT_28D_WINDOW",
-        "\ud83d\udcc2 EXPORT_DAILY_ARCHIVE",
-        "\ud83d\udcc2 EXPORT_STUDIO_AUDIT_HUD",
-        "\ud83d\udcc8 EXPORTS_DASHBOARD",
+        "\ud83d\udce5 RAW_AUDIENCE_BREAKDOWN",
+        "\ud83e\udded AUDIENCE_&_DEVICE_HUB",
+        "\ud83d\udea6 TRAFFIC_&_FUNNEL_AUDIT",
+        "\ud83d\udd25 FIIRE_&_SEAS_WORKBENCH",
         "\ud83d\uddd3\ufe0f EXPORT_MONTHLY_TRENDS",
         "\ud83c\udfac EXPORT_UNIFIED_VIDEOS",
         "\ud83d\udcdc EXPORT_HIST_TOP500",
@@ -4135,9 +4132,9 @@
         "\ud83d\udcda EXPORT_MASTER_1512",
         "\u23f1\ufe0f EXPORT_DAILY_1219"
       ],
-      "tab_count": 28,
-      "last_snapshot_utc": "2026-12-03T21:47:00Z",
-      "last_audited_utc": "2026-12-03T21:47:00Z"
+      "tab_count": 26,
+      "last_snapshot_utc": "2026-12-03T22:00:00Z",
+      "last_audited_utc": "2026-12-03T22:00:00Z"
     }
   },
   "unmapped_discovered": [

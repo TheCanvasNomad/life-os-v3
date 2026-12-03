@@ -76,6 +76,8 @@ RAW_VIDEO_SNAPSHOT_HEADERS = [
     "Lifetime_Watch_Minutes", "Likes", "Comments", "Shares", "Subs_Gained",
     "Card_Clicks", "Card_Impressions", "End_Screen_Clicks",
     "End_Screen_Impressions", "Estimated_Revenue", "Last_Updated_UTC",
+    "Category_ID", "Privacy_Status", "Default_Language",
+    "Tags", "Description_Snippet", "Thumbnail_High_URL",
 ]
 
 RAW_TRAFFIC_WEEKLY_HEADERS = [

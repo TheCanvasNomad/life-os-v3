@@ -2,11 +2,11 @@
   "registry_key": "ID_YOUTUBE_ANALYTICS",
   "name": "YouTube_Analytics_Engine",
   "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
-  "audited_utc": "2026-12-03T21:47:00Z",
-  "version": "1.5.0",
+  "audited_utc": "2026-12-03T22:00:00Z",
+  "version": "1.6.0",
   "relay_status": "STANDALONE_MODE",
   "privacy_boundary": "STRICT_ZERO_PII",
-  "tab_count": 28,
+  "tab_count": 26,
   "live_tabs": [
     "\ud83d\udcca YT_EXECUTIVE_HUD",
     "\ud83e\udded HUD_CANVAS_NOMAD",
@@ -24,12 +24,10 @@
     "\ud83e\udde9 MODULE_META",
     "\ud83d\udce1 CONTEXT_IN",
     "\ud83d\udce4 SIGNALS_OUT",
-    "\ud83d\udce5 RAW_VIDEO_METADATA",
-    "\ud83d\udcc2 EXPORT_HISTORICAL_TOP500",
-    "\ud83d\udcc2 EXPORT_RECENT_28D_WINDOW",
-    "\ud83d\udcc2 EXPORT_DAILY_ARCHIVE",
-    "\ud83d\udcc2 EXPORT_STUDIO_AUDIT_HUD",
-    "\ud83d\udcc8 EXPORTS_DASHBOARD",
+    "\ud83d\udce5 RAW_AUDIENCE_BREAKDOWN",
+    "\ud83e\udded AUDIENCE_&_DEVICE_HUB",
+    "\ud83d\udea6 TRAFFIC_&_FUNNEL_AUDIT",
+    "\ud83d\udd25 FIIRE_&_SEAS_WORKBENCH",
     "\ud83d\uddd3\ufe0f EXPORT_MONTHLY_TRENDS",
     "\ud83c\udfac EXPORT_UNIFIED_VIDEOS",
     "\ud83d\udcdc EXPORT_HIST_TOP500",
@@ -48,7 +46,7 @@
   "hud_leaderboards_separated": true,
   "engine_capacity_rows": 3000,
   "backfilled_daily_rows_live": 2495,
-  "embedded_charts_total": 11,
+  "embedded_charts_total": 0,
   "hud_horizons": 9,
   "raw_daily_format_split_cols": "Q:T (Long_Form_Views, Long_Form_Watch_Minutes, Short_Form_Views, Short_Form_Watch_Minutes)",
   "formula_errors": 0,
@@ -76,7 +74,6 @@
       "catalog_views": 3197
     }
   },
-  "exports_dashboard_tab": "\ud83d\udcc8 EXPORTS_DASHBOARD",
   "exports_tabs_loaded": {
     "EXPORT_MASTER_1512": 1512,
     "EXPORT_DAILY_1219": 1219,
@@ -84,5 +81,22 @@
     "EXPORT_HIST_TOP500": 500,
     "EXPORT_RECENT_2025": 500,
     "EXPORT_MONTHLY_TRENDS": 41
-  }
+  },
+  "inline_sparkline_tabs": [
+    "\ud83d\udcca YT_EXECUTIVE_HUD",
+    "\ud83e\udded HUD_CANVAS_NOMAD",
+    "\ud83e\udd16 HUD_GILDED_AI",
+    "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
+    "\ud83d\uddd3\ufe0f EXPORT_MONTHLY_TRENDS",
+    "\u23f1\ufe0f EXPORT_DAILY_1219"
+  ],
+  "raw_video_snapshot_cols": "A:Y (25 cols; Cols T:Y merged from deleted RAW_VIDEO_METADATA)",
+  "redundant_tabs_deleted": [
+    "\ud83d\udcc8 EXPORTS_DASHBOARD",
+    "\ud83d\udcc2 EXPORT_STUDIO_AUDIT_HUD",
+    "\ud83d\udcc2 EXPORT_HISTORICAL_TOP500",
+    "\ud83d\udcc2 EXPORT_RECENT_28D_WINDOW",
+    "\ud83d\udcc2 EXPORT_DAILY_ARCHIVE",
+    "\ud83d\udce5 RAW_VIDEO_METADATA"
+  ]
 }

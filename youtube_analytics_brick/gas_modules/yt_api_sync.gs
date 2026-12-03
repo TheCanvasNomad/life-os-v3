@@ -362,13 +362,13 @@ function syncVideoSnapshotTwoPass_(ch, accessToken, uploadsPlaylistId, params, v
     } while (pageToken);
   }
 
-  // PASS A.2: Batched videos.list (50 IDs per call = 1 quota unit per 50 videos)
+  // PASS A.2: Batched videos.list (50 IDs per call = 1 quota unit per 50 videos; includes Cols T:Y metadata!)
   const catalogById = {};
   const nowUtc = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC';
   for (let start = 0; start < videoIds.length; start += 50) {
     const batch = videoIds.slice(start, start + 50);
     const url =
-      'https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics' +
+      'https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics,status' +
       '&id=' + encodeURIComponent(batch.join(','));
     const resp = ytApiGet_(url, accessToken);
     const items = resp.items || [];
@@ -378,6 +378,11 @@ function syncVideoSnapshotTwoPass_(ch, accessToken, uploadsPlaylistId, params, v
       const vid = v.id;
       const snip = v.snippet || {};
       const stat = v.statistics || {};
+      const statusObj = v.status || {};
+      const thumbs = snip.thumbnails || {};
+      const thumbUrl = (thumbs.maxres && thumbs.maxres.url) ||
+        (thumbs.high && thumbs.high.url) ||
+        (thumbs.medium && thumbs.medium.url) || '';
       const durSec = parseIsoDurationToSeconds_(v.contentDetails && v.contentDetails.duration);
       const pubAt = String(snip.publishedAt || '');
       const pubDate = pubAt.slice(0, 10);
@@ -404,7 +409,13 @@ function syncVideoSnapshotTwoPass_(ch, accessToken, uploadsPlaylistId, params, v
         endScreenClicks: '',
         endScreenImpressions: '',
         estimatedRevenue: '',
-        lastUpdated: nowUtc
+        lastUpdated: nowUtc,
+        categoryId: String(snip.categoryId || ''),
+        privacyStatus: String(statusObj.privacyStatus || ''),
+        defaultLanguage: String(snip.defaultLanguage || snip.defaultAudioLanguage || ''),
+        tags: Array.isArray(snip.tags) ? snip.tags.join(', ').slice(0, 500) : '',
+        descriptionSnippet: String(snip.description || '').replace(/\s+/g, ' ').trim().slice(0, 200),
+        thumbnailHighUrl: thumbUrl
       };
     }
   }
@@ -450,7 +461,13 @@ function syncVideoSnapshotTwoPass_(ch, accessToken, uploadsPlaylistId, params, v
     Logger.log('Pass B top-video analytics skipped for ' + ch.channelKey + ': ' + err.message);
   }
 
-  // Upsert atomic rows into 📥 RAW_VIDEO_SNAPSHOT (preserves other channels' videos)
+  // Upsert atomic rows into 📥 RAW_VIDEO_SNAPSHOT (Cols A:Y — unified snapshot + metadata, NEVER creates RAW_VIDEO_METADATA!)
+  if (videoSheet) {
+    videoSheet.getRange('T1:Y1').setValues([[
+      'Category_ID', 'Privacy_Status', 'Default_Language',
+      'Tags', 'Description_Snippet', 'Thumbnail_High_URL'
+    ]]);
+  }
   const incoming = Object.keys(catalogById).map(function (vid) {
     const r = catalogById[vid];
     return [
@@ -458,12 +475,85 @@ function syncVideoSnapshotTwoPass_(ch, accessToken, uploadsPlaylistId, params, v
       r.formatType, r.views, r.engagedViews, r.watchMinutes,
       r.likes, r.comments, r.shares, r.subsGained,
       r.cardClicks, r.cardImpressions, r.endScreenClicks, r.endScreenImpressions,
-      r.estimatedRevenue, r.lastUpdated
+      r.estimatedRevenue, r.lastUpdated,
+      r.categoryId, r.privacyStatus, r.defaultLanguage,
+      r.tags, r.descriptionSnippet, r.thumbnailHighUrl
     ];
   });
 
-  upsertByCompositeKey_(videoSheet, incoming, 19, false);
+  upsertByCompositeKey_(videoSheet, incoming, 25, false);
   return { videoCount: incoming.length, publishedByDate: publishedByDate };
+}
+
+/**
+ * Syncs rich video metadata (Category_ID, Privacy_Status, Default_Language,
+ * Tags, Description_Snippet, Thumbnail_High_URL) directly into Cols T:Y of
+ * 📥 RAW_VIDEO_SNAPSHOT keyed by Video_ID (Col A) — never recreates a
+ * separate 📥 RAW_VIDEO_METADATA tab.
+ *
+ * @param {Object} ch Channel registry record
+ * @param {string} accessToken Bearer token
+ * @param {GoogleAppsScript.Spreadsheet.Sheet} videoSheet 📥 RAW_VIDEO_SNAPSHOT sheet
+ * @return {number} Number of video rows enriched in Cols T:Y
+ */
+function syncChannelVideoMetadata_(ch, accessToken, videoSheet) {
+  if (!videoSheet || videoSheet.getLastRow() < 2) return 0;
+
+  videoSheet.getRange('T1:Y1').setValues([[
+    'Category_ID', 'Privacy_Status', 'Default_Language',
+    'Tags', 'Description_Snippet', 'Thumbnail_High_URL'
+  ]]);
+
+  const numRows = videoSheet.getLastRow() - 1;
+  const idChanRows = videoSheet.getRange(2, 1, numRows, 2).getValues();
+  const existingTY = videoSheet.getRange(2, 20, numRows, 6).getValues();
+
+  const rowIdxByVid = {};
+  const channelVids = [];
+  for (let i = 0; i < idChanRows.length; i++) {
+    const vid = String(idChanRows[i][0] || '').trim();
+    const ck = String(idChanRows[i][1] || '').trim();
+    if (vid && ck === ch.channelKey) {
+      rowIdxByVid[vid] = i;
+      channelVids.push(vid);
+    }
+  }
+  if (channelVids.length === 0) return 0;
+
+  let enriched = 0;
+  for (let start = 0; start < channelVids.length; start += 50) {
+    const batch = channelVids.slice(start, start + 50);
+    const url =
+      'https://www.googleapis.com/youtube/v3/videos?part=snippet,status' +
+      '&id=' + encodeURIComponent(batch.join(','));
+    const resp = ytApiGet_(url, accessToken);
+    const items = resp.items || [];
+
+    for (let i = 0; i < items.length; i++) {
+      const v = items[i];
+      const idx = rowIdxByVid[v.id];
+      if (idx === undefined) continue;
+      const snip = v.snippet || {};
+      const statusObj = v.status || {};
+      const thumbs = snip.thumbnails || {};
+      const thumbUrl = (thumbs.maxres && thumbs.maxres.url) ||
+        (thumbs.high && thumbs.high.url) ||
+        (thumbs.medium && thumbs.medium.url) || '';
+
+      existingTY[idx] = [
+        String(snip.categoryId || ''),
+        String(statusObj.privacyStatus || ''),
+        String(snip.defaultLanguage || snip.defaultAudioLanguage || ''),
+        Array.isArray(snip.tags) ? snip.tags.join(', ').slice(0, 500) : '',
+        String(snip.description || '').replace(/\s+/g, ' ').trim().slice(0, 200),
+        thumbUrl
+      ];
+      enriched++;
+    }
+  }
+
+  videoSheet.getRange(2, 20, numRows, 6).setValues(existingTY);
+  return enriched;
 }
 
 /**
