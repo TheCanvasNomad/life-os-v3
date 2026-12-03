@@ -11,16 +11,19 @@
  */
 
 /**
- * Adds the ⚡ LifeOS Audit menu when LifeOS_Master_Bus opens.
+ * Adds the ⚡ LifeOS Audit & Tasks custom menu when LifeOS_Master_Bus opens.
  */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('⚡ LifeOS Audit')
-    .addItem('🔄 Run Calendar Audit Now', 'runLifeOSCalendarAudit')
-    .addItem('🌱 Seed Baseline Cursors (No Backfill)', 'seedLifeOSAuditBaselines')
+    .createMenu('⚡ LifeOS Audit & Tasks')
+    .addItem('🔄 Run Calendar Audit + Quests/Habits Sync Now', 'runLifeOSCalendarAudit')
+    .addItem('🧹 Cleanup: Purge Captain\'s Log + Align DISC/MoC + Fold Afformations', 'runFullTasksCleanupAndConsolidation')
+    .addItem('📜 Migrate "Today in History" -> Keep Almanac & Yearly 9am Reminders', 'migrateTodayInHistoryToAlmanacAndCalendar')
     .addSeparator()
+    .addItem('🏆 Sync Pillar 5 Quests & Habits Only', 'runTasksQuestsAndHabitsSync')
+    .addItem('🌱 Seed Baseline Cursors (No Backfill)', 'seedLifeOSAuditBaselines')
     .addItem('📍 Set Private Home Location', 'setDefaultHomeLocation')
-    .addItem('⏰ Install 15-Min Calendar Audit Trigger', 'setupTriggers')
+    .addItem('⏰ Install 15-Min Unified Audit & Tasks Trigger', 'setupTriggers')
     .addToUi();
 }
 
@@ -96,7 +99,14 @@ function runLifeOSCalendarAudit() {
     }
     const formEvents = syncFormSubmissionsToCalendar_(false);
     const changeEvents = syncSystemChangesToCalendar_(false);
-    Logger.log('Audit complete: ' + formEvents + ' form event(s), ' + changeEvents + ' system change(s) logged.');
+    // Run Two-Way Pillar 5 Quests & Habits sync when Google Tasks Advanced Service is enabled
+    let taskNote = 'Tasks service not enabled';
+    if (typeof Tasks !== 'undefined' && Tasks.Tasklists && typeof syncPillar5QuestsWithTasks === 'function') {
+      const qStats = syncPillar5QuestsWithTasks();
+      const hStats = syncCompletedHabitsToCalendarAndHub();
+      taskNote = 'Quests +' + qStats.spawned + '/done:' + qStats.completedFromTasks + ', Habits today:' + hStats.habitsToday;
+    }
+    Logger.log('Audit complete: ' + formEvents + ' form event(s), ' + changeEvents + ' system change(s) | ' + taskNote);
   } finally {
     lock.releaseLock();
   }
