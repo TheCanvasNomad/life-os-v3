@@ -1,8 +1,8 @@
 # LifeOS v3.0 — Apps Script & Trigger Readiness Manifest
 
-> **Audit Date:** `2026-11-26`  
+> **Audit Date:** `2026-12-03`  
 > **Scope:** Complete audit of all active modules in `schemas/workbook_registry.json`, `LifeOS_feed_hub!MODULE_REGISTRY`, `LifeOS_Master_Bus!WORKBOOK_DIRECTORY`, and the live Google Spreadsheets inside `LifeOS_v3_Control` (`1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J`).  
-> **Architectural Laws Enforced:** Law 1 (Layer-1 Raw Tabs Strictly Read-Only), Law 2 (Two-Pass Non-Circular Hub Routing), Law 7 (Strict Zero-PII / Zero-Private-Prose Boundary on `LOOKER_*` & `SIGNALS_OUT`), Concurrency Locking (`LockService.getScriptLock()`), and Idempotent One-Click `setupTriggers()` Installers.
+> **Architectural Laws Enforced:** Law 1 (Layer-1 Raw Tabs Strictly Read-Only), Law 2 (Modular `.gs` Source Architecture & Two-Pass Non-Circular Hub Routing), Law 7 (Strict Zero-PII / Zero-Private-Prose Boundary on `LOOKER_*`, `SIGNALS_OUT`, & Calendar Audit Logs), Concurrency Locking (`LockService.getScriptLock()`), and Idempotent One-Click `setupTriggers()` Installers.
 
 ---
 
@@ -10,13 +10,13 @@
 
 | Ecosystem Tier | Total Audited | `SCRIPT_REQUIRED` | `ZERO_SCRIPT_FORMULA_PURE` | Ready-to-Paste `.gs` Files |
 | :--- | :---: | :---: | :---: | :---: |
-| **Core Hubs & Character HUD** | 3 | **1** (`ID_FEED_HUB`) | **2** (`LifeOS_Master_Bus`, `ID_CHARACTER_HUD`) | `scripts/gas/ID_FEED_HUB.gs` |
+| **Core Hubs & Character HUD** | 3 | **2** (`ID_FEED_HUB`, `LifeOS_Master_Bus`) | **1** (`ID_CHARACTER_HUD`) | `ID_FEED_HUB.gs`, `ID_MASTER_BUS.gs` |
 | **Standalone Lego Bricks** | 27 | **11** | **16** | 11 files in `scripts/gas/` |
 | **Utilities & CRM/Biometric Engines** | 6 | **4** (`XP`, `BIO_CORE`, `Core_CRM`, `Contacts`) | **2** (`Purged_Vault`, `NotebookLM_Social`) | 4 files in `scripts/gas/` |
 | **The 7 Pillars (`Pillar 0–6`)** | 7 | **7** | **0** | 7 files in `scripts/gas/` |
 | **Legacy Bound Log (`ID_MASTER_LOG`)** | 1 | **0** | **1** *(superseded)* | None needed |
 | **Layer-1 `RAW_DATA_*` Silos** | 22 | **0** *(Law 1 Write-Only)* | **22** | None permitted (Law 1) |
-| **TOTAL ECOSYSTEM** | **66** | **23** | **43** | **23 verified `.gs` bundles** |
+| **TOTAL ECOSYSTEM** | **66** | **24** | **42** | **24 verified `.gs` bundles** |
 
 ### Key Takeaways
 - **43 workbooks (20 active bricks/hubs/vaults + 1 legacy log + 22 Layer-1 `RAW_DATA_*` silos) work 100% out-of-the-box with pure Google Sheets formulas**—zero Apps Script or triggers required.
@@ -37,13 +37,14 @@
 
 ---
 
-## 3. Master Script & Trigger Matrix — Part A: `SCRIPT_REQUIRED` (23 Workbooks)
+## 3. Master Script & Trigger Matrix — Part A: `SCRIPT_REQUIRED` (24 Workbooks)
 
 > Every workbook below has a dedicated, syntax-validated, copy-paste-ready `.gs` file at **`scripts/gas/<REGISTRY_KEY>.gs`** with a single **`setupTriggers()`** installer.
 
 | Brick / Workbook Name & Registry Key | Script Verdict | Current Script Status | Required Script Function(s) | Required Trigger Type & Cadence | Linked Form ID / External Scope Needed | Ready-to-Paste Script |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **🧠 LifeOS_feed_hub** (`ID_FEED_HUB`) | `SCRIPT_REQUIRED` *(Gates 3 & 4)* | `Script Present / Missing Trigger` *(upgraded from `src/hub/calendar_sync.gs`)* | `syncLifeOSCalendarAll`, `pullEventsToLog`, `pushQuestsToCalendar`, `runHubHeartbeatNudge`, `onOpen`, `setupTriggers` | `Time-driven: Every 15 min` (Cal) + `Every 6 hours` (Heartbeat) + `On open` | `SpreadsheetApp`, `CalendarApp`, `ScriptApp`, `LockService`, `PropertiesService` | [`ID_FEED_HUB.gs`](../scripts/gas/ID_FEED_HUB.gs) |
+| **⚡ LifeOS_Master_Bus** (`ID_MASTER_BUS`) | `SCRIPT_REQUIRED` *(Gates 3 & 4 — Unified Calendar Audit)* | `Modular v3 Ready` *(assembled from `src/bricks_sync/calendar_audit/*.gs`)* | `runLifeOSCalendarAudit`, `setupLifeOSCalendarLogger`, `seedLifeOSAuditBaselines`, `setDefaultHomeLocation`, `onOpen`, `setupTriggers` | `Time-driven: Every 15 min` (Form + `SYMBIOSIS_BUS` + `HUB_SIGNAL_RELAY` audit w/ Drive modified-time pre-filter) + `On open` | `SpreadsheetApp`, `DriveApp`, `CalendarApp`, `FormApp`, optional `Calendar` Advanced Service (Drive attachments), `LockService`, `PropertiesService` | [`ID_MASTER_BUS.gs`](../scripts/gas/ID_MASTER_BUS.gs) |
 | **🎬 Cinema_Intelligence_Brick** (`ID_MOVIES`) | `SCRIPT_REQUIRED` *(Gates 1 & 4)* | `Script Present / Missing Trigger` *(upgraded w/ live `FormApp` sync)* | `syncAllCinemaForms`, `onCinemaFormSubmit`, `onOpen`, `setupTriggers` | `On form submit` + `Time-driven: Every 6 hours` + `On open` | `FormApp` (F2 `17hYrzrY6nPiGiNNADcyLjiUGEvIiaaUKjCF93o2IomY`, F3 `1boYElMlLHpeJzKIEaktInJjfRbsClzgoL6Ej4wDp_qE`, F4 `1Jkt13uUTkSJFaHGYaDLvfxmpfDyZWg1dAHfHqE48Pps`, F5 `1Lyzqdg-5nU-qUkpuYZK-Vkn02vAw_RzK-2PmMdsaunY`), `SpreadsheetApp`, `LockService` | [`ID_MOVIES.gs`](../scripts/gas/ID_MOVIES.gs) |
 | **⚖️ Belief & Stance Tracker (Life OS)** (`ID_BELIEF_TRACKER`) | `SCRIPT_REQUIRED` *(Gates 1 & 4)* | `No Script Attached` | `syncBeliefPromptDropdown`, `onBeliefFormSubmit`, `onOpen`, `setupTriggers` | `On form submit` + `Time-driven: Every 6 hours` + `On open` | `FormApp` (Form B `1lcFB-I_hc2uXv2ONbx5kHs25L16Zmd4luiUzssK7AqQ`; Form A `1vnjN31gigBJp5RFQVtn7ODcnpYOsVvn_b5ckbYkbt2c`), `SpreadsheetApp`, `LockService` | [`ID_BELIEF_TRACKER.gs`](../scripts/gas/ID_BELIEF_TRACKER.gs) |
 | **🎭 PQ_Saboteur_Brick** (`ID_PQ`) | `SCRIPT_REQUIRED` *(Gates 2 & 4)* | `No Script Attached` | `archivePQSnapshotOnSubmit`, `backfillMissingPQSnapshots`, `onOpen`, `setupTriggers` | `On form submit` + `On open` | Linked Form `1OFsoVZQNhQCjGvxw7bBOLnpGt2T-ptUY5JJbX3IuuaI`; `SpreadsheetApp`, `ScriptApp`, `LockService` | [`ID_PQ.gs`](../scripts/gas/ID_PQ.gs) |
@@ -69,13 +70,12 @@
 
 ---
 
-## 4. Master Script & Trigger Matrix — Part B: `ZERO_SCRIPT_FORMULA_PURE` (21 Active/Bound Workbooks + 22 Layer-1 Silos)
+## 4. Master Script & Trigger Matrix — Part B: `ZERO_SCRIPT_FORMULA_PURE` (20 Active/Bound Workbooks + 22 Layer-1 Silos)
 
 > **Zero Apps Script needed.** Every workbook below runs 100% live via blank-safe dynamic Sheets formulas (`IF(ISBLANK(...), "", ...)`) and Two-Pass Hub `IMPORTRANGE` routing (`LifeOS_feed_hub!SIGNAL_BUS`).
 
 | Brick / Workbook Name & Registry Key | Script Verdict | Current Script Status | Required Script Function(s) | Required Trigger Type & Cadence | Linked Form ID / External Scope Needed |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **⚡ LifeOS_Master_Bus** (`LifeOS_Master_Bus`) | `ZERO_SCRIPT_FORMULA_PURE` | `No Script Attached` | None *(1-link `HUB_SIGNAL_RELAY` pure formulas)* | `None` | None *(reads Hub `SIGNAL_BUS` dynamically)* |
 | **🎮 CHARACTER_PROFILE_HUD** (`ID_CHARACTER_HUD`) | `ZERO_SCRIPT_FORMULA_PURE` | `No Script Attached` | None *(pure `DOSSIER_ENGINE` + `CONTEXT_IN`)* | `None` | None *(reads Hub `SIGNAL_BUS` dynamically)* |
 | **🧬 Big-Five Personality Assessment** (`ID_OCEAN`) | `ZERO_SCRIPT_FORMULA_PURE` | `No Script Attached` | None *(pure IPIP-50 dynamic scoring)* | `None` | None *(static fixed-choice Likert Form)* |
 | **🧩 Myers-Briggs Test** (`ID_MBTI`) | `ZERO_SCRIPT_FORMULA_PURE` | `No Script Attached` | None *(pure cognitive-stack formulas)* | `None` | None *(static fixed-choice Form)* |
@@ -109,9 +109,11 @@ For EVERY workbook below, installation takes **~30 seconds**:
 3. Replace `Code.gs` with the full contents of the linked `scripts/gas/<KEY>.gs` file and click **Save (`Ctrl+S`)**.
 4. Select **`setupTriggers`** from the function dropdown at the top and click **Run** (approve the Google OAuth prompt once).
 
-### Phase 1 — Highest Immediate System Impact (Wire These 8 First!)
+### Phase 1 — Highest Immediate System Impact (Wire These 9 First!)
 - [ ] **1. `LifeOS_feed_hub`** (`ID_FEED_HUB`) — Paste [`scripts/gas/ID_FEED_HUB.gs`](../scripts/gas/ID_FEED_HUB.gs) → Run `setupTriggers()`  
-  *Unlocks 15-min two-way Calendar sync + 6-hour Hub Heartbeat that keeps all 278 `SIGNAL_BUS` signals and 30 Looker tabs fresh.*
+  *Unlocks 15-min two-way Calendar sync + 6-hour Hub Heartbeat that keeps all 315 `SIGNAL_BUS` signals and 38 Looker tabs fresh.*
+- [ ] **1b. `⚡ LifeOS_Master_Bus`** (`ID_MASTER_BUS`) — Paste [`scripts/gas/ID_MASTER_BUS.gs`](../scripts/gas/ID_MASTER_BUS.gs) *(optional: Services `+` → Add **Google Calendar API** `Calendar`)* → Run `setupTriggers()` → *(optional)* Menu `⚡ LifeOS Audit → 📍 Set Private Home Location`  
+  *Unlocks 15-min zero-PII Form submission auditing (across active Bricks & Law-1 `RAW_*` silos with Drive modified-time pre-filter), `SYMBIOSIS_BUS` guardrail shift logging, and `HUB_SIGNAL_RELAY` state-change events with native Drive spreadsheet attachments.*
 - [ ] **2. `🎬 Cinema_Intelligence_Brick`** (`ID_MOVIES`) — Paste [`scripts/gas/ID_MOVIES.gs`](../scripts/gas/ID_MOVIES.gs) → Run `setupTriggers()`  
   *Unlocks live dropdown syncing across all 4 re-rank/review Forms (Movie Title, Actor, Director, Genre).*
 - [ ] **3. `⚖️ Belief & Stance Tracker`** (`ID_BELIEF_TRACKER`) — Paste [`scripts/gas/ID_BELIEF_TRACKER.gs`](../scripts/gas/ID_BELIEF_TRACKER.gs) → Run `setupTriggers()`  
