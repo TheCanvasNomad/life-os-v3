@@ -24,20 +24,26 @@ from typing import Dict, List, Optional, Tuple
 
 ERRORS = {"#REF!", "#DIV/0!", "#N/A", "#ERROR!", "#VALUE!", "#NAME?"}
 
-# Exact 12 color-coded tabs in canonical LifeOS v3.0 order
+# Exact 13 color-coded tabs in canonical LifeOS v3.0 order
 TAB_SPECS = [
-    ("📊 YT_EXECUTIVE_HUD",   "#F59E0B", 45,  14, 2),
-    ("🧮 METRICS_ENGINE",     "#8B5CF6", 505, 18, 1),
-    ("🌱 GROWTH_LEDGER",      "#10B981", 505, 10, 1),
-    ("📥 RAW_CHANNEL_DAILY",  "#EF4444", 505, 18, 1),
-    ("📥 RAW_VIDEO_SNAPSHOT", "#EF4444", 2000, 21, 1),
-    ("📥 RAW_TRAFFIC_WEEKLY", "#EF4444", 505, 10, 1),
-    ("LOOKER_YOUTUBE",        "#06B6D4", 60,  10, 1),
-    ("⚙️ CHANNEL_REGISTRY",   "#3B82F6", 20,  12, 1),
-    ("🎛️ PARAM_CONFIG_HUB",   "#3B82F6", 25,  6,  1),
-    ("🧩 MODULE_META",        "#3B82F6", 20,  5,  1),
-    ("📡 CONTEXT_IN",         "#3B82F6", 20,  8,  1),
-    ("📤 SIGNALS_OUT",        "#3B82F6", 20,  9,  1),
+    ("📊 YT_EXECUTIVE_HUD",     "#F59E0B", 45,   14, 2),
+    ("🧮 METRICS_ENGINE",       "#8B5CF6", 505,  18, 1),
+    ("🌱 GROWTH_LEDGER",        "#10B981", 505,  16, 1),
+    ("📥 RAW_CHANNEL_DAILY",    "#EF4444", 505,  18, 1),
+    ("📥 RAW_VIDEO_SNAPSHOT",   "#EF4444", 2000, 21, 1),
+    ("📥 RAW_TRAFFIC_WEEKLY",   "#EF4444", 505,  10, 1),
+    ("📥 RAW_PLAYLIST_SNAPSHOT","#EF4444", 505,  10, 1),
+    ("LOOKER_YOUTUBE",          "#06B6D4", 60,   10, 1),
+    ("⚙️ CHANNEL_REGISTRY",     "#3B82F6", 20,   12, 1),
+    ("🎛️ PARAM_CONFIG_HUB",     "#3B82F6", 30,   6,  1),
+    ("🧩 MODULE_META",          "#3B82F6", 20,   5,  1),
+    ("📡 CONTEXT_IN",           "#3B82F6", 20,   8,  1),
+    ("📤 SIGNALS_OUT",          "#3B82F6", 25,   9,  1),
+]
+
+RAW_PLAYLIST_SNAPSHOT_HEADERS = [
+    "Playlist_ID", "Channel_Key", "Playlist_Title", "Created_Date",
+    "Item_Count", "Privacy_Status", "Last_Updated_UTC",
 ]
 
 RAW_CHANNEL_DAILY_HEADERS = [
@@ -69,8 +75,11 @@ METRICS_ENGINE_HEADERS = [
 ]
 
 GROWTH_LEDGER_HEADERS = [
-    "Date", "Channel_Key", "Pillar_Tag", "Raw_Output_Score",
-    "Earned_XP", "Cumulative_XP", "Milestone_Badge",
+    "Date", "Channel_Key", "Pillar_Tag",
+    "Long_Form_Count", "Shorts_Count", "Playlists_Created", "Other_Artifacts",
+    "Artifact_XP", "Traction_XP", "Total_Earned_XP", "Cumulative_XP",
+    "Behavioral_Conscientiousness_0_100", "Blended_Conscientiousness_0_100",
+    "Execution_Tier_Badge",
 ]
 
 CHANNEL_REGISTRY_HEADERS = [
@@ -183,18 +192,25 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
         ],
     ]
 
-    # 2. 🎛️ PARAM_CONFIG_HUB
+    # 2. 🎛️ PARAM_CONFIG_HUB (Maritime_Hitch_Mode stays at B10; Artifact XP & Conscientiousness in B11:B17)
     param_config = [
         ["Parameter_Key", "Value", "Unit_Or_Type", "Description"],
         ["Upsert_Lookback_Days", 3, "Days", "Rolling daily lookback window (today-3..today-1) to auto-heal 48h YT reporting lag"],
         ["Daily_Trigger_Hour", 4, "Hour (0-23)", "Scheduled daily Apps Script sync hour (local script timezone)"],
         ["Analytics_Top_Videos_Limit", 50, "Videos", "Pass B YouTube Analytics API v2 video cap (prevents 6-min timeout)"],
-        ["XP_Per_1000_Engaged_Views", 15, "XP", "LifeOS XP earned per 1,000 engaged views"],
-        ["XP_Per_Watch_Hour", 5, "XP", "LifeOS XP earned per watch hour"],
-        ["XP_Per_Net_Sub", 2, "XP", "LifeOS XP earned per net subscriber gained (floored at 0)"],
-        ["XP_Per_Video_Published", 25, "XP", "LifeOS XP earned per published video"],
+        ["XP_Per_1000_Engaged_Views", 15, "XP", "Traction XP earned per 1,000 engaged views"],
+        ["XP_Per_Watch_Hour", 5, "XP", "Traction XP earned per watch hour"],
+        ["XP_Per_Net_Sub", 2, "XP", "Traction XP earned per net subscriber gained (floored at 0)"],
+        ["XP_Per_Video_Published", 25, "XP", "Legacy generic video XP reference (superseded by Long-Form / Short split)"],
         ["Short_Max_Duration_Sec", 180, "Seconds", "Maximum duration classified as Short (<= 180s = Short, > 180s = Long_Form)"],
         ["Maritime_Hitch_Mode", False, "Boolean", "When TRUE, offshore hitches never trigger inactivity penalties on GROWTH_LEDGER"],
+        ["XP_Per_Long_Form_Video", 40, "XP", "Artifact XP awarded for each Long-Form video published (>180s)"],
+        ["XP_Per_Short_Video", 15, "XP", "Artifact XP awarded for each YouTube Short published (<=180s)"],
+        ["XP_Per_Playlist", 20, "XP", "Artifact XP awarded for each Playlist created or curated"],
+        ["XP_Per_Channel_Artifact", 10, "XP", "Artifact XP awarded for other logged channel artifacts (posts/chapters)"],
+        ["Trait_Conscientiousness_Baseline", 56.2, "Score (0-100)", "Periodic psychometric trait baseline (0-100 scale)"],
+        ["Behavioral_Conscientiousness_Weight", 0.60, "Weight (0-1)", "Blend weight given to real-world artifact execution (0.00-1.00)"],
+        ["Weekly_Artifact_Target_Points", 100, "XP / 7d", "7-day Artifact XP benchmark equal to 100/100 Behavioral Conscientiousness"],
     ]
 
     # 3. 🧩 MODULE_META (Hub_Spreadsheet_ID in EXACT cell B11 — blank while standalone!)
@@ -202,13 +218,13 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
         ["Field", "Value", "Notes"],
         ["Module_ID", "ID_YOUTUBE_ANALYTICS", "Canonical LifeOS v3.0 standalone YouTube Analytics Lego Brick"],
         ["Brick_Name", "YouTube_Analytics_Engine", "Multi-Channel YouTube Analytics Engine (The Canvas Nomad + The Gilded AI)"],
-        ["Version", "1.0.0", "Two-tier quota-safe ingestion + engagedViews tracking"],
-        ["Domain_Pillar", "P4_Creative_Brand / P2_Wealth", "Creative velocity, audience retention & monetization telemetry"],
-        ["Cadence", "Daily_0400_UTC", "Daily 04:00 trigger with 3-day rolling upsert lookback"],
+        ["Version", "1.1.0", "Two-tier quota-safe ingestion + Artifact XP + Behavioral Conscientiousness blend"],
+        ["Domain_Pillar", "P4_Creative_Brand / P2_Wealth", "Creative velocity, audience retention, artifact execution & monetization telemetry"],
+        ["Cadence", "Daily_0400_UTC", "Daily 04:00 trigger with 3-day rolling upsert lookback + playlist sync"],
         ["Relay_Status", "STANDALONE_READY", "Plug-and-play ready; populate B11 to connect to LifeOS_feed_hub"],
         ["Looker_Export_Tab", "LOOKER_YOUTUBE", "Flat, unmerged, strictly zero-PII BI export"],
-        ["Signals_Published", "YT_PORTFOLIO_VIEWS_7D, YT_PORTFOLIO_ENGAGED_VIEWS_7D, YT_PORTFOLIO_WATCH_HOURS_28D, YT_PORTFOLIO_NET_SUBS_28D, YT_PORTFOLIO_REVENUE_28D, YT_CANVAS_NOMAD_ENGAGED_7D, YT_GILDED_AI_ENGAGED_7D, YT_CREATIVE_VELOCITY_XP_7D", "8 strictly zero-PII signals exported via 📤 SIGNALS_OUT"],
-        ["Privacy_Boundary", "STRICT_ZERO_PII", "Numeric KPIs, channel keys, format splits & XP only — zero secrets or raw prose"],
+        ["Signals_Published", "YT_PORTFOLIO_VIEWS_7D, YT_PORTFOLIO_ENGAGED_VIEWS_7D, YT_PORTFOLIO_WATCH_HOURS_28D, YT_PORTFOLIO_NET_SUBS_28D, YT_PORTFOLIO_REVENUE_28D, YT_CANVAS_NOMAD_ENGAGED_7D, YT_GILDED_AI_ENGAGED_7D, YT_CREATIVE_VELOCITY_XP_7D, YT_ARTIFACT_XP_7D, YT_BEHAVIORAL_CONSCIENTIOUSNESS, YT_BLENDED_CONSCIENTIOUSNESS", "11 strictly zero-PII signals exported via 📤 SIGNALS_OUT"],
+        ["Privacy_Boundary", "STRICT_ZERO_PII", "Numeric KPIs, channel keys, format splits, Artifact XP & Conscientiousness only — zero secrets or prose"],
         ["Hub_Spreadsheet_ID", "", "Leave blank while standalone; paste LifeOS_feed_hub ID here to activate 📡 CONTEXT_IN"],
         ["OAuth_Storage", "ScriptProperties Only", "YT_CLIENT_ID, YT_CLIENT_SECRET & YT_REFRESH_<CHANNEL_KEY> stored strictly in ScriptProperties"],
     ]
@@ -272,30 +288,49 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
             f'=IF(ISBLANK(A{r}),"",IFERROR(IF(O{r}=0,"",ROUND((N{r}/7)/(O{r}/28),2)),""))',
         ])
 
-    # 6. 🌱 GROWTH_LEDGER (Blank-safe XP & Milestone Ledger honoring Maritime_Hitch_Mode)
+    # 6. 🌱 GROWTH_LEDGER (Artifact XP + Traction XP + Behavioral & Blended Conscientiousness; Maritime_Hitch_Mode protected!)
     M = "'🧮 METRICS_ENGINE'"
     P = "'🎛️ PARAM_CONFIG_HUB'"
     C = "'⚙️ CHANNEL_REGISTRY'"
+    V = "'📥 RAW_VIDEO_SNAPSHOT'"
+    PL = "'📥 RAW_PLAYLIST_SNAPSHOT'"
     growth_ledger = [GROWTH_LEDGER_HEADERS]
     for r in range(2, ENGINE_ROWS_MAX + 1):
+        # Per-channel 7-day rolling Artifact XP (non-volatile SUMIFS — never mixes channels!)
+        r7_art = f'SUMIFS($H$2:$H${ENGINE_ROWS_MAX},$B$2:$B${ENGINE_ROWS_MAX},B{r},$A$2:$A${ENGINE_ROWS_MAX},">="&(A{r}-6),$A$2:$A${ENGINE_ROWS_MAX},"<="&A{r})'
         growth_ledger.append([
             f'=IF(ISBLANK({M}!A{r}),"",{M}!B{r})',
             f'=IF(ISBLANK({M}!A{r}),"",{M}!C{r})',
             f'=IF(ISBLANK(B{r}),"",IFERROR(XLOOKUP(B{r},{C}!$A$2:$A$20,{C}!$E$2:$E$20,"P4_Creative_Brand"),"P4_Creative_Brand"))',
-            # D: Raw_Output_Score (weighted raw composite of engaged views + watch hrs + net subs + uploads)
-            f'=IF(ISBLANK(A{r}),"",IFERROR(ROUND(({M}!E{r}/1000)*{P}!$B$5+{M}!G{r}*{P}!$B$6+MAX(0,{M}!J{r})*{P}!$B$7+{R}!L{r}*{P}!$B$8,2),""))',
-            # E: Earned_XP
-            f'=IF(ISBLANK(A{r}),"",IFERROR(ROUND(D{r},0),""))',
-            # F: Cumulative_XP (non-volatile per-channel running sum)
-            f'=IF(ISBLANK(A{r}),"",SUMIFS($E$2:E{r},$B$2:B{r},B{r}))',
-            # G: Milestone_Badge (honors Maritime_Hitch_Mode in PARAM_CONFIG_HUB!$B$10!)
-            f'=IF(ISBLANK(A{r}),"",IF(AND({P}!$B$10=TRUE,E{r}=0),"⚓ OFFSHORE_HITCH_PROTECTED",IF(AND(ISNUMBER({M}!Q{r}),{M}!Q{r}>=1.5),"🚀 MOMENTUM_SURGE",IF(E{r}>=50,"🔥 HIGH_VELOCITY",IF(E{r}>0,"✅ ACTIVE_GROWTH","⏸️ QUIET_DAY")))))',
+            # D: Long_Form_Count (>180s published on Date & Channel)
+            f'=IF(ISBLANK(A{r}),"",COUNTIFS({V}!$B$2:$B$2000,B{r},{V}!$D$2:$D$2000,A{r},{V}!$F$2:$F$2000,"Long_Form"))',
+            # E: Shorts_Count (<=180s published on Date & Channel)
+            f'=IF(ISBLANK(A{r}),"",COUNTIFS({V}!$B$2:$B$2000,B{r},{V}!$D$2:$D$2000,A{r},{V}!$F$2:$F$2000,"Short"))',
+            # F: Playlists_Created (on Date & Channel)
+            f'=IF(ISBLANK(A{r}),"",COUNTIFS({PL}!$B$2:$B$500,B{r},{PL}!$D$2:$D$500,A{r}))',
+            # G: Other_Artifacts (0 when active row; user-overridable for posts/chapters)
+            f'=IF(ISBLANK(A{r}),"",0)',
+            # H: Artifact_XP (Long*B11 + Short*B12 + Playlists*B13 + Other*B14)
+            f'=IF(ISBLANK(A{r}),"",ROUND((D{r}*{P}!$B$11)+(E{r}*{P}!$B$12)+(F{r}*{P}!$B$13)+(G{r}*{P}!$B$14),1))',
+            # I: Traction_XP ((Engaged_Views/1000)*B5 + Watch_Hours*B6 + MAX(0,Net_Subs)*B7)
+            f'=IF(ISBLANK(A{r}),"",IFERROR(ROUND(({M}!E{r}/1000)*{P}!$B$5+{M}!G{r}*{P}!$B$6+MAX(0,{M}!J{r})*{P}!$B$7,1),0))',
+            # J: Total_Earned_XP
+            f'=IF(ISBLANK(A{r}),"",ROUND(H{r}+I{r},1))',
+            # K: Cumulative_XP (non-volatile per-channel running sum)
+            f'=IF(ISBLANK(A{r}),"",ROUND(SUMIFS($J$2:J{r},$B$2:B{r},B{r}),1))',
+            # L: Behavioral_Conscientiousness_0_100 (7-day channel Artifact XP vs B17 target, floored 50, Hitch-protected!)
+            f'=IF(ISBLANK(A{r}),"",IF(AND({P}!$B$10=TRUE,H{r}=0),{P}!$B$15,IFERROR(ROUND(MIN(100,MAX(50,({r7_art}/{P}!$B$17)*100)),1),50)))',
+            # M: Blended_Conscientiousness_0_100 = ((1-w)*Trait_Baseline) + (w*Behavioral_C)
+            f'=IF(ISBLANK(A{r}),"",ROUND(((1-{P}!$B$16)*{P}!$B$15)+({P}!$B$16*L{r}),1))',
+            # N: Execution_Tier_Badge (honors Maritime_Hitch_Mode in PARAM_CONFIG_HUB!$B$10!)
+            f'=IF(ISBLANK(A{r}),"",IF(AND({P}!$B$10=TRUE,J{r}=0),"⚓ OFFSHORE_HITCH_PROTECTED",IF(L{r}>=85,"HIGH_OUTPUT_BUILDER",IF(L{r}>=70,"CONSISTENT_SHIPPER","ACTIVE_CALIBRATION"))))',
         ])
 
     # Helper expressions for latest synced date anchor (avoids volatile TODAY() inside row math!)
     # Uses MAX('📥 RAW_CHANNEL_DAILY'!$B$2:$B$366) so 7d/28d/90d rollups always anchor to latest ingested date!
     MAX_DT = f"MAX({R}!$B$2:$B${ENGINE_ROWS_MAX})"
     HAS_DATA = f"(COUNTA({R}!$A$2:$A${ENGINE_ROWS_MAX})>0)"
+    RAW_N = f"COUNTA({R}!$A$2:$A${ENGINE_ROWS_MAX})"
     LAST_SYNC_TS = f'=IF({HAS_DATA},TEXT({MAX_DT},"yyyy-mm-dd"),"")'
 
     def sum_win(col_let, days, ch_key=None):
@@ -308,11 +343,14 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
             return f'SUMIFS({tab}!${col_let}$2:${col_let}${ENGINE_ROWS_MAX},{tab}!$C$2:$C${ENGINE_ROWS_MAX},"{ch_key}",{tab}!$B$2:$B${ENGINE_ROWS_MAX},">="&({MAX_DT}-{days-1}))'
         return f'SUMIFS({tab}!${col_let}$2:${col_let}${ENGINE_ROWS_MAX},{tab}!$B$2:$B${ENGINE_ROWS_MAX},">="&({MAX_DT}-{days-1}))'
 
-    def xp_win(days, ch_key=None):
-        G = "'🌱 GROWTH_LEDGER'"
+    G = "'🌱 GROWTH_LEDGER'"
+    def xp_win(days, ch_key=None, col_let="J"):
         if ch_key:
-            return f'SUMIFS({G}!$E$2:$E${ENGINE_ROWS_MAX},{G}!$B$2:$B${ENGINE_ROWS_MAX},"{ch_key}",{G}!$A$2:$A${ENGINE_ROWS_MAX},">="&({MAX_DT}-{days-1}))'
-        return f'SUMIFS({G}!$E$2:$E${ENGINE_ROWS_MAX},{G}!$A$2:$A${ENGINE_ROWS_MAX},">="&({MAX_DT}-{days-1}))'
+            return f'SUMIFS({G}!${col_let}$2:${col_let}${ENGINE_ROWS_MAX},{G}!$B$2:$B${ENGINE_ROWS_MAX},"{ch_key}",{G}!$A$2:$A${ENGINE_ROWS_MAX},">="&({MAX_DT}-{days-1}))'
+        return f'SUMIFS({G}!${col_let}$2:${col_let}${ENGINE_ROWS_MAX},{G}!$A$2:$A${ENGINE_ROWS_MAX},">="&({MAX_DT}-{days-1}))'
+
+    LATEST_BEH_C = f'INDEX({G}!$L$2:$L${ENGINE_ROWS_MAX},{RAW_N})'
+    LATEST_BLEND_C = f'INDEX({G}!$M$2:$M${ENGINE_ROWS_MAX},{RAW_N})'
 
     # 7. 📤 SIGNALS_OUT (Exact 7-column SIGNAL_BUS Contract)
     signals_out = [
@@ -373,13 +411,34 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
             f'=IF(NOT({HAS_DATA}),"UNLOGGED",IF({P}!$B$10=TRUE,"HITCH_PROTECTED",IF({xp_win(7)}>=200,"HIGH_VELOCITY",IF({xp_win(7)}>0,"STEADY","IDLE"))))',
             24, LAST_SYNC_TS,
         ],
+        [
+            "YT_ARTIFACT_XP_7D", "YouTube_Analytics_Engine",
+            f'=IF(NOT({HAS_DATA}),"Awaiting OAuth Sync",TEXT({xp_win(7,None,"H")},"#,##0.0")&" Artifact XP (7d)")',
+            f'=IF(NOT({HAS_DATA}),"",ROUND(MIN(100,({xp_win(7,None,"H")}/{P}!$B$17)*100),1))',
+            f'=IF(NOT({HAS_DATA}),"UNLOGGED",IF({xp_win(7,None,"H")}>={P}!$B$17,"SURGING_OUTPUT","ACTIVE_BUILD"))',
+            24, LAST_SYNC_TS,
+        ],
+        [
+            "YT_BEHAVIORAL_CONSCIENTIOUSNESS", "YouTube_Analytics_Engine",
+            f'=IF(NOT({HAS_DATA}),"Awaiting OAuth Sync",TEXT({LATEST_BEH_C},"0.0")&" / 100 Behavioral C")',
+            f'=IF(NOT({HAS_DATA}),"",{LATEST_BEH_C})',
+            f'=IF(NOT({HAS_DATA}),"UNLOGGED",IF({LATEST_BEH_C}>=85,"HIGH_OUTPUT_BUILDER",IF({LATEST_BEH_C}>=70,"CONSISTENT_SHIPPER","ACTIVE_CALIBRATION")))',
+            24, LAST_SYNC_TS,
+        ],
+        [
+            "YT_BLENDED_CONSCIENTIOUSNESS", "YouTube_Analytics_Engine",
+            f'=IF(NOT({HAS_DATA}),"Awaiting OAuth Sync",TEXT({LATEST_BLEND_C},"0.0")&" / 100 Blended C")',
+            f'=IF(NOT({HAS_DATA}),"",{LATEST_BLEND_C})',
+            f'=IF(NOT({HAS_DATA}),"UNLOGGED",IF({LATEST_BLEND_C}>=75,"ELEVATED_EXECUTION","CALIBRATED"))',
+            24, LAST_SYNC_TS,
+        ],
     ]
 
     # 8. LOOKER_YOUTUBE (Flat, unmerged, strictly zero-PII export)
-    V = "'📥 RAW_VIDEO_SNAPSHOT'"
     T = "'📥 RAW_TRAFFIC_WEEKLY'"
     HAS_VID = f"(COUNTA({V}!$A$2:$A$2000)>0)"
     HAS_TRF = f"(COUNTA({T}!$A$2:$A$500)>0)"
+    HAS_PL = f"(COUNTA({PL}!$A$2:$A$500)>0)"
 
     looker_youtube = [
         LOOKER_HEADERS,
@@ -408,6 +467,13 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
         ["XP_SERIES",       "PORTFOLIO",    "CREATIVE_XP_28D",   "LifeOS Creative Velocity XP (28d)", f'=IF(NOT({HAS_DATA}),"",{xp_win(28)})',                       "=IF(NOT(ISNUMBER(E20)),\"UNLOGGED\",TEXT(E20,\"#,##0\")&\" XP\")", "", f'=IF(NOT({HAS_DATA}),"UNLOGGED","LIVE")', LAST_SYNC_TS],
         ["XP_SERIES",       "CANVAS_NOMAD", "CREATIVE_XP_28D",   "The Canvas Nomad XP (28d)",         f'=IF(NOT({HAS_DATA}),"",{xp_win(28,"CANVAS_NOMAD")})',        "=IF(NOT(ISNUMBER(E21)),\"UNLOGGED\",TEXT(E21,\"#,##0\")&\" XP\")", '=IF(OR(NOT(ISNUMBER(E20)),E20=0,NOT(ISNUMBER(E21))),"",ROUND(E21/E20*100,1))', f'=IF(NOT({HAS_DATA}),"UNLOGGED","LIVE")', LAST_SYNC_TS],
         ["XP_SERIES",       "GILDED_AI",    "CREATIVE_XP_28D",   "The Gilded AI XP (28d)",            f'=IF(NOT({HAS_DATA}),"",{xp_win(28,"GILDED_AI")})',           "=IF(NOT(ISNUMBER(E22)),\"UNLOGGED\",TEXT(E22,\"#,##0\")&\" XP\")", '=IF(OR(NOT(ISNUMBER(E20)),E20=0,NOT(ISNUMBER(E22))),"",ROUND(E22/E20*100,1))', f'=IF(NOT({HAS_DATA}),"UNLOGGED","LIVE")', LAST_SYNC_TS],
+        # Artifact XP, Playlists & Behavioral/Blended Conscientiousness (R23..R28)
+        ["ARTIFACT_XP",     "PORTFOLIO",    "YT_TOTAL_ARTIFACT_XP",           "Lifetime Artifact XP (Videos+Shorts+Playlists)", f'=IF(NOT({HAS_DATA}),"",ROUND(SUM({G}!$H$2:$H${ENGINE_ROWS_MAX}),1))', '=IF(NOT(ISNUMBER(E23)),"UNLOGGED",TEXT(E23,"#,##0.0")&" XP")', "", f'=IF(NOT({HAS_DATA}),"UNLOGGED","LIFETIME_ARTIFACTS")', LAST_SYNC_TS],
+        ["ARTIFACT_XP",     "PORTFOLIO",    "YT_TOTAL_TRACTION_XP",           "Lifetime Traction XP (Views+WatchHrs+Subs)",     f'=IF(NOT({HAS_DATA}),"",ROUND(SUM({G}!$I$2:$I${ENGINE_ROWS_MAX}),1))', '=IF(NOT(ISNUMBER(E24)),"UNLOGGED",TEXT(E24,"#,##0.0")&" XP")', "", f'=IF(NOT({HAS_DATA}),"UNLOGGED","LIFETIME_TRACTION")', LAST_SYNC_TS],
+        ["ARTIFACT_XP",     "PORTFOLIO",    "YT_TOTAL_COMBINED_XP",           "Lifetime Combined YouTube XP",                   f'=IF(NOT({HAS_DATA}),"",ROUND(SUM({G}!$J$2:$J${ENGINE_ROWS_MAX}),1))', '=IF(NOT(ISNUMBER(E25)),"UNLOGGED",TEXT(E25,"#,##0.0")&" XP")', "", f'=IF(NOT({HAS_DATA}),"UNLOGGED","COMBINED_XP")', LAST_SYNC_TS],
+        ["ARTIFACT_XP",     "PORTFOLIO",    "YT_TOTAL_PLAYLISTS_INDEXED",     "Total Curated Playlists Indexed",                f'=IF(NOT({HAS_PL}),"",COUNTA({PL}!$A$2:$A$500))',                      '=IF(NOT(ISNUMBER(E26)),"UNLOGGED",E26&" Playlists")',          "", f'=IF(NOT({HAS_PL}),"UNLOGGED","PLAYLIST_LIBRARY")', LAST_SYNC_TS],
+        ["CONSCIENTIOUS",   "PORTFOLIO",    "YT_BEHAVIORAL_CONSCIENTIOUSNESS","Behavioral Conscientiousness (0-100 Execution)", f'=IF(NOT({HAS_DATA}),"",{LATEST_BEH_C})',                              '=IF(NOT(ISNUMBER(E27)),"UNLOGGED",TEXT(E27,"0.0")&" / 100")',  "", "='📤 SIGNALS_OUT'!E11", LAST_SYNC_TS],
+        ["CONSCIENTIOUS",   "PORTFOLIO",    "YT_BLENDED_CONSCIENTIOUSNESS",   "Blended Conscientiousness (Trait 56.2 + 60% Exec)", f'=IF(NOT({HAS_DATA}),"",{LATEST_BLEND_C})',                         '=IF(NOT(ISNUMBER(E28)),"UNLOGGED",TEXT(E28,"0.0")&" / 100")',  "", "='📤 SIGNALS_OUT'!E12", LAST_SYNC_TS],
     ]
 
     # 9. 📊 YT_EXECUTIVE_HUD (Gold #F59E0B — Unmerged Executive Cockpit, 0 Merges!)
@@ -607,13 +673,33 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
         "", "Shorts Feed", "=LOOKER_YOUTUBE!E18", "=LOOKER_YOUTUBE!G18", "ZERO_SECRETS_IN_SHEET",
     ]
 
+    # Section 4: Artifact XP & Behavioral/Blended Conscientiousness (Rows 29..32 -> idx 28..31)
+    hud[28][1] = "4. ARTIFACT XP & BEHAVIORAL CONSCIENTIOUSNESS (TRAIT 56.2 × 60% SHIPPING EXECUTION BLEND)"
+    hud[29][1:11] = [
+        "7d Artifact XP", "Lifetime Artifact XP", "Lifetime Traction XP", "Playlists Indexed",
+        "Trait C Baseline", "Behavioral C (0-100)", "Blended C (0-100)", "Conscientiousness Gauge", "Execution Tier", "Blend Formula",
+    ]
+    hud[30][1:11] = [
+        f'=IF(NOT({HAS_DATA}),"",{xp_win(7,None,"H")})',
+        "=LOOKER_YOUTUBE!E23",
+        "=LOOKER_YOUTUBE!E24",
+        f'=COUNTA({PL}!$A$2:$A$500)',
+        f"={P}!B15",
+        "=LOOKER_YOUTUBE!E27",
+        "=LOOKER_YOUTUBE!E28",
+        '=IF(ISNUMBER(H31),SPARKLINE(H31,{"charttype","bar";"max",100;"color1","#10B981";"color2","#E2E8F0"}),"")',
+        "='📤 SIGNALS_OUT'!E12",
+        "40% Trait + 60% 7d Shipping",
+    ]
+
     return {
-        "📊 YT_EXECUTIVE_HUD": hud[:28],
+        "📊 YT_EXECUTIVE_HUD": hud[:33],
         "🧮 METRICS_ENGINE": metrics_engine,
         "🌱 GROWTH_LEDGER": growth_ledger,
         "📥 RAW_CHANNEL_DAILY": [RAW_CHANNEL_DAILY_HEADERS],
         "📥 RAW_VIDEO_SNAPSHOT": [RAW_VIDEO_SNAPSHOT_HEADERS],
         "📥 RAW_TRAFFIC_WEEKLY": [RAW_TRAFFIC_WEEKLY_HEADERS],
+        "📥 RAW_PLAYLIST_SNAPSHOT": [RAW_PLAYLIST_SNAPSHOT_HEADERS],
         "LOOKER_YOUTUBE": looker_youtube,
         "⚙️ CHANNEL_REGISTRY": channel_registry,
         "🎛️ PARAM_CONFIG_HUB": param_config,
@@ -754,6 +840,7 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
         })
         existing["📊 YT_EXECUTIVE_HUD"] = existing.pop("Sheet1")
 
+    existing_cols = {s["properties"]["title"]: s["properties"].get("gridProperties", {}).get("columnCount", 0) for s in meta["sheets"]}
     for idx, (title, hx, rc, cc, fr) in enumerate(TAB_SPECS):
         if title not in existing:
             prep_reqs.append({
@@ -764,6 +851,16 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
                         "tabColorStyle": {"rgbColor": rgb(hx)},
                         "gridProperties": {"rowCount": rc, "columnCount": cc, "frozenRowCount": fr, "hideGridlines": True},
                     }
+                }
+            })
+        elif existing_cols.get(title, 0) < cc:
+            prep_reqs.append({
+                "updateSheetProperties": {
+                    "properties": {
+                        "sheetId": existing[title],
+                        "gridProperties": {"columnCount": cc},
+                    },
+                    "fields": "gridProperties.columnCount",
                 }
             })
 
@@ -778,6 +875,7 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
     small_ops = []
     for title in [
         "📥 RAW_CHANNEL_DAILY", "📥 RAW_VIDEO_SNAPSHOT", "📥 RAW_TRAFFIC_WEEKLY",
+        "📥 RAW_PLAYLIST_SNAPSHOT",
         "⚙️ CHANNEL_REGISTRY", "🎛️ PARAM_CONFIG_HUB", "🧩 MODULE_META",
         "📡 CONTEXT_IN", "📤 SIGNALS_OUT", "LOOKER_YOUTUBE", "📊 YT_EXECUTIVE_HUD",
     ]:
@@ -814,7 +912,7 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
     # Executive HUD styling
     hs = sids["📊 YT_EXECUTIVE_HUD"]
     style_reqs.extend([
-        fmt_cell(hs, 0, 28, 0, 12, bg="#F8FAFC", fg="#0F172A", size=10, valign="MIDDLE", wrap="WRAP"),
+        fmt_cell(hs, 0, 33, 0, 12, bg="#F8FAFC", fg="#0F172A", size=10, valign="MIDDLE", wrap="WRAP"),
         fmt_cell(hs, 0, 1, 0, 12, bg="#0F172A", fg="#F8FAFC", bold=True, size=13, halign="LEFT"),
         fmt_cell(hs, 1, 2, 0, 12, bg="#1E293B", fg="#CBD5E1", italic=True, size=10, halign="LEFT"),
         # Section banners
@@ -825,6 +923,9 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
         fmt_cell(hs, 19, 20, 1, 11, bg="#FEF3C7", fg="#78350F", bold=True, size=10, halign="LEFT"),
         fmt_cell(hs, 21, 22, 1, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
         fmt_cell(hs, 22, 23, 1, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        fmt_cell(hs, 28, 29, 1, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
+        fmt_cell(hs, 29, 30, 1, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        fmt_cell(hs, 30, 31, 1, 11, bg="#ECFDF5", fg="#065F46", bold=True, size=10, halign="LEFT"),
         # Conditional badges on HUD Sync/Status & Signals
         {
             "addConditionalFormatRule": {
@@ -893,7 +994,7 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
         "missing_hide_gridlines": missing_hide,
         "total_merges": total_merges,
         "context_in_f2": gs_read(spreadsheet_id, "'📡 CONTEXT_IN'!F2"),
-        "signals_out": gs_read(spreadsheet_id, "'📤 SIGNALS_OUT'!A1:G9"),
+        "signals_out": gs_read(spreadsheet_id, "'📤 SIGNALS_OUT'!A1:G13"),
     }
     print(json.dumps(report, indent=2))
     return spreadsheet_id, report

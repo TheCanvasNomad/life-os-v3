@@ -80,7 +80,8 @@ function runManualYouTubeSync() {
     Logger.log(
       'YouTube Sync Complete -> Channels: ' + res.channelsSynced +
       ', Daily Rows Upserted: ' + res.dailyRows +
-      ', Videos Indexed: ' + res.videosIndexed
+      ', Videos Indexed: ' + res.videosIndexed +
+      ', Playlists Indexed: ' + (res.playlistsIndexed || 0)
     );
   } finally {
     lock.releaseLock();

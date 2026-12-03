@@ -78,10 +78,12 @@ function syncAllRegisteredYouTubeChannels_(ss) {
   const dailySheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_DAILY);
   const videoSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_VIDEOS);
   const trafficSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_TRAFFIC);
+  const playlistSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_PLAYLISTS);
 
   let channelsSynced = 0;
   let totalDailyRows = 0;
   let totalVideosIndexed = 0;
+  let totalPlaylistsIndexed = 0;
 
   for (let i = 0; i < channels.length; i++) {
     const ch = channels[i];
@@ -101,6 +103,9 @@ function syncAllRegisteredYouTubeChannels_(ss) {
         ch, token, uploadsPlaylistId, params, videoSheet
       );
       totalVideosIndexed += videoResult.videoCount;
+
+      // Playlist Artifacts Snapshot (1 quota unit per 50 playlists -> feeds Artifact_XP)
+      totalPlaylistsIndexed += syncChannelPlaylistsForToken_(ch, token, playlistSheet);
 
       // Tier 1: Channel Daily 3-day rolling lookback upsert (today-lookback..today-1)
       const dailyCount = syncChannelDailyMetrics_(
@@ -125,7 +130,8 @@ function syncAllRegisteredYouTubeChannels_(ss) {
   return {
     channelsSynced: channelsSynced,
     dailyRows: totalDailyRows,
-    videosIndexed: totalVideosIndexed
+    videosIndexed: totalVideosIndexed,
+    playlistsIndexed: totalPlaylistsIndexed
   };
 }
 

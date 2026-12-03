@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-03T04:46:00Z",
+  "last_updated_utc": "2026-12-03T04:55:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4101,6 +4101,7 @@
         "\ud83d\udce5 RAW_CHANNEL_DAILY",
         "\ud83d\udce5 RAW_VIDEO_SNAPSHOT",
         "\ud83d\udce5 RAW_TRAFFIC_WEEKLY",
+        "\ud83d\udce5 RAW_PLAYLIST_SNAPSHOT",
         "LOOKER_YOUTUBE",
         "\u2699\ufe0f CHANNEL_REGISTRY",
         "\ud83c\udf9b\ufe0f PARAM_CONFIG_HUB",

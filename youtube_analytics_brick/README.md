@@ -5,8 +5,8 @@ Standalone, **LifeOS v3.0-compliant** multi-channel YouTube Analytics Lego Brick
 ---
 
 ## 1. Project Files
-- [`sheets_schema_and_formulas.py`](./sheets_schema_and_formulas.py) — Provisions, formats, and audits all **12 color-coded tabs** (`hideGridlines: true`, `0` merges, `0` formula errors).
-- [`apps_script_yt_sync.gs`](./apps_script_yt_sync.gs) — Copy-paste ready Apps Script deployment bundle (auto-assembled from Law-2 modular sources in [`gas_modules/`](./gas_modules/)).
+- [`sheets_schema_and_formulas.py`](./sheets_schema_and_formulas.py) — Provisions, formats, and audits all **13 color-coded tabs** (including `📥 RAW_PLAYLIST_SNAPSHOT`, Artifact XP + Traction XP + Behavioral/Blended Conscientiousness in `🌱 GROWTH_LEDGER`, `hideGridlines: true`, `0` merges, `0` formula errors).
+- [`apps_script_yt_sync.gs`](./apps_script_yt_sync.gs) — Copy-paste ready Apps Script deployment bundle (auto-assembled from Law-2 modular sources in [`gas_modules/`](./gas_modules/), including `playlists_sync.gs`).
 - [`test_yt_analytics.py`](./test_yt_analytics.py) — Unit & compliance test suite (`unittest` / `pytest`).
 - **Live Spreadsheet**: [`YouTube_Analytics_Engine`](https://docs.google.com/spreadsheets/d/1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU/edit) (`1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU`, standalone inside `LifeOS_v3_Control`).
 

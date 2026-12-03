@@ -24,6 +24,7 @@ if str(BRICK_DIR) not in sys.path:
 
 from sheets_schema_and_formulas import (
     RAW_CHANNEL_DAILY_HEADERS,
+    RAW_PLAYLIST_SNAPSHOT_HEADERS,
     RAW_TRAFFIC_WEEKLY_HEADERS,
     RAW_VIDEO_SNAPSHOT_HEADERS,
     SIGNALS_OUT_HEADERS,
@@ -180,21 +181,22 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         mon_vid = build_analytics_metrics_list(monetized=True, for_video_pass=True)
         self.assertIn("estimatedRevenue", mon_vid)
 
-    def test_12_tab_schema_and_formula_compliance(self):
-        self.assertEqual(len(TAB_SPECS), 12)
+    def test_13_tab_schema_and_formula_compliance(self):
+        self.assertEqual(len(TAB_SPECS), 13)
         payloads = build_all_tab_payloads()
         self.assertEqual(set(payloads.keys()), {t[0] for t in TAB_SPECS})
 
-        # Verify exact headers on RAW tabs and ZERO formulas inside RAW tabs
+        # Verify exact headers on RAW tabs and ZERO formulas inside all 4 RAW tabs
         self.assertEqual(payloads["📥 RAW_CHANNEL_DAILY"][0], RAW_CHANNEL_DAILY_HEADERS)
         self.assertEqual(payloads["📥 RAW_VIDEO_SNAPSHOT"][0], RAW_VIDEO_SNAPSHOT_HEADERS)
         self.assertEqual(payloads["📥 RAW_TRAFFIC_WEEKLY"][0], RAW_TRAFFIC_WEEKLY_HEADERS)
-        for raw_tab in ("📥 RAW_CHANNEL_DAILY", "📥 RAW_VIDEO_SNAPSHOT", "📥 RAW_TRAFFIC_WEEKLY"):
+        self.assertEqual(payloads["📥 RAW_PLAYLIST_SNAPSHOT"][0], RAW_PLAYLIST_SNAPSHOT_HEADERS)
+        for raw_tab in ("📥 RAW_CHANNEL_DAILY", "📥 RAW_VIDEO_SNAPSHOT", "📥 RAW_TRAFFIC_WEEKLY", "📥 RAW_PLAYLIST_SNAPSHOT"):
             for row in payloads[raw_tab]:
                 for cell in row:
                     self.assertFalse(str(cell).startswith("="), f"Formula forbidden in {raw_tab}: {cell}")
 
-        # Verify exact 7-column SIGNALS_OUT contract and 8 canonical signals
+        # Verify exact 7-column SIGNALS_OUT contract and all 11 canonical signals
         sig_rows = payloads["📤 SIGNALS_OUT"]
         self.assertEqual(sig_rows[0], SIGNALS_OUT_HEADERS)
         self.assertEqual(len(sig_rows[0]), 7)
@@ -208,7 +210,13 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
             "YT_CANVAS_NOMAD_ENGAGED_7D",
             "YT_GILDED_AI_ENGAGED_7D",
             "YT_CREATIVE_VELOCITY_XP_7D",
+            "YT_ARTIFACT_XP_7D",
+            "YT_BEHAVIORAL_CONSCIENTIOUSNESS",
+            "YT_BLENDED_CONSCIENTIOUSNESS",
         ])
+
+        # Verify LOOKER_YOUTUBE exposes all 27 zero-PII metric rows (incl. Artifact XP & Conscientiousness)
+        self.assertEqual(len(payloads["LOOKER_YOUTUBE"]) - 1, 27)
 
         # Verify MODULE_META!B11 is Hub_Spreadsheet_ID and intentionally blank (standalone)
         meta_rows = payloads["🧩 MODULE_META"]
@@ -247,7 +255,7 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         self.assertEqual(len(funcs), len(set(funcs)), f"Duplicate functions in bundle: {funcs}")
 
         # Required entrypoints present
-        for req_fn in ("onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel", "runManualYouTubeSync", "installDailyYouTubeTrigger"):
+        for req_fn in ("onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel", "runManualYouTubeSync", "installDailyYouTubeTrigger", "syncAllChannelPlaylists"):
             self.assertIn(req_fn, funcs)
 
         # Never uses search.list (100 quota units/call)
