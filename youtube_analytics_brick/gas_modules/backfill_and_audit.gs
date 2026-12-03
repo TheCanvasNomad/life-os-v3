@@ -79,6 +79,7 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
           '&sort=day';
 
         try {
+          const splitMap = syncChannelDailyFormatSplit_(ch, token, startDate, endDate);
           const data = ytApiGet_(url, token);
           const colNames = (data.columnHeaders || []).map(function (h) { return h.name; });
           const rows = data.rows || [];
@@ -89,6 +90,7 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
             const dayStr = String(m.day || '');
             if (!dayStr) continue;
             const compKey = ch.channelKey + '|' + dayStr;
+            const sp = splitMap[dayStr] || { longViews: 0, longMin: 0, shortViews: 0, shortMin: 0 };
 
             incoming.push([
               compKey,
@@ -106,7 +108,11 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
               ch.monetizedFlag ? Number(m.estimatedRevenue || 0) : '',
               ch.monetizedFlag ? Number(m.adRevenue || 0) : '',
               ch.monetizedFlag ? Number(m.monetizedPlaybacks || 0) : '',
-              ''
+              '',
+              Number(sp.longViews || 0),
+              Number(sp.longMin || 0),
+              Number(sp.shortViews || 0),
+              Number(sp.shortMin || 0)
             ]);
           }
         } catch (err) {
@@ -115,7 +121,7 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
       }
 
       if (incoming.length > 0) {
-        upsertByCompositeKey_(dailySheet, incoming, 16, true);
+        upsertByCompositeKey_(dailySheet, incoming, 20, true);
         totalUpserted += incoming.length;
         channelsBackfilled++;
         updateChannelRegistryStatus_(ss, ch.rowNumber, ch.channelId, 'SYNCED_OK');
@@ -130,8 +136,28 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
 }
 
 /**
+ * Canonical audit & enhancement verification entrypoint (alias matching
+ * enhance_youtube_analytics_engine.gs): ensures Q:T format-split headers exist
+ * on 📥 RAW_CHANNEL_DAILY, enforces hideGridlines on all 15 tabs, and audits
+ * every cell for #REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!.
+ *
+ * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
+ */
+function auditAndEnhanceYouTubeEngine() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const daily = ss.getSheetByName(YT_CONFIG.TABS.RAW_DAILY);
+  if (daily) {
+    daily.getRange('Q1:T1').setValues([[
+      'Long_Form_Views', 'Long_Form_Watch_Minutes',
+      'Short_Form_Views', 'Short_Form_Watch_Minutes'
+    ]]);
+  }
+  return auditYouTubeEngineFormulas();
+}
+
+/**
  * Scans all tabs of YouTube_Analytics_Engine for spreadsheet formula errors and
- * ensures hideGridlines: true is active across all 13 tabs.
+ * ensures hideGridlines: true is active across all 15 tabs.
  *
  * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
  */

@@ -2,13 +2,15 @@
   "registry_key": "ID_YOUTUBE_ANALYTICS",
   "name": "YouTube_Analytics_Engine",
   "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
-  "audited_utc": "2026-12-03T06:05:00Z",
-  "version": "1.2.0",
+  "audited_utc": "2026-12-03T06:23:00Z",
+  "version": "1.3.0",
   "relay_status": "STANDALONE_MODE",
   "privacy_boundary": "STRICT_ZERO_PII",
-  "tab_count": 13,
+  "tab_count": 15,
   "live_tabs": [
     "\ud83d\udcca YT_EXECUTIVE_HUD",
+    "\ud83e\udded HUD_CANVAS_NOMAD",
+    "\ud83e\udd16 HUD_GILDED_AI",
     "\ud83e\uddee METRICS_ENGINE",
     "\ud83c\udf31 GROWTH_LEDGER",
     "\ud83d\udce5 RAW_CHANNEL_DAILY",
@@ -24,18 +26,30 @@
   ],
   "signals_count": 11,
   "looker_rows": 27,
-  "hud_charts_count": 3,
+  "hud_mirrors": [
+    "\ud83d\udcca YT_EXECUTIVE_HUD",
+    "\ud83e\udded HUD_CANVAS_NOMAD",
+    "\ud83e\udd16 HUD_GILDED_AI"
+  ],
+  "hud_charts_total": 9,
   "hud_horizons": 9,
+  "raw_daily_format_split_cols": "Q:T (Long_Form_Views, Long_Form_Watch_Minutes, Short_Form_Views, Short_Form_Watch_Minutes)",
   "formula_errors": 0,
   "total_merges": 0,
   "hide_gridlines_all": true,
   "channels_synced": {
     "CANVAS_NOMAD": {
       "videos_indexed": 1837,
+      "long_form": 318,
+      "shorts": 1519,
+      "playlists": 162,
       "catalog_views": 1963543
     },
     "GILDED_AI": {
       "videos_indexed": 129,
+      "long_form": 129,
+      "shorts": 0,
+      "playlists": 65,
       "catalog_views": 3197
     }
   }

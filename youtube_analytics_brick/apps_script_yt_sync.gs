@@ -7,9 +7,9 @@
  *   1. config_and_helpers.gs  (Zero hardcoded secrets/IDs, ISO-8601 parser, upsert)
  *   2. oauth_multi_channel.gs (Multi-Brand-Account OAuth2 + ScriptProperties tokens)
  *   3. playlists_sync.gs      (playlists.list 1 unit/50 playlists -> Artifact XP)
- *   4. yt_api_sync.gs         (Two-Tier quota-safe sync: 3d daily + Pass A/B videos)
+ *   4. yt_api_sync.gs         (Two-Tier quota-safe sync + syncChannelDailyFormatSplit_ Q:T)
  *   5. calendar_milestones.gs (Zero-PII "Life OS" Calendar milestone & surge logger)
- *   6. backfill_and_audit.gs  (5-Year daily backfill + 13-tab formula error auditor)
+ *   6. backfill_and_audit.gs  (5-Year daily backfill w/ Q:T split + auditAndEnhanceYouTubeEngine)
  *   7. main.gs                (📺 YouTube Engine menu & Daily 4:00 AM trigger)
  *
  * Host Spreadsheet: YouTube_Analytics_Engine (standalone outside live Hub)
@@ -32,6 +32,8 @@
 const YT_CONFIG = {
   TABS: {
     HUD: '📊 YT_EXECUTIVE_HUD',
+    HUD_CANVAS_NOMAD: '🧭 HUD_CANVAS_NOMAD',
+    HUD_GILDED_AI: '🤖 HUD_GILDED_AI',
     METRICS: '🧮 METRICS_ENGINE',
     GROWTH: '🌱 GROWTH_LEDGER',
     RAW_DAILY: '📥 RAW_CHANNEL_DAILY',
@@ -689,9 +691,13 @@ function syncAllRegisteredYouTubeChannels_(ss) {
       // Playlist Artifacts Snapshot (1 quota unit per 50 playlists -> feeds Artifact_XP)
       totalPlaylistsIndexed += syncChannelPlaylistsForToken_(ch, token, playlistSheet);
 
-      // Tier 1: Channel Daily 3-day rolling lookback upsert (today-lookback..today-1)
+      // Tier 1: Channel Daily 3-day rolling lookback upsert (today-lookback..today-1) + Long/Short Format Split (Cols Q:T)
+      const lookback = Math.max(3, Number(params.Upsert_Lookback_Days) || 3);
+      const dailyStart = formatUtcDateOffset_(-lookback);
+      const dailyEnd = formatUtcDateOffset_(-1);
+      const formatSplitByDay = syncChannelDailyFormatSplit_(ch, token, dailyStart, dailyEnd);
       const dailyCount = syncChannelDailyMetrics_(
-        ch, token, params, videoResult.publishedByDate, dailySheet
+        ch, token, params, videoResult.publishedByDate, formatSplitByDay, dailySheet
       );
       totalDailyRows += dailyCount;
 
@@ -741,21 +747,113 @@ function fetchAuthorizedChannelInfo_(accessToken) {
 }
 
 /**
+ * Fetches daily Long-Form vs. Short-Form views & watch minutes via YouTube
+ * Analytics API v2 (`dimensions=day,creatorContentType`: VIDEO_ON_DEMAND +
+ * LIVE_STREAM -> Long-Form YPP 4,000h core; SHORTS -> Short-Form 10M/90d funnel).
+ * Gracefully falls back to `dimensions=day,insightTrafficSourceType` if needed.
+ *
+ * @param {Object} ch Channel registry record
+ * @param {string} accessToken Bearer token
+ * @param {string} startDate YYYY-MM-DD
+ * @param {string} endDate YYYY-MM-DD
+ * @return {Object<string, {longViews: number, longMin: number, shortViews: number, shortMin: number}>}
+ */
+function syncChannelDailyFormatSplit_(ch, accessToken, startDate, endDate) {
+  const byDay = {};
+
+  function ensureDay_(d) {
+    if (!byDay[d]) {
+      byDay[d] = { longViews: 0, longMin: 0, shortViews: 0, shortMin: 0 };
+    }
+    return byDay[d];
+  }
+
+  // Primary: Official YouTube Analytics API v2 `creatorContentType` dimension
+  try {
+    const url =
+      'https://youtubeanalytics.googleapis.com/v2/reports' +
+      '?ids=channel==MINE' +
+      '&startDate=' + startDate +
+      '&endDate=' + endDate +
+      '&metrics=views,estimatedMinutesWatched' +
+      '&dimensions=day,creatorContentType' +
+      '&sort=day';
+    const data = ytApiGet_(url, accessToken);
+    const rows = data.rows || [];
+    for (let i = 0; i < rows.length; i++) {
+      const dayStr = String(rows[i][0] || '');
+      const ctype = String(rows[i][1] || '').toUpperCase();
+      const vw = Number(rows[i][2] || 0);
+      const wm = Number(rows[i][3] || 0);
+      if (!dayStr) continue;
+      const bucket = ensureDay_(dayStr);
+      if (ctype === 'SHORTS') {
+        bucket.shortViews += vw;
+        bucket.shortMin += wm;
+      } else {
+        // VIDEO_ON_DEMAND & LIVE_STREAM -> Long-Form YPP 4,000h Core
+        bucket.longViews += vw;
+        bucket.longMin += wm;
+      }
+    }
+    return byDay;
+  } catch (err) {
+    Logger.log('creatorContentType fallback to trafficSource for ' + ch.channelKey + ': ' + err.message);
+  }
+
+  // Fallback: `day,insightTrafficSourceType` (SHORTS feed -> Short-Form; remainder -> Long-Form)
+  try {
+    const fbUrl =
+      'https://youtubeanalytics.googleapis.com/v2/reports' +
+      '?ids=channel==MINE' +
+      '&startDate=' + startDate +
+      '&endDate=' + endDate +
+      '&metrics=views,estimatedMinutesWatched' +
+      '&dimensions=day,insightTrafficSourceType' +
+      '&sort=day';
+    const fbData = ytApiGet_(fbUrl, accessToken);
+    const fbRows = fbData.rows || [];
+    for (let i = 0; i < fbRows.length; i++) {
+      const dayStr = String(fbRows[i][0] || '');
+      const src = String(fbRows[i][1] || '').toUpperCase();
+      const vw = Number(fbRows[i][2] || 0);
+      const wm = Number(fbRows[i][3] || 0);
+      if (!dayStr) continue;
+      const bucket = ensureDay_(dayStr);
+      if (src === 'SHORTS') {
+        bucket.shortViews += vw;
+        bucket.shortMin += wm;
+      } else {
+        bucket.longViews += vw;
+        bucket.longMin += wm;
+      }
+    }
+  } catch (fbErr) {
+    Logger.log('Format split fallback skipped for ' + ch.channelKey + ': ' + fbErr.message);
+  }
+
+  return byDay;
+}
+
+/**
  * TIER 1: Channel Daily Upsert (today - Upsert_Lookback_Days through today - 1).
- * Auto-heals YouTube's 48-hour reporting lag.
+ * Auto-heals YouTube's 48-hour reporting lag and writes Cols A:T (including
+ * Long_Form vs. Short_Form views & watch minutes in Cols Q:T).
  *
  * @param {Object} ch
  * @param {string} accessToken
  * @param {Object} params
  * @param {Object<string, number>} publishedByDate
+ * @param {Object} formatSplitByDay Map returned by syncChannelDailyFormatSplit_()
  * @param {GoogleAppsScript.Spreadsheet.Sheet} dailySheet
  * @return {number} Number of daily rows upserted
  */
-function syncChannelDailyMetrics_(ch, accessToken, params, publishedByDate, dailySheet) {
+function syncChannelDailyMetrics_(ch, accessToken, params, publishedByDate, formatSplitByDay, dailySheet) {
   const lookback = Math.max(3, Number(params.Upsert_Lookback_Days) || 3);
   const startDate = formatUtcDateOffset_(-lookback);
   const endDate = formatUtcDateOffset_(-1);
   const metrics = buildAnalyticsMetricsList_(ch.monetizedFlag, false);
+  const splitMap = formatSplitByDay || {};
 
   const url =
     'https://youtubeanalytics.googleapis.com/v2/reports' +
@@ -779,6 +877,7 @@ function syncChannelDailyMetrics_(ch, accessToken, params, publishedByDate, dail
     const dayStr = String(rowMap.day || '');
     if (!dayStr) continue;
     const compKey = ch.channelKey + '|' + dayStr;
+    const sp = splitMap[dayStr] || { longViews: 0, longMin: 0, shortViews: 0, shortMin: 0 };
 
     incoming.push([
       compKey,
@@ -796,11 +895,15 @@ function syncChannelDailyMetrics_(ch, accessToken, params, publishedByDate, dail
       ch.monetizedFlag ? Number(rowMap.estimatedRevenue || 0) : '',
       ch.monetizedFlag ? Number(rowMap.adRevenue || 0) : '',
       ch.monetizedFlag ? Number(rowMap.monetizedPlaybacks || 0) : '',
-      '' // Ad_Impressions populated if ad-impressions metric added
+      '', // Ad_Impressions
+      Number(sp.longViews || 0),
+      Number(sp.longMin || 0),
+      Number(sp.shortViews || 0),
+      Number(sp.shortMin || 0)
     ]);
   }
 
-  upsertByCompositeKey_(dailySheet, incoming, 16, true);
+  upsertByCompositeKey_(dailySheet, incoming, 20, true);
   return incoming.length;
 }
 
@@ -1180,6 +1283,7 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
           '&sort=day';
 
         try {
+          const splitMap = syncChannelDailyFormatSplit_(ch, token, startDate, endDate);
           const data = ytApiGet_(url, token);
           const colNames = (data.columnHeaders || []).map(function (h) { return h.name; });
           const rows = data.rows || [];
@@ -1190,6 +1294,7 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
             const dayStr = String(m.day || '');
             if (!dayStr) continue;
             const compKey = ch.channelKey + '|' + dayStr;
+            const sp = splitMap[dayStr] || { longViews: 0, longMin: 0, shortViews: 0, shortMin: 0 };
 
             incoming.push([
               compKey,
@@ -1207,7 +1312,11 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
               ch.monetizedFlag ? Number(m.estimatedRevenue || 0) : '',
               ch.monetizedFlag ? Number(m.adRevenue || 0) : '',
               ch.monetizedFlag ? Number(m.monetizedPlaybacks || 0) : '',
-              ''
+              '',
+              Number(sp.longViews || 0),
+              Number(sp.longMin || 0),
+              Number(sp.shortViews || 0),
+              Number(sp.shortMin || 0)
             ]);
           }
         } catch (err) {
@@ -1216,7 +1325,7 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
       }
 
       if (incoming.length > 0) {
-        upsertByCompositeKey_(dailySheet, incoming, 16, true);
+        upsertByCompositeKey_(dailySheet, incoming, 20, true);
         totalUpserted += incoming.length;
         channelsBackfilled++;
         updateChannelRegistryStatus_(ss, ch.rowNumber, ch.channelId, 'SYNCED_OK');
@@ -1231,8 +1340,28 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
 }
 
 /**
+ * Canonical audit & enhancement verification entrypoint (alias matching
+ * enhance_youtube_analytics_engine.gs): ensures Q:T format-split headers exist
+ * on 📥 RAW_CHANNEL_DAILY, enforces hideGridlines on all 15 tabs, and audits
+ * every cell for #REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!.
+ *
+ * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
+ */
+function auditAndEnhanceYouTubeEngine() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const daily = ss.getSheetByName(YT_CONFIG.TABS.RAW_DAILY);
+  if (daily) {
+    daily.getRange('Q1:T1').setValues([[
+      'Long_Form_Views', 'Long_Form_Watch_Minutes',
+      'Short_Form_Views', 'Short_Form_Watch_Minutes'
+    ]]);
+  }
+  return auditYouTubeEngineFormulas();
+}
+
+/**
  * Scans all tabs of YouTube_Analytics_Engine for spreadsheet formula errors and
- * ensures hideGridlines: true is active across all 13 tabs.
+ * ensures hideGridlines: true is active across all 15 tabs.
  *
  * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
  */

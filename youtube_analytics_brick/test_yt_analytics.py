@@ -181,13 +181,26 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         mon_vid = build_analytics_metrics_list(monetized=True, for_video_pass=True)
         self.assertIn("estimatedRevenue", mon_vid)
 
-    def test_13_tab_schema_and_formula_compliance(self):
-        self.assertEqual(len(TAB_SPECS), 13)
+    def test_15_tab_schema_and_formula_compliance(self):
+        self.assertEqual(len(TAB_SPECS), 15)
         payloads = build_all_tab_payloads()
         self.assertEqual(set(payloads.keys()), {t[0] for t in TAB_SPECS})
 
-        # Verify exact headers on RAW tabs and ZERO formulas inside all 4 RAW tabs
+        # Verify all 3 dedicated Studio Mirror HUDs exist with 15-col 9-horizon YPP matrix
+        for hud_tab in ("📊 YT_EXECUTIVE_HUD", "🧭 HUD_CANVAS_NOMAD", "🤖 HUD_GILDED_AI"):
+            self.assertIn(hud_tab, payloads)
+            self.assertEqual(len(payloads[hud_tab][4][0:15]), 15)
+            self.assertIn("Long-Form Watch Hrs", payloads[hud_tab][4])
+            self.assertIn("Short-Form Watch Hrs", payloads[hud_tab][4])
+            self.assertIn("Long-Form Watch %", payloads[hud_tab][4])
+
+        # Verify exact headers on RAW tabs (incl. Q:T format split) and ZERO formulas inside all 4 RAW tabs
         self.assertEqual(payloads["📥 RAW_CHANNEL_DAILY"][0], RAW_CHANNEL_DAILY_HEADERS)
+        self.assertEqual(len(RAW_CHANNEL_DAILY_HEADERS), 20)
+        self.assertEqual(
+            RAW_CHANNEL_DAILY_HEADERS[16:20],
+            ["Long_Form_Views", "Long_Form_Watch_Minutes", "Short_Form_Views", "Short_Form_Watch_Minutes"],
+        )
         self.assertEqual(payloads["📥 RAW_VIDEO_SNAPSHOT"][0], RAW_VIDEO_SNAPSHOT_HEADERS)
         self.assertEqual(payloads["📥 RAW_TRAFFIC_WEEKLY"][0], RAW_TRAFFIC_WEEKLY_HEADERS)
         self.assertEqual(payloads["📥 RAW_PLAYLIST_SNAPSHOT"][0], RAW_PLAYLIST_SNAPSHOT_HEADERS)
@@ -254,8 +267,12 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         funcs = re.findall(r"^function\s+([A-Za-z0-9_]+)\s*\(", txt, re.M)
         self.assertEqual(len(funcs), len(set(funcs)), f"Duplicate functions in bundle: {funcs}")
 
-        # Required entrypoints present
-        for req_fn in ("onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel", "runManualYouTubeSync", "installDailyYouTubeTrigger", "syncAllChannelPlaylists"):
+        # Required entrypoints present (incl. syncChannelDailyFormatSplit_ & auditAndEnhanceYouTubeEngine)
+        for req_fn in (
+            "onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel",
+            "runManualYouTubeSync", "installDailyYouTubeTrigger", "syncAllChannelPlaylists",
+            "syncChannelDailyFormatSplit_", "backfillHistoricalYouTubeDaily", "auditAndEnhanceYouTubeEngine",
+        ):
             self.assertIn(req_fn, funcs)
 
         # Never uses search.list (100 quota units/call)

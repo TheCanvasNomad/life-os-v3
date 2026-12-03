@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-03T04:55:00Z",
+  "last_updated_utc": "2026-12-03T06:23:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4096,6 +4096,8 @@
       "relay_status": "STANDALONE_OUTSIDE_HUB_FOR_OAUTH_TEST",
       "live_tabs": [
         "\ud83d\udcca YT_EXECUTIVE_HUD",
+        "\ud83e\udded HUD_CANVAS_NOMAD",
+        "\ud83e\udd16 HUD_GILDED_AI",
         "\ud83e\uddee METRICS_ENGINE",
         "\ud83c\udf31 GROWTH_LEDGER",
         "\ud83d\udce5 RAW_CHANNEL_DAILY",
