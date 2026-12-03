@@ -120,7 +120,9 @@ function syncAllRegisteredYouTubeChannels_(ss) {
       // Weekly Traffic Sources rollup
       syncTrafficSourcesWeekly_(ch, token, trafficSheet);
 
-      updateChannelRegistryStatus_(ss, ch.rowNumber, channelId, 'SYNCED_OK');
+      updateChannelRegistryStatus_(
+        ss, ch.rowNumber, channelId, 'SYNCED_OK', chInfo.subscriberCount, chInfo.publishedAt
+      );
       channelsSynced++;
 
       // Zero-PII Calendar Milestone Check (subscriber milestones + Momentum >= 1.50)
@@ -140,14 +142,14 @@ function syncAllRegisteredYouTubeChannels_(ss) {
 }
 
 /**
- * Fetches authorized channel's ID, uploads playlist ID, and lifetime subscriber count
- * (1 quota unit via channels.list).
+ * Fetches authorized channel's ID, uploads playlist ID, lifetime subscriber count,
+ * and Day-1 creation date (publishedAt) in 1 quota unit via channels.list.
  *
  * @param {string} accessToken
- * @return {{channelId: string, uploadsPlaylistId: string, subscriberCount: number}}
+ * @return {{channelId: string, uploadsPlaylistId: string, subscriberCount: number, publishedAt: string}}
  */
 function fetchAuthorizedChannelInfo_(accessToken) {
-  const url = 'https://www.googleapis.com/youtube/v3/channels?part=contentDetails,statistics&mine=true';
+  const url = 'https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails,statistics&mine=true';
   const data = ytApiGet_(url, accessToken);
   if (!data.items || data.items.length === 0) {
     throw new Error('No YouTube channel returned for authorized OAuth token.');
@@ -158,7 +160,8 @@ function fetchAuthorizedChannelInfo_(accessToken) {
     uploadsPlaylistId: item.contentDetails && item.contentDetails.relatedPlaylists
       ? item.contentDetails.relatedPlaylists.uploads
       : '',
-    subscriberCount: Number((item.statistics && item.statistics.subscriberCount) || 0)
+    subscriberCount: Number((item.statistics && item.statistics.subscriberCount) || 0),
+    publishedAt: String((item.snippet && item.snippet.publishedAt) || '').slice(0, 10)
   };
 }
 

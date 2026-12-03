@@ -1,32 +1,40 @@
 /**
  * ============================================================================
- * LIFE OS v3.0 — 5-YEAR HISTORICAL DAILY BACKFILL & FORMULA-ERROR AUDITOR
+ * LIFE OS v3.0 — DAY-1 HISTORICAL DAILY BACKFILL & 16-TAB ENGINE AUDITOR
  * Module: youtube_analytics_brick/gas_modules/backfill_and_audit.gs
  * ============================================================================
  * Provides:
- *   1. backfillHistoricalYouTubeDaily(yearsBack): Pulls up to 5 years of daily
- *      channel analytics in safe 365-day chunks (today - yearsBack*365 .. today - 1)
- *      into formula-free 📥 RAW_CHANNEL_DAILY so all 9 HUD horizons (Daily through
- *      5-Year + Lifetime) immediately hydrate with real historical YouTube Studio data.
- *   2. auditYouTubeEngineFormulas(): Scans all 13 tabs for formula error tokens
- *      (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!) and logs a clean report.
+ *   1. backfillHistoricalYouTubeData(): Pulls historical daily channel analytics
+ *      (including Long-Form vs. Short-Form watch splits in Cols Q:T) back to each
+ *      authorized channel's exact Day-1 creation date (snippet.publishedAt) in
+ *      quota-safe 365-day chunks, while refreshing live Current_Subscribers (Col K)
+ *      and Channel_Created_Date (Col L) on ⚙️ CHANNEL_REGISTRY.
+ *   2. backfillHistoricalYouTubeDaily(): Backward-compatible alias calling
+ *      backfillHistoricalYouTubeData().
+ *   3. auditAndEnhanceYouTubeEngine() / auditYouTubeEngineFormulas(): Verifies
+ *      schema headers (RAW_CHANNEL_DAILY Q1:T1, CHANNEL_REGISTRY K1:L1), enforces
+ *      hideGridlines: true across all 16 tabs (incl. 💰 YPP_MONETIZATION_RADAR &
+ *      1,825-row 5-year engines), and audits for #REF!, #DIV/0!, #VALUE!, #NAME?,
+ *      #N/A, #NUM!, #ERROR!.
  * ============================================================================
  */
 
 /**
- * Backfills up to `yearsBack` (default 5) of daily YouTube Analytics data across
- * all authorized channels in ⚙️ CHANNEL_REGISTRY in quota-safe 365-day chunks.
+ * Pulls historical daily metrics (including Long-Form vs. Short-Form watch
+ * splits in Cols Q:T) back to each authorized channel's exact Day-1 creation
+ * date in safe 365-day chunks.
  *
- * @param {number} yearsBack Optional number of years to backfill (default 5, max 5)
- * @return {{channelsBackfilled: number, totalDailyRowsUpserted: number}}
+ * @param {string=} overrideStartDate Optional YYYY-MM-DD start override
+ * @return {{channelsBackfilled: number, totalDailyRowsUpserted: number, channels: Array<Object>}}
  */
-function backfillHistoricalYouTubeDaily(yearsBack) {
+function backfillHistoricalYouTubeData(overrideStartDate) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) {
     Logger.log('Another YouTube sync/backfill is currently running; skipping.');
-    return { channelsBackfilled: 0, totalDailyRowsUpserted: 0 };
+    return { channelsBackfilled: 0, totalDailyRowsUpserted: 0, channels: [] };
   }
 
+  const startedAtMs = Date.now();
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const props = PropertiesService.getScriptProperties();
@@ -35,10 +43,15 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
     const videoSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_VIDEOS);
     if (!dailySheet) throw new Error('Missing tab: ' + YT_CONFIG.TABS.RAW_DAILY);
 
-    const years = Math.min(5, Math.max(1, Number(yearsBack) || 5));
+    // Ensure Q1:T1 format-split headers exist on 📥 RAW_CHANNEL_DAILY
+    dailySheet.getRange('Q1:T1').setValues([[
+      'Long_Form_Views', 'Long_Form_Watch_Minutes',
+      'Short_Form_Views', 'Short_Form_Watch_Minutes'
+    ]]);
 
-    // Pre-index video publish counts per channel|YYYY-MM-DD from 📥 RAW_VIDEO_SNAPSHOT
+    // Pre-index video publish counts + earliest video publish date per channel
     const publishedByChanDate = {};
+    const earliestVidByChan = {};
     if (videoSheet && videoSheet.getLastRow() >= 2) {
       const vRows = videoSheet.getRange(2, 2, videoSheet.getLastRow() - 1, 3).getValues();
       for (let i = 0; i < vRows.length; i++) {
@@ -47,39 +60,58 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
         if (ck && pd) {
           const k = ck + '|' + pd;
           publishedByChanDate[k] = (publishedByChanDate[k] || 0) + 1;
+          if (!earliestVidByChan[ck] || pd < earliestVidByChan[ck]) {
+            earliestVidByChan[ck] = pd;
+          }
         }
       }
     }
 
+    const yesterday = formatUtcDateOffset_(-1);
+    const default5YrStart = formatUtcDateOffset_(-1825);
     let channelsBackfilled = 0;
     let totalUpserted = 0;
+    const summary = [];
 
     for (let i = 0; i < channels.length; i++) {
       const ch = channels[i];
       if (!props.getProperty(ch.oauthPropKey)) continue;
 
       const token = getAccessTokenForChannel(ch.channelKey, ch.oauthPropKey);
+      const chInfo = fetchAuthorizedChannelInfo_(token);
+      const channelId = chInfo.channelId || ch.channelId;
+
+      // Determine exact Day-1 start date (override -> channel snippet.publishedAt -> earliest video -> 5y ago)
+      const day1Start =
+        (overrideStartDate && /^\d{4}-\d{2}-\d{2}$/.test(String(overrideStartDate)))
+          ? String(overrideStartDate)
+          : (chInfo.publishedAt || earliestVidByChan[ch.channelKey] || default5YrStart);
+
       const metrics = buildAnalyticsMetricsList_(ch.monetizedFlag, false);
       const incoming = [];
+      let cursor = day1Start;
+      let chunksDone = 0;
 
-      // Fetch in 365-day chunks to respect YouTube Analytics pagination & Apps Script timeout
-      for (let y = years; y >= 1; y--) {
-        const startOffset = -(y * 365);
-        const endOffset = (y === 1) ? -1 : -((y - 1) * 365 + 1);
-        const startDate = formatUtcDateOffset_(startOffset);
-        const endDate = formatUtcDateOffset_(endOffset);
+      // Walk chronologically in safe 365-day chunks from Day 1 through yesterday
+      while (cursor <= yesterday) {
+        if (Date.now() - startedAtMs > 270000) {
+          Logger.log('Approaching Apps Script time guard; committing fetched rows for ' + ch.channelKey + ' up to ' + cursor);
+          break;
+        }
+        const rawEnd = addUtcDays_(cursor, 364);
+        const chunkEnd = rawEnd < yesterday ? rawEnd : yesterday;
 
         const url =
           'https://youtubeanalytics.googleapis.com/v2/reports' +
           '?ids=channel==MINE' +
-          '&startDate=' + startDate +
-          '&endDate=' + endDate +
+          '&startDate=' + cursor +
+          '&endDate=' + chunkEnd +
           '&metrics=' + encodeURIComponent(metrics.join(',')) +
           '&dimensions=day' +
           '&sort=day';
 
         try {
-          const splitMap = syncChannelDailyFormatSplit_(ch, token, startDate, endDate);
+          const splitMap = syncChannelDailyFormatSplit_(ch, token, cursor, chunkEnd);
           const data = ytApiGet_(url, token);
           const colNames = (data.columnHeaders || []).map(function (h) { return h.name; });
           const rows = data.rows || [];
@@ -115,33 +147,66 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
               Number(sp.shortMin || 0)
             ]);
           }
+          chunksDone++;
         } catch (err) {
-          Logger.log('Backfill chunk (' + startDate + '..' + endDate + ') skipped for ' + ch.channelKey + ': ' + err.message);
+          Logger.log('Day-1 backfill chunk (' + cursor + '..' + chunkEnd + ') skipped for ' + ch.channelKey + ': ' + err.message);
         }
+
+        cursor = addUtcDays_(chunkEnd, 1);
       }
 
       if (incoming.length > 0) {
         upsertByCompositeKey_(dailySheet, incoming, 20, true);
         totalUpserted += incoming.length;
         channelsBackfilled++;
-        updateChannelRegistryStatus_(ss, ch.rowNumber, ch.channelId, 'SYNCED_OK');
       }
+
+      // Always refresh live subscriber count & Day-1 creation date in ⚙️ CHANNEL_REGISTRY (Cols K:L)
+      updateChannelRegistryStatus_(
+        ss, ch.rowNumber, channelId, 'SYNCED_OK', chInfo.subscriberCount, day1Start
+      );
+
+      summary.push({
+        channelKey: ch.channelKey,
+        createdDate: day1Start,
+        subscribers: chInfo.subscriberCount,
+        chunksFetched: chunksDone,
+        dailyRowsUpserted: incoming.length
+      });
     }
 
-    Logger.log('Historical Backfill Complete -> Channels: ' + channelsBackfilled + ', Daily Rows Upserted: ' + totalUpserted);
-    return { channelsBackfilled: channelsBackfilled, totalDailyRowsUpserted: totalUpserted };
+    Logger.log('Day-1 Historical Backfill Complete -> ' + JSON.stringify(summary));
+    return {
+      channelsBackfilled: channelsBackfilled,
+      totalDailyRowsUpserted: totalUpserted,
+      channels: summary
+    };
   } finally {
     lock.releaseLock();
   }
 }
 
 /**
- * Canonical audit & enhancement verification entrypoint (alias matching
- * enhance_youtube_analytics_engine.gs): ensures Q:T format-split headers exist
- * on 📥 RAW_CHANNEL_DAILY, enforces hideGridlines on all 15 tabs, and audits
- * every cell for #REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!.
+ * Backward-compatible alias delegating to backfillHistoricalYouTubeData().
  *
- * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
+ * @param {number=} yearsBack Optional years-back window (omitted = full Day-1 creation date)
+ * @return {Object}
+ */
+function backfillHistoricalYouTubeDaily(yearsBack) {
+  if (yearsBack && Number(yearsBack) > 0) {
+    const startOverride = formatUtcDateOffset_(-(Math.min(10, Number(yearsBack)) * 365));
+    return backfillHistoricalYouTubeData(startOverride);
+  }
+  return backfillHistoricalYouTubeData();
+}
+
+/**
+ * Canonical audit & enhancement verification entrypoint: ensures Q1:T1 format-split
+ * headers on 📥 RAW_CHANNEL_DAILY and K1:L1 YPP metadata headers on ⚙️ CHANNEL_REGISTRY,
+ * enforces hideGridlines: true across all 16 tabs (incl. 💰 YPP_MONETIZATION_RADAR),
+ * and audits every tab (incl. 1,825-row 5-year engines) for spreadsheet formula errors.
+ *
+ * @return {{timestampUtc: string, tabCount: number, hasYppRadar: boolean, engineCapacityRows: number, errorsFound: Array<Object>}}
  */
 function auditAndEnhanceYouTubeEngine() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -152,35 +217,50 @@ function auditAndEnhanceYouTubeEngine() {
       'Short_Form_Views', 'Short_Form_Watch_Minutes'
     ]]);
   }
+  const reg = ss.getSheetByName(YT_CONFIG.TABS.REGISTRY);
+  if (reg) {
+    reg.getRange('K1:L1').setValues([['Current_Subscribers', 'Channel_Created_Date']]);
+  }
   return auditYouTubeEngineFormulas();
 }
 
 /**
- * Scans all tabs of YouTube_Analytics_Engine for spreadsheet formula errors and
- * ensures hideGridlines: true is active across all 15 tabs.
+ * Scans all 16 tabs of YouTube_Analytics_Engine for spreadsheet formula errors
+ * (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!) and ensures
+ * hideGridlines: true is active across every tab.
  *
- * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
+ * @return {{timestampUtc: string, tabCount: number, hasYppRadar: boolean, engineCapacityRows: number, errorsFound: Array<Object>}}
  */
 function auditYouTubeEngineFormulas() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const errorTokens = ['#REF!', '#DIV/0!', '#VALUE!', '#NAME?', '#N/A', '#NUM!', '#ERROR!'];
   const errorsFound = [];
   const sheets = ss.getSheets();
+  let hasYppRadar = false;
+  let engineCapacityRows = 0;
 
   for (let s = 0; s < sheets.length; s++) {
     const sh = sheets[s];
+    const name = sh.getName();
+    if (name === YT_CONFIG.TABS.YPP_RADAR) hasYppRadar = true;
     sh.setHiddenGridlines(true);
-    const lastRow = Math.min(sh.getLastRow(), 400);
-    const lastCol = Math.min(sh.getLastColumn(), 22);
-    if (lastRow < 1 || lastCol < 1) continue;
 
-    const vals = sh.getRange(1, 1, lastRow, lastCol).getDisplayValues();
+    const maxR = sh.getLastRow();
+    const lastCol = Math.min(sh.getLastColumn(), 22);
+    if (maxR < 1 || lastCol < 1) continue;
+
+    if (name === YT_CONFIG.TABS.METRICS || name === YT_CONFIG.TABS.GROWTH) {
+      engineCapacityRows = Math.max(engineCapacityRows, maxR - 1);
+    }
+
+    const scanRows = Math.min(maxR, 1850);
+    const vals = sh.getRange(1, 1, scanRows, lastCol).getDisplayValues();
     for (let r = 0; r < vals.length; r++) {
       for (let c = 0; c < vals[r].length; c++) {
         const txt = String(vals[r][c] || '').trim();
         if (errorTokens.indexOf(txt) !== -1) {
           errorsFound.push({
-            tab: sh.getName(),
+            tab: name,
             cell: sh.getRange(r + 1, c + 1).getA1Notation(),
             value: txt
           });
@@ -192,8 +272,10 @@ function auditYouTubeEngineFormulas() {
   const report = {
     timestampUtc: Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC',
     tabCount: sheets.length,
+    hasYppRadar: hasYppRadar,
+    engineCapacityRows: engineCapacityRows,
     errorsFound: errorsFound
   };
-  Logger.log('=== YOUTUBE ENGINE AUDIT REPORT ===\n' + JSON.stringify(report, null, 2));
+  Logger.log('=== YOUTUBE ENGINE 16-TAB AUDIT REPORT ===\n' + JSON.stringify(report, null, 2));
   return report;
 }

@@ -13,11 +13,11 @@ function onOpen() {
     .createMenu('📺 YouTube Engine')
     .addItem('1. Authorize Selected Channel', 'authorizeSelectedChannel')
     .addItem('2. Run Manual Sync Now', 'runManualYouTubeSync')
-    .addItem('3. Backfill 5-Year Daily History', 'backfillHistoricalYouTubeDaily')
+    .addItem('⏪ Backfill Day-1 Historical Data', 'backfillHistoricalYouTubeData')
     .addItem('4. Install Daily 4:00 AM Trigger', 'installDailyYouTubeTrigger')
     .addSeparator()
     .addItem('🔍 Check OAuth & Sync Status', 'showYouTubeEngineStatus')
-    .addItem('🩺 Audit All 13 Tabs for Formula Errors', 'auditYouTubeEngineFormulas')
+    .addItem('🩺 Audit All 16 Tabs for Formula Errors', 'auditAndEnhanceYouTubeEngine')
     .addToUi();
 }
 

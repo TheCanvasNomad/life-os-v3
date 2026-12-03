@@ -181,18 +181,39 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         mon_vid = build_analytics_metrics_list(monetized=True, for_video_pass=True)
         self.assertIn("estimatedRevenue", mon_vid)
 
-    def test_15_tab_schema_and_formula_compliance(self):
-        self.assertEqual(len(TAB_SPECS), 15)
+    def test_16_tab_schema_and_formula_compliance(self):
+        self.assertEqual(len(TAB_SPECS), 16)
         payloads = build_all_tab_payloads()
         self.assertEqual(set(payloads.keys()), {t[0] for t in TAB_SPECS})
 
-        # Verify all 3 dedicated Studio Mirror HUDs exist with 15-col 9-horizon YPP matrix
+        # Verify all 3 dedicated Studio Mirror HUDs have 9-horizon YPP matrix + SEPARATE Long-Form & Short-Form Top 10 Leaderboards
         for hud_tab in ("📊 YT_EXECUTIVE_HUD", "🧭 HUD_CANVAS_NOMAD", "🤖 HUD_GILDED_AI"):
             self.assertIn(hud_tab, payloads)
             self.assertEqual(len(payloads[hud_tab][4][0:15]), 15)
             self.assertIn("Long-Form Watch Hrs", payloads[hud_tab][4])
             self.assertIn("Short-Form Watch Hrs", payloads[hud_tab][4])
             self.assertIn("Long-Form Watch %", payloads[hud_tab][4])
+            self.assertIn("TOP 10 LONG-FORM VIDEOS", str(payloads[hud_tab][27][0]))
+            self.assertIn("F = 'Long_Form'", str(payloads[hud_tab][29][0]))
+            self.assertIn("TOP 10 SHORT-FORM VIDEOS", str(payloads[hud_tab][40][0]))
+            self.assertIn("F = 'Short'", str(payloads[hud_tab][42][0]))
+
+        # Verify 💰 YPP_MONETIZATION_RADAR covers Tier 1 (500/3,000h/3M), Tier 2 (1,000/4,000h/10M) & Daily Pace for both channels
+        ypp = payloads["💰 YPP_MONETIZATION_RADAR"]
+        self.assertEqual(ypp[5][0], "CANVAS_NOMAD")
+        self.assertEqual(ypp[6][0], "GILDED_AI")
+        self.assertEqual(ypp[11][1], 500)
+        self.assertEqual(ypp[11][5], 3000)
+        self.assertEqual(ypp[11][9], 3000000)
+        self.assertEqual(ypp[16][1], 1000)
+        self.assertEqual(ypp[16][5], 4000)
+        self.assertEqual(ypp[16][9], 10000000)
+        self.assertIn("Est_Days_to_T1_(3000h)", ypp[20])
+        self.assertIn("Est_Days_to_T2_(4000h)", ypp[20])
+
+        # Verify 🧮 METRICS_ENGINE & 🌱 GROWTH_LEDGER expanded to 1,825 data rows (5-year capacity = 1,826 incl. header)
+        self.assertEqual(len(payloads["🧮 METRICS_ENGINE"]), 1826)
+        self.assertEqual(len(payloads["🌱 GROWTH_LEDGER"]), 1826)
 
         # Verify exact headers on RAW tabs (incl. Q:T format split) and ZERO formulas inside all 4 RAW tabs
         self.assertEqual(payloads["📥 RAW_CHANNEL_DAILY"][0], RAW_CHANNEL_DAILY_HEADERS)
@@ -267,13 +288,15 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         funcs = re.findall(r"^function\s+([A-Za-z0-9_]+)\s*\(", txt, re.M)
         self.assertEqual(len(funcs), len(set(funcs)), f"Duplicate functions in bundle: {funcs}")
 
-        # Required entrypoints present (incl. syncChannelDailyFormatSplit_ & auditAndEnhanceYouTubeEngine)
+        # Required entrypoints present (incl. Day-1 backfill menu & auditAndEnhanceYouTubeEngine)
         for req_fn in (
             "onOpen", "authorizeChannel", "authCallback", "getAccessTokenForChannel",
             "runManualYouTubeSync", "installDailyYouTubeTrigger", "syncAllChannelPlaylists",
-            "syncChannelDailyFormatSplit_", "backfillHistoricalYouTubeDaily", "auditAndEnhanceYouTubeEngine",
+            "syncChannelDailyFormatSplit_", "backfillHistoricalYouTubeData",
+            "backfillHistoricalYouTubeDaily", "auditAndEnhanceYouTubeEngine",
         ):
             self.assertIn(req_fn, funcs)
+        self.assertIn("⏪ Backfill Day-1 Historical Data", txt)
 
         # Never uses search.list (100 quota units/call)
         self.assertNotIn("youtube/v3/search", txt)

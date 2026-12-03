@@ -15,6 +15,7 @@ const YT_CONFIG = {
     HUD: '📊 YT_EXECUTIVE_HUD',
     HUD_CANVAS_NOMAD: '🧭 HUD_CANVAS_NOMAD',
     HUD_GILDED_AI: '🤖 HUD_GILDED_AI',
+    YPP_RADAR: '💰 YPP_MONETIZATION_RADAR',
     METRICS: '🧮 METRICS_ENGINE',
     GROWTH: '🌱 GROWTH_LEDGER',
     RAW_DAILY: '📥 RAW_CHANNEL_DAILY',
@@ -138,14 +139,17 @@ function readChannelRegistry_(ss) {
 }
 
 /**
- * Updates Channel_ID (Col D), Sync_Status (Col H), and Last_Sync_UTC (Col I) on ⚙️ CHANNEL_REGISTRY.
+ * Updates Channel_ID (Col D), Sync_Status (Col H), Last_Sync_UTC (Col I),
+ * Current_Subscribers (Col K), and Channel_Created_Date (Col L) on ⚙️ CHANNEL_REGISTRY.
  *
  * @param {GoogleAppsScript.Spreadsheet.Spreadsheet} ss
  * @param {number} rowNumber
  * @param {string} channelId
  * @param {string} status
+ * @param {number=} subscriberCount
+ * @param {string=} createdDate
  */
-function updateChannelRegistryStatus_(ss, rowNumber, channelId, status) {
+function updateChannelRegistryStatus_(ss, rowNumber, channelId, status, subscriberCount, createdDate) {
   const sh = ss.getSheetByName(YT_CONFIG.TABS.REGISTRY);
   if (!sh) return;
   if (channelId) {
@@ -153,6 +157,12 @@ function updateChannelRegistryStatus_(ss, rowNumber, channelId, status) {
   }
   sh.getRange(rowNumber, 8).setValue(status);
   sh.getRange(rowNumber, 9).setValue(Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC');
+  if (typeof subscriberCount === 'number' && !isNaN(subscriberCount)) {
+    sh.getRange(rowNumber, 11).setValue(subscriberCount);
+  }
+  if (createdDate) {
+    sh.getRange(rowNumber, 12).setValue(String(createdDate).slice(0, 10));
+  }
 }
 
 /**
@@ -212,4 +222,19 @@ function upsertByCompositeKey_(sheet, incomingRows, numCols, sortByDateCol1) {
 function formatUtcDateOffset_(deltaDays) {
   const d = new Date(Date.now() + deltaDays * 86400000);
   return Utilities.formatDate(d, 'UTC', 'yyyy-MM-dd');
+}
+
+/**
+ * Adds deltaDays to an ISO YYYY-MM-DD UTC date string and returns YYYY-MM-DD.
+ *
+ * @param {string} isoDate
+ * @param {number} deltaDays
+ * @return {string}
+ */
+function addUtcDays_(isoDate, deltaDays) {
+  const parts = String(isoDate || '').slice(0, 10).split('-');
+  if (parts.length !== 3) return formatUtcDateOffset_(deltaDays);
+  const dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  dt.setUTCDate(dt.getUTCDate() + deltaDays);
+  return Utilities.formatDate(dt, 'UTC', 'yyyy-MM-dd');
 }

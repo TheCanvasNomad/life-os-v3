@@ -1,22 +1,10 @@
 /**
- * ============================================================================
- * LIFE OS v3.0 — MULTI-CHANNEL YOUTUBE ANALYTICS ENGINE (apps_script_yt_sync.gs)
- * ============================================================================
- * Copy-paste deployment bundle auto-assembled from Law-2 modular sources in
- * youtube_analytics_brick/gas_modules/:
- *   1. config_and_helpers.gs  (Zero hardcoded secrets/IDs, ISO-8601 parser, upsert)
- *   2. oauth_multi_channel.gs (Multi-Brand-Account OAuth2 + ScriptProperties tokens)
- *   3. playlists_sync.gs      (playlists.list 1 unit/50 playlists -> Artifact XP)
- *   4. yt_api_sync.gs         (Two-Tier quota-safe sync + syncChannelDailyFormatSplit_ Q:T)
- *   5. calendar_milestones.gs (Zero-PII "Life OS" Calendar milestone & surge logger)
- *   6. backfill_and_audit.gs  (5-Year daily backfill w/ Q:T split + auditAndEnhanceYouTubeEngine)
- *   7. main.gs                (📺 YouTube Engine menu & Daily 4:00 AM trigger)
- *
- * Host Spreadsheet: YouTube_Analytics_Engine (standalone outside live Hub)
- * ============================================================================
+ * LIFE OS v3.0 — MULTI-CHANNEL YOUTUBE ANALYTICS ENGINE (SINGLE-PASTE BUNDLE)
+ * Built from Law-2 modular source files in youtube_analytics_brick/gas_modules/.
+ * Zero hardcoded secrets or Spreadsheet IDs.
  */
 
-// >>> MODULE: youtube_analytics_brick/gas_modules/config_and_helpers.gs
+
 /**
  * ============================================================================
  * LIFE OS v3.0 — YOUTUBE ANALYTICS ENGINE CONFIG & PURE HELPERS
@@ -34,6 +22,7 @@ const YT_CONFIG = {
     HUD: '📊 YT_EXECUTIVE_HUD',
     HUD_CANVAS_NOMAD: '🧭 HUD_CANVAS_NOMAD',
     HUD_GILDED_AI: '🤖 HUD_GILDED_AI',
+    YPP_RADAR: '💰 YPP_MONETIZATION_RADAR',
     METRICS: '🧮 METRICS_ENGINE',
     GROWTH: '🌱 GROWTH_LEDGER',
     RAW_DAILY: '📥 RAW_CHANNEL_DAILY',
@@ -157,14 +146,17 @@ function readChannelRegistry_(ss) {
 }
 
 /**
- * Updates Channel_ID (Col D), Sync_Status (Col H), and Last_Sync_UTC (Col I) on ⚙️ CHANNEL_REGISTRY.
+ * Updates Channel_ID (Col D), Sync_Status (Col H), Last_Sync_UTC (Col I),
+ * Current_Subscribers (Col K), and Channel_Created_Date (Col L) on ⚙️ CHANNEL_REGISTRY.
  *
  * @param {GoogleAppsScript.Spreadsheet.Spreadsheet} ss
  * @param {number} rowNumber
  * @param {string} channelId
  * @param {string} status
+ * @param {number=} subscriberCount
+ * @param {string=} createdDate
  */
-function updateChannelRegistryStatus_(ss, rowNumber, channelId, status) {
+function updateChannelRegistryStatus_(ss, rowNumber, channelId, status, subscriberCount, createdDate) {
   const sh = ss.getSheetByName(YT_CONFIG.TABS.REGISTRY);
   if (!sh) return;
   if (channelId) {
@@ -172,6 +164,12 @@ function updateChannelRegistryStatus_(ss, rowNumber, channelId, status) {
   }
   sh.getRange(rowNumber, 8).setValue(status);
   sh.getRange(rowNumber, 9).setValue(Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC');
+  if (typeof subscriberCount === 'number' && !isNaN(subscriberCount)) {
+    sh.getRange(rowNumber, 11).setValue(subscriberCount);
+  }
+  if (createdDate) {
+    sh.getRange(rowNumber, 12).setValue(String(createdDate).slice(0, 10));
+  }
 }
 
 /**
@@ -233,7 +231,21 @@ function formatUtcDateOffset_(deltaDays) {
   return Utilities.formatDate(d, 'UTC', 'yyyy-MM-dd');
 }
 
-// >>> MODULE: youtube_analytics_brick/gas_modules/oauth_multi_channel.gs
+/**
+ * Adds deltaDays to an ISO YYYY-MM-DD UTC date string and returns YYYY-MM-DD.
+ *
+ * @param {string} isoDate
+ * @param {number} deltaDays
+ * @return {string}
+ */
+function addUtcDays_(isoDate, deltaDays) {
+  const parts = String(isoDate || '').slice(0, 10).split('-');
+  if (parts.length !== 3) return formatUtcDateOffset_(deltaDays);
+  const dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  dt.setUTCDate(dt.getUTCDate() + deltaDays);
+  return Utilities.formatDate(dt, 'UTC', 'yyyy-MM-dd');
+}
+
 /**
  * ============================================================================
  * LIFE OS v3.0 — MULTI-BRAND-ACCOUNT YOUTUBE OAUTH2 FLOW
@@ -477,111 +489,6 @@ function resolveOAuthRedirectUri_(props) {
   return serviceUrl;
 }
 
-// >>> MODULE: youtube_analytics_brick/gas_modules/playlists_sync.gs
-/**
- * ============================================================================
- * LIFE OS v3.0 — YOUTUBE PLAYLIST ARTIFACT SYNC (1 QUOTA UNIT PER 50 PLAYLISTS)
- * Module: youtube_analytics_brick/gas_modules/playlists_sync.gs
- * ============================================================================
- * Syncs every playlist created/curated across all authorized channels in
- * ⚙️ CHANNEL_REGISTRY via YouTube Data API v3 (`playlists.list`, mine=true)
- * into formula-free `📥 RAW_PLAYLIST_SNAPSHOT` (Crimson #EF4444), feeding
- * Artifact_XP & Behavioral/Blended Conscientiousness in `🌱 GROWTH_LEDGER`.
- * ============================================================================
- */
-
-/**
- * Syncs playlists for a single already-authenticated channel into 📥 RAW_PLAYLIST_SNAPSHOT.
- *
- * @param {Object} ch Channel registry entry
- * @param {string} accessToken Valid OAuth2 Bearer token
- * @param {GoogleAppsScript.Spreadsheet.Sheet} playlistSheet
- * @return {number} Number of playlists upserted for this channel
- */
-function syncChannelPlaylistsForToken_(ch, accessToken, playlistSheet) {
-  if (!playlistSheet) return 0;
-
-  const incoming = [];
-  const nowUtc = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC';
-  let pageToken = '';
-
-  do {
-    const url =
-      'https://www.googleapis.com/youtube/v3/playlists' +
-      '?part=snippet,contentDetails,status' +
-      '&mine=true' +
-      '&maxResults=50' +
-      (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
-
-    const resp = UrlFetchApp.fetch(url, {
-      method: 'get',
-      headers: { Authorization: 'Bearer ' + accessToken },
-      muteHttpExceptions: true
-    });
-
-    if (resp.getResponseCode() !== 200) {
-      Logger.log('Playlist fetch warning for ' + ch.channelKey + ': HTTP ' + resp.getResponseCode() + ' ' + resp.getContentText());
-      break;
-    }
-
-    const data = JSON.parse(resp.getContentText() || '{}');
-    const items = data.items || [];
-
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
-      const pid = String(item.id || '').trim();
-      if (!pid) continue;
-      const snip = item.snippet || {};
-      const content = item.contentDetails || {};
-      const stat = item.status || {};
-      const createdDate = snip.publishedAt ? String(snip.publishedAt).slice(0, 10) : nowUtc.slice(0, 10);
-
-      incoming.push([
-        pid,
-        ch.channelKey,
-        String(snip.title || '(Untitled Playlist)').slice(0, 140),
-        createdDate,
-        Number(content.itemCount || 0),
-        String(stat.privacyStatus || 'public'),
-        nowUtc
-      ]);
-    }
-
-    pageToken = data.nextPageToken || '';
-  } while (pageToken);
-
-  upsertByCompositeKey_(playlistSheet, incoming, 7, false);
-  return incoming.length;
-}
-
-/**
- * Standalone callable entrypoint: syncs playlists across all authorized channels
- * in ⚙️ CHANNEL_REGISTRY (checks ScriptProperties token rather than brittle Sync_Status).
- *
- * @return {number} Total playlists upserted across all authorized channels
- */
-function syncAllChannelPlaylists() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const props = PropertiesService.getScriptProperties();
-  const channels = readChannelRegistry_(ss);
-  const playlistSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_PLAYLISTS);
-  if (!playlistSheet) {
-    throw new Error('Missing tab: ' + YT_CONFIG.TABS.RAW_PLAYLISTS);
-  }
-
-  let totalUpserted = 0;
-  for (let i = 0; i < channels.length; i++) {
-    const ch = channels[i];
-    if (!props.getProperty(ch.oauthPropKey)) continue;
-    const token = getAccessTokenForChannel(ch.channelKey, ch.oauthPropKey);
-    totalUpserted += syncChannelPlaylistsForToken_(ch, token, playlistSheet);
-  }
-
-  Logger.log('Synced ' + totalUpserted + ' playlist artifact(s) into ' + YT_CONFIG.TABS.RAW_PLAYLISTS + '.');
-  return totalUpserted;
-}
-
-// >>> MODULE: youtube_analytics_brick/gas_modules/yt_api_sync.gs
 /**
  * ============================================================================
  * LIFE OS v3.0 — TWO-TIER QUOTA-SAFE YOUTUBE DATA & ANALYTICS API SYNC
@@ -704,7 +611,9 @@ function syncAllRegisteredYouTubeChannels_(ss) {
       // Weekly Traffic Sources rollup
       syncTrafficSourcesWeekly_(ch, token, trafficSheet);
 
-      updateChannelRegistryStatus_(ss, ch.rowNumber, channelId, 'SYNCED_OK');
+      updateChannelRegistryStatus_(
+        ss, ch.rowNumber, channelId, 'SYNCED_OK', chInfo.subscriberCount, chInfo.publishedAt
+      );
       channelsSynced++;
 
       // Zero-PII Calendar Milestone Check (subscriber milestones + Momentum >= 1.50)
@@ -724,14 +633,14 @@ function syncAllRegisteredYouTubeChannels_(ss) {
 }
 
 /**
- * Fetches authorized channel's ID, uploads playlist ID, and lifetime subscriber count
- * (1 quota unit via channels.list).
+ * Fetches authorized channel's ID, uploads playlist ID, lifetime subscriber count,
+ * and Day-1 creation date (publishedAt) in 1 quota unit via channels.list.
  *
  * @param {string} accessToken
- * @return {{channelId: string, uploadsPlaylistId: string, subscriberCount: number}}
+ * @return {{channelId: string, uploadsPlaylistId: string, subscriberCount: number, publishedAt: string}}
  */
 function fetchAuthorizedChannelInfo_(accessToken) {
-  const url = 'https://www.googleapis.com/youtube/v3/channels?part=contentDetails,statistics&mine=true';
+  const url = 'https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails,statistics&mine=true';
   const data = ytApiGet_(url, accessToken);
   if (!data.items || data.items.length === 0) {
     throw new Error('No YouTube channel returned for authorized OAuth token.');
@@ -742,7 +651,8 @@ function fetchAuthorizedChannelInfo_(accessToken) {
     uploadsPlaylistId: item.contentDetails && item.contentDetails.relatedPlaylists
       ? item.contentDetails.relatedPlaylists.uploads
       : '',
-    subscriberCount: Number((item.statistics && item.statistics.subscriberCount) || 0)
+    subscriberCount: Number((item.statistics && item.statistics.subscriberCount) || 0),
+    publishedAt: String((item.snippet && item.snippet.publishedAt) || '').slice(0, 10)
   };
 }
 
@@ -1085,7 +995,109 @@ function syncTrafficSourcesWeekly_(ch, accessToken, trafficSheet) {
   upsertByCompositeKey_(trafficSheet, incoming, 7, true);
 }
 
-// >>> MODULE: youtube_analytics_brick/gas_modules/calendar_milestones.gs
+/**
+ * ============================================================================
+ * LIFE OS v3.0 — YOUTUBE PLAYLIST ARTIFACT SYNC (1 QUOTA UNIT PER 50 PLAYLISTS)
+ * Module: youtube_analytics_brick/gas_modules/playlists_sync.gs
+ * ============================================================================
+ * Syncs every playlist created/curated across all authorized channels in
+ * ⚙️ CHANNEL_REGISTRY via YouTube Data API v3 (`playlists.list`, mine=true)
+ * into formula-free `📥 RAW_PLAYLIST_SNAPSHOT` (Crimson #EF4444), feeding
+ * Artifact_XP & Behavioral/Blended Conscientiousness in `🌱 GROWTH_LEDGER`.
+ * ============================================================================
+ */
+
+/**
+ * Syncs playlists for a single already-authenticated channel into 📥 RAW_PLAYLIST_SNAPSHOT.
+ *
+ * @param {Object} ch Channel registry entry
+ * @param {string} accessToken Valid OAuth2 Bearer token
+ * @param {GoogleAppsScript.Spreadsheet.Sheet} playlistSheet
+ * @return {number} Number of playlists upserted for this channel
+ */
+function syncChannelPlaylistsForToken_(ch, accessToken, playlistSheet) {
+  if (!playlistSheet) return 0;
+
+  const incoming = [];
+  const nowUtc = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC';
+  let pageToken = '';
+
+  do {
+    const url =
+      'https://www.googleapis.com/youtube/v3/playlists' +
+      '?part=snippet,contentDetails,status' +
+      '&mine=true' +
+      '&maxResults=50' +
+      (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+
+    const resp = UrlFetchApp.fetch(url, {
+      method: 'get',
+      headers: { Authorization: 'Bearer ' + accessToken },
+      muteHttpExceptions: true
+    });
+
+    if (resp.getResponseCode() !== 200) {
+      Logger.log('Playlist fetch warning for ' + ch.channelKey + ': HTTP ' + resp.getResponseCode() + ' ' + resp.getContentText());
+      break;
+    }
+
+    const data = JSON.parse(resp.getContentText() || '{}');
+    const items = data.items || [];
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const pid = String(item.id || '').trim();
+      if (!pid) continue;
+      const snip = item.snippet || {};
+      const content = item.contentDetails || {};
+      const stat = item.status || {};
+      const createdDate = snip.publishedAt ? String(snip.publishedAt).slice(0, 10) : nowUtc.slice(0, 10);
+
+      incoming.push([
+        pid,
+        ch.channelKey,
+        String(snip.title || '(Untitled Playlist)').slice(0, 140),
+        createdDate,
+        Number(content.itemCount || 0),
+        String(stat.privacyStatus || 'public'),
+        nowUtc
+      ]);
+    }
+
+    pageToken = data.nextPageToken || '';
+  } while (pageToken);
+
+  upsertByCompositeKey_(playlistSheet, incoming, 7, false);
+  return incoming.length;
+}
+
+/**
+ * Standalone callable entrypoint: syncs playlists across all authorized channels
+ * in ⚙️ CHANNEL_REGISTRY (checks ScriptProperties token rather than brittle Sync_Status).
+ *
+ * @return {number} Total playlists upserted across all authorized channels
+ */
+function syncAllChannelPlaylists() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const props = PropertiesService.getScriptProperties();
+  const channels = readChannelRegistry_(ss);
+  const playlistSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_PLAYLISTS);
+  if (!playlistSheet) {
+    throw new Error('Missing tab: ' + YT_CONFIG.TABS.RAW_PLAYLISTS);
+  }
+
+  let totalUpserted = 0;
+  for (let i = 0; i < channels.length; i++) {
+    const ch = channels[i];
+    if (!props.getProperty(ch.oauthPropKey)) continue;
+    const token = getAccessTokenForChannel(ch.channelKey, ch.oauthPropKey);
+    totalUpserted += syncChannelPlaylistsForToken_(ch, token, playlistSheet);
+  }
+
+  Logger.log('Synced ' + totalUpserted + ' playlist artifact(s) into ' + YT_CONFIG.TABS.RAW_PLAYLISTS + '.');
+  return totalUpserted;
+}
+
 /**
  * ============================================================================
  * LIFE OS v3.0 — ZERO-PII "Life OS" CALENDAR MILESTONE BRIDGE
@@ -1201,36 +1213,43 @@ function getLifeOSYouTubeCalendar_() {
   return CalendarApp.createCalendar(YT_CONFIG.CALENDAR_NAME);
 }
 
-// >>> MODULE: youtube_analytics_brick/gas_modules/backfill_and_audit.gs
 /**
  * ============================================================================
- * LIFE OS v3.0 — 5-YEAR HISTORICAL DAILY BACKFILL & FORMULA-ERROR AUDITOR
+ * LIFE OS v3.0 — DAY-1 HISTORICAL DAILY BACKFILL & 16-TAB ENGINE AUDITOR
  * Module: youtube_analytics_brick/gas_modules/backfill_and_audit.gs
  * ============================================================================
  * Provides:
- *   1. backfillHistoricalYouTubeDaily(yearsBack): Pulls up to 5 years of daily
- *      channel analytics in safe 365-day chunks (today - yearsBack*365 .. today - 1)
- *      into formula-free 📥 RAW_CHANNEL_DAILY so all 9 HUD horizons (Daily through
- *      5-Year + Lifetime) immediately hydrate with real historical YouTube Studio data.
- *   2. auditYouTubeEngineFormulas(): Scans all 13 tabs for formula error tokens
- *      (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!) and logs a clean report.
+ *   1. backfillHistoricalYouTubeData(): Pulls historical daily channel analytics
+ *      (including Long-Form vs. Short-Form watch splits in Cols Q:T) back to each
+ *      authorized channel's exact Day-1 creation date (snippet.publishedAt) in
+ *      quota-safe 365-day chunks, while refreshing live Current_Subscribers (Col K)
+ *      and Channel_Created_Date (Col L) on ⚙️ CHANNEL_REGISTRY.
+ *   2. backfillHistoricalYouTubeDaily(): Backward-compatible alias calling
+ *      backfillHistoricalYouTubeData().
+ *   3. auditAndEnhanceYouTubeEngine() / auditYouTubeEngineFormulas(): Verifies
+ *      schema headers (RAW_CHANNEL_DAILY Q1:T1, CHANNEL_REGISTRY K1:L1), enforces
+ *      hideGridlines: true across all 16 tabs (incl. 💰 YPP_MONETIZATION_RADAR &
+ *      1,825-row 5-year engines), and audits for #REF!, #DIV/0!, #VALUE!, #NAME?,
+ *      #N/A, #NUM!, #ERROR!.
  * ============================================================================
  */
 
 /**
- * Backfills up to `yearsBack` (default 5) of daily YouTube Analytics data across
- * all authorized channels in ⚙️ CHANNEL_REGISTRY in quota-safe 365-day chunks.
+ * Pulls historical daily metrics (including Long-Form vs. Short-Form watch
+ * splits in Cols Q:T) back to each authorized channel's exact Day-1 creation
+ * date in safe 365-day chunks.
  *
- * @param {number} yearsBack Optional number of years to backfill (default 5, max 5)
- * @return {{channelsBackfilled: number, totalDailyRowsUpserted: number}}
+ * @param {string=} overrideStartDate Optional YYYY-MM-DD start override
+ * @return {{channelsBackfilled: number, totalDailyRowsUpserted: number, channels: Array<Object>}}
  */
-function backfillHistoricalYouTubeDaily(yearsBack) {
+function backfillHistoricalYouTubeData(overrideStartDate) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) {
     Logger.log('Another YouTube sync/backfill is currently running; skipping.');
-    return { channelsBackfilled: 0, totalDailyRowsUpserted: 0 };
+    return { channelsBackfilled: 0, totalDailyRowsUpserted: 0, channels: [] };
   }
 
+  const startedAtMs = Date.now();
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const props = PropertiesService.getScriptProperties();
@@ -1239,10 +1258,15 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
     const videoSheet = ss.getSheetByName(YT_CONFIG.TABS.RAW_VIDEOS);
     if (!dailySheet) throw new Error('Missing tab: ' + YT_CONFIG.TABS.RAW_DAILY);
 
-    const years = Math.min(5, Math.max(1, Number(yearsBack) || 5));
+    // Ensure Q1:T1 format-split headers exist on 📥 RAW_CHANNEL_DAILY
+    dailySheet.getRange('Q1:T1').setValues([[
+      'Long_Form_Views', 'Long_Form_Watch_Minutes',
+      'Short_Form_Views', 'Short_Form_Watch_Minutes'
+    ]]);
 
-    // Pre-index video publish counts per channel|YYYY-MM-DD from 📥 RAW_VIDEO_SNAPSHOT
+    // Pre-index video publish counts + earliest video publish date per channel
     const publishedByChanDate = {};
+    const earliestVidByChan = {};
     if (videoSheet && videoSheet.getLastRow() >= 2) {
       const vRows = videoSheet.getRange(2, 2, videoSheet.getLastRow() - 1, 3).getValues();
       for (let i = 0; i < vRows.length; i++) {
@@ -1251,39 +1275,58 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
         if (ck && pd) {
           const k = ck + '|' + pd;
           publishedByChanDate[k] = (publishedByChanDate[k] || 0) + 1;
+          if (!earliestVidByChan[ck] || pd < earliestVidByChan[ck]) {
+            earliestVidByChan[ck] = pd;
+          }
         }
       }
     }
 
+    const yesterday = formatUtcDateOffset_(-1);
+    const default5YrStart = formatUtcDateOffset_(-1825);
     let channelsBackfilled = 0;
     let totalUpserted = 0;
+    const summary = [];
 
     for (let i = 0; i < channels.length; i++) {
       const ch = channels[i];
       if (!props.getProperty(ch.oauthPropKey)) continue;
 
       const token = getAccessTokenForChannel(ch.channelKey, ch.oauthPropKey);
+      const chInfo = fetchAuthorizedChannelInfo_(token);
+      const channelId = chInfo.channelId || ch.channelId;
+
+      // Determine exact Day-1 start date (override -> channel snippet.publishedAt -> earliest video -> 5y ago)
+      const day1Start =
+        (overrideStartDate && /^\d{4}-\d{2}-\d{2}$/.test(String(overrideStartDate)))
+          ? String(overrideStartDate)
+          : (chInfo.publishedAt || earliestVidByChan[ch.channelKey] || default5YrStart);
+
       const metrics = buildAnalyticsMetricsList_(ch.monetizedFlag, false);
       const incoming = [];
+      let cursor = day1Start;
+      let chunksDone = 0;
 
-      // Fetch in 365-day chunks to respect YouTube Analytics pagination & Apps Script timeout
-      for (let y = years; y >= 1; y--) {
-        const startOffset = -(y * 365);
-        const endOffset = (y === 1) ? -1 : -((y - 1) * 365 + 1);
-        const startDate = formatUtcDateOffset_(startOffset);
-        const endDate = formatUtcDateOffset_(endOffset);
+      // Walk chronologically in safe 365-day chunks from Day 1 through yesterday
+      while (cursor <= yesterday) {
+        if (Date.now() - startedAtMs > 270000) {
+          Logger.log('Approaching Apps Script time guard; committing fetched rows for ' + ch.channelKey + ' up to ' + cursor);
+          break;
+        }
+        const rawEnd = addUtcDays_(cursor, 364);
+        const chunkEnd = rawEnd < yesterday ? rawEnd : yesterday;
 
         const url =
           'https://youtubeanalytics.googleapis.com/v2/reports' +
           '?ids=channel==MINE' +
-          '&startDate=' + startDate +
-          '&endDate=' + endDate +
+          '&startDate=' + cursor +
+          '&endDate=' + chunkEnd +
           '&metrics=' + encodeURIComponent(metrics.join(',')) +
           '&dimensions=day' +
           '&sort=day';
 
         try {
-          const splitMap = syncChannelDailyFormatSplit_(ch, token, startDate, endDate);
+          const splitMap = syncChannelDailyFormatSplit_(ch, token, cursor, chunkEnd);
           const data = ytApiGet_(url, token);
           const colNames = (data.columnHeaders || []).map(function (h) { return h.name; });
           const rows = data.rows || [];
@@ -1319,33 +1362,66 @@ function backfillHistoricalYouTubeDaily(yearsBack) {
               Number(sp.shortMin || 0)
             ]);
           }
+          chunksDone++;
         } catch (err) {
-          Logger.log('Backfill chunk (' + startDate + '..' + endDate + ') skipped for ' + ch.channelKey + ': ' + err.message);
+          Logger.log('Day-1 backfill chunk (' + cursor + '..' + chunkEnd + ') skipped for ' + ch.channelKey + ': ' + err.message);
         }
+
+        cursor = addUtcDays_(chunkEnd, 1);
       }
 
       if (incoming.length > 0) {
         upsertByCompositeKey_(dailySheet, incoming, 20, true);
         totalUpserted += incoming.length;
         channelsBackfilled++;
-        updateChannelRegistryStatus_(ss, ch.rowNumber, ch.channelId, 'SYNCED_OK');
       }
+
+      // Always refresh live subscriber count & Day-1 creation date in ⚙️ CHANNEL_REGISTRY (Cols K:L)
+      updateChannelRegistryStatus_(
+        ss, ch.rowNumber, channelId, 'SYNCED_OK', chInfo.subscriberCount, day1Start
+      );
+
+      summary.push({
+        channelKey: ch.channelKey,
+        createdDate: day1Start,
+        subscribers: chInfo.subscriberCount,
+        chunksFetched: chunksDone,
+        dailyRowsUpserted: incoming.length
+      });
     }
 
-    Logger.log('Historical Backfill Complete -> Channels: ' + channelsBackfilled + ', Daily Rows Upserted: ' + totalUpserted);
-    return { channelsBackfilled: channelsBackfilled, totalDailyRowsUpserted: totalUpserted };
+    Logger.log('Day-1 Historical Backfill Complete -> ' + JSON.stringify(summary));
+    return {
+      channelsBackfilled: channelsBackfilled,
+      totalDailyRowsUpserted: totalUpserted,
+      channels: summary
+    };
   } finally {
     lock.releaseLock();
   }
 }
 
 /**
- * Canonical audit & enhancement verification entrypoint (alias matching
- * enhance_youtube_analytics_engine.gs): ensures Q:T format-split headers exist
- * on 📥 RAW_CHANNEL_DAILY, enforces hideGridlines on all 15 tabs, and audits
- * every cell for #REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!.
+ * Backward-compatible alias delegating to backfillHistoricalYouTubeData().
  *
- * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
+ * @param {number=} yearsBack Optional years-back window (omitted = full Day-1 creation date)
+ * @return {Object}
+ */
+function backfillHistoricalYouTubeDaily(yearsBack) {
+  if (yearsBack && Number(yearsBack) > 0) {
+    const startOverride = formatUtcDateOffset_(-(Math.min(10, Number(yearsBack)) * 365));
+    return backfillHistoricalYouTubeData(startOverride);
+  }
+  return backfillHistoricalYouTubeData();
+}
+
+/**
+ * Canonical audit & enhancement verification entrypoint: ensures Q1:T1 format-split
+ * headers on 📥 RAW_CHANNEL_DAILY and K1:L1 YPP metadata headers on ⚙️ CHANNEL_REGISTRY,
+ * enforces hideGridlines: true across all 16 tabs (incl. 💰 YPP_MONETIZATION_RADAR),
+ * and audits every tab (incl. 1,825-row 5-year engines) for spreadsheet formula errors.
+ *
+ * @return {{timestampUtc: string, tabCount: number, hasYppRadar: boolean, engineCapacityRows: number, errorsFound: Array<Object>}}
  */
 function auditAndEnhanceYouTubeEngine() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -1356,35 +1432,50 @@ function auditAndEnhanceYouTubeEngine() {
       'Short_Form_Views', 'Short_Form_Watch_Minutes'
     ]]);
   }
+  const reg = ss.getSheetByName(YT_CONFIG.TABS.REGISTRY);
+  if (reg) {
+    reg.getRange('K1:L1').setValues([['Current_Subscribers', 'Channel_Created_Date']]);
+  }
   return auditYouTubeEngineFormulas();
 }
 
 /**
- * Scans all tabs of YouTube_Analytics_Engine for spreadsheet formula errors and
- * ensures hideGridlines: true is active across all 15 tabs.
+ * Scans all 16 tabs of YouTube_Analytics_Engine for spreadsheet formula errors
+ * (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #ERROR!) and ensures
+ * hideGridlines: true is active across every tab.
  *
- * @return {{timestampUtc: string, tabCount: number, errorsFound: Array<Object>}}
+ * @return {{timestampUtc: string, tabCount: number, hasYppRadar: boolean, engineCapacityRows: number, errorsFound: Array<Object>}}
  */
 function auditYouTubeEngineFormulas() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const errorTokens = ['#REF!', '#DIV/0!', '#VALUE!', '#NAME?', '#N/A', '#NUM!', '#ERROR!'];
   const errorsFound = [];
   const sheets = ss.getSheets();
+  let hasYppRadar = false;
+  let engineCapacityRows = 0;
 
   for (let s = 0; s < sheets.length; s++) {
     const sh = sheets[s];
+    const name = sh.getName();
+    if (name === YT_CONFIG.TABS.YPP_RADAR) hasYppRadar = true;
     sh.setHiddenGridlines(true);
-    const lastRow = Math.min(sh.getLastRow(), 400);
-    const lastCol = Math.min(sh.getLastColumn(), 22);
-    if (lastRow < 1 || lastCol < 1) continue;
 
-    const vals = sh.getRange(1, 1, lastRow, lastCol).getDisplayValues();
+    const maxR = sh.getLastRow();
+    const lastCol = Math.min(sh.getLastColumn(), 22);
+    if (maxR < 1 || lastCol < 1) continue;
+
+    if (name === YT_CONFIG.TABS.METRICS || name === YT_CONFIG.TABS.GROWTH) {
+      engineCapacityRows = Math.max(engineCapacityRows, maxR - 1);
+    }
+
+    const scanRows = Math.min(maxR, 1850);
+    const vals = sh.getRange(1, 1, scanRows, lastCol).getDisplayValues();
     for (let r = 0; r < vals.length; r++) {
       for (let c = 0; c < vals[r].length; c++) {
         const txt = String(vals[r][c] || '').trim();
         if (errorTokens.indexOf(txt) !== -1) {
           errorsFound.push({
-            tab: sh.getName(),
+            tab: name,
             cell: sh.getRange(r + 1, c + 1).getA1Notation(),
             value: txt
           });
@@ -1396,13 +1487,14 @@ function auditYouTubeEngineFormulas() {
   const report = {
     timestampUtc: Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd HH:mm:ss') + ' UTC',
     tabCount: sheets.length,
+    hasYppRadar: hasYppRadar,
+    engineCapacityRows: engineCapacityRows,
     errorsFound: errorsFound
   };
-  Logger.log('=== YOUTUBE ENGINE AUDIT REPORT ===\n' + JSON.stringify(report, null, 2));
+  Logger.log('=== YOUTUBE ENGINE 16-TAB AUDIT REPORT ===\n' + JSON.stringify(report, null, 2));
   return report;
 }
 
-// >>> MODULE: youtube_analytics_brick/gas_modules/main.gs
 /**
  * ============================================================================
  * LIFE OS v3.0 — YOUTUBE ANALYTICS ENGINE MENU & TRIGGER ORCHESTRATOR
@@ -1418,11 +1510,11 @@ function onOpen() {
     .createMenu('📺 YouTube Engine')
     .addItem('1. Authorize Selected Channel', 'authorizeSelectedChannel')
     .addItem('2. Run Manual Sync Now', 'runManualYouTubeSync')
-    .addItem('3. Backfill 5-Year Daily History', 'backfillHistoricalYouTubeDaily')
+    .addItem('⏪ Backfill Day-1 Historical Data', 'backfillHistoricalYouTubeData')
     .addItem('4. Install Daily 4:00 AM Trigger', 'installDailyYouTubeTrigger')
     .addSeparator()
     .addItem('🔍 Check OAuth & Sync Status', 'showYouTubeEngineStatus')
-    .addItem('🩺 Audit All 13 Tabs for Formula Errors', 'auditYouTubeEngineFormulas')
+    .addItem('🩺 Audit All 16 Tabs for Formula Errors', 'auditAndEnhanceYouTubeEngine')
     .addToUi();
 }
 
@@ -1536,4 +1628,3 @@ function showYouTubeEngineStatus() {
   });
   SpreadsheetApp.getUi().alert('📺 YouTube Engine Status', lines.join('\n'), SpreadsheetApp.getUi().ButtonSet.OK);
 }
-
