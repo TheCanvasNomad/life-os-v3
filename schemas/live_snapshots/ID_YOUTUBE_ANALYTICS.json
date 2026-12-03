@@ -2,15 +2,16 @@
   "registry_key": "ID_YOUTUBE_ANALYTICS",
   "name": "YouTube_Analytics_Engine",
   "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
-  "audited_utc": "2026-12-03T06:23:00Z",
-  "version": "1.3.0",
+  "audited_utc": "2026-12-03T07:22:00Z",
+  "version": "1.4.0",
   "relay_status": "STANDALONE_MODE",
   "privacy_boundary": "STRICT_ZERO_PII",
-  "tab_count": 15,
+  "tab_count": 17,
   "live_tabs": [
     "\ud83d\udcca YT_EXECUTIVE_HUD",
     "\ud83e\udded HUD_CANVAS_NOMAD",
     "\ud83e\udd16 HUD_GILDED_AI",
+    "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
     "\ud83e\uddee METRICS_ENGINE",
     "\ud83c\udf31 GROWTH_LEDGER",
     "\ud83d\udce5 RAW_CHANNEL_DAILY",
@@ -22,7 +23,8 @@
     "\ud83c\udf9b\ufe0f PARAM_CONFIG_HUB",
     "\ud83e\udde9 MODULE_META",
     "\ud83d\udce1 CONTEXT_IN",
-    "\ud83d\udce4 SIGNALS_OUT"
+    "\ud83d\udce4 SIGNALS_OUT",
+    "\ud83d\udce5 RAW_VIDEO_METADATA"
   ],
   "signals_count": 11,
   "looker_rows": 27,
@@ -31,7 +33,11 @@
     "\ud83e\udded HUD_CANVAS_NOMAD",
     "\ud83e\udd16 HUD_GILDED_AI"
   ],
-  "hud_charts_total": 9,
+  "ypp_radar_tab": "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
+  "hud_leaderboards_separated": true,
+  "engine_capacity_rows": 3000,
+  "backfilled_daily_rows_live": 2495,
+  "embedded_charts_total": 11,
   "hud_horizons": 9,
   "raw_daily_format_split_cols": "Q:T (Long_Form_Views, Long_Form_Watch_Minutes, Short_Form_Views, Short_Form_Watch_Minutes)",
   "formula_errors": 0,
@@ -39,17 +45,23 @@
   "hide_gridlines_all": true,
   "channels_synced": {
     "CANVAS_NOMAD": {
+      "subscribers": 2295,
       "videos_indexed": 1837,
       "long_form": 318,
       "shorts": 1519,
       "playlists": 162,
+      "lf_watch_hrs_365d": 101.9,
+      "sf_views_90d": 152269,
       "catalog_views": 1963543
     },
     "GILDED_AI": {
+      "subscribers": 39,
       "videos_indexed": 129,
       "long_form": 129,
       "shorts": 0,
       "playlists": 65,
+      "lf_watch_hrs_365d": 15.9,
+      "sf_views_90d": 0,
       "catalog_views": 3197
     }
   }

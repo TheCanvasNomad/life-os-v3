@@ -1468,7 +1468,7 @@ function auditYouTubeEngineFormulas() {
       engineCapacityRows = Math.max(engineCapacityRows, maxR - 1);
     }
 
-    const scanRows = Math.min(maxR, 1850);
+    const scanRows = Math.min(maxR, 3020);
     const vals = sh.getRange(1, 1, scanRows, lastCol).getDisplayValues();
     for (let r = 0; r < vals.length; r++) {
       for (let c = 0; c < vals[r].length; c++) {

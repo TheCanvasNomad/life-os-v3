@@ -30,8 +30,8 @@ TAB_SPECS = [
     ("🧭 HUD_CANVAS_NOMAD",      "#F59E0B", 85,   16, 2),
     ("🤖 HUD_GILDED_AI",         "#F59E0B", 85,   16, 2),
     ("💰 YPP_MONETIZATION_RADAR","#10B981", 48,   14, 2),
-    ("🧮 METRICS_ENGINE",        "#8B5CF6", 1850, 18, 1),
-    ("🌱 GROWTH_LEDGER",         "#10B981", 1850, 16, 1),
+    ("🧮 METRICS_ENGINE",        "#8B5CF6", 3020, 18, 1),
+    ("🌱 GROWTH_LEDGER",         "#10B981", 3020, 16, 1),
     ("📥 RAW_CHANNEL_DAILY",     "#EF4444", 4000, 22, 1),
     ("📥 RAW_VIDEO_SNAPSHOT",    "#EF4444", 2500, 21, 1),
     ("📥 RAW_TRAFFIC_WEEKLY",    "#EF4444", 505,  10, 1),
@@ -116,7 +116,7 @@ LOOKER_HEADERS = [
     "Value_Numeric", "Value_Text", "Share_Pct", "Status_Tag", "Last_Updated_UTC",
 ]
 
-ENGINE_ROWS_MAX = 1826  # Row 2..1826 = 1,825 data rows (full 5-year capacity)
+ENGINE_ROWS_MAX = 3001  # Row 2..3001 = 3,000 data rows (5-year multi-channel capacity > 1,825 rows!)
 RAW_DAILY_ROWS_MAX = 4000
 
 
@@ -1151,6 +1151,8 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
             num_fmt(hs, 17, 22, 9, 12, "#,##0"),
             num_fmt(hs, 29, 39, 3, 8, "#,##0"),
             num_fmt(hs, 42, 52, 3, 8, "#,##0"),
+            {"repeatCell": {"range": {"sheetId": hs, "startRowIndex": 29, "endRowIndex": 39, "startColumnIndex": 2, "endColumnIndex": 3}, "cell": {"userEnteredFormat": {"numberFormat": {"type": "DATE", "pattern": "yyyy-mm-dd"}}}, "fields": "userEnteredFormat.numberFormat"}},
+            {"repeatCell": {"range": {"sheetId": hs, "startRowIndex": 42, "endRowIndex": 52, "startColumnIndex": 2, "endColumnIndex": 3}, "cell": {"userEnteredFormat": {"numberFormat": {"type": "DATE", "pattern": "yyyy-mm-dd"}}}, "fields": "userEnteredFormat.numberFormat"}},
             # 3 Embedded Native Google Sheets Charts placed cleanly below Section 6 (Row 54+)
             multi_series_chart(
                 hs, "COLUMN", "Long-Form vs. Short-Form Watch Hours by Horizon",

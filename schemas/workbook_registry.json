@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-03T06:23:00Z",
+  "last_updated_utc": "2026-12-03T07:22:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4098,6 +4098,17 @@
         "\ud83d\udcca YT_EXECUTIVE_HUD",
         "\ud83e\udded HUD_CANVAS_NOMAD",
         "\ud83e\udd16 HUD_GILDED_AI",
+        "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
+        "LOOKER_YOUTUBE",
+        "\ud83d\udce4 SIGNALS_OUT"
+      ],
+      "looker_export_tab": "LOOKER_YOUTUBE",
+      "privacy_boundary": "STRICT_ZERO_PII",
+      "all_tabs": [
+        "\ud83d\udcca YT_EXECUTIVE_HUD",
+        "\ud83e\udded HUD_CANVAS_NOMAD",
+        "\ud83e\udd16 HUD_GILDED_AI",
+        "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
         "\ud83e\uddee METRICS_ENGINE",
         "\ud83c\udf31 GROWTH_LEDGER",
         "\ud83d\udce5 RAW_CHANNEL_DAILY",
@@ -4109,10 +4120,12 @@
         "\ud83c\udf9b\ufe0f PARAM_CONFIG_HUB",
         "\ud83e\udde9 MODULE_META",
         "\ud83d\udce1 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83d\udce5 RAW_VIDEO_METADATA"
       ],
-      "looker_export_tab": "LOOKER_YOUTUBE",
-      "privacy_boundary": "STRICT_ZERO_PII"
+      "tab_count": 17,
+      "last_snapshot_utc": "2026-12-03T07:22:00Z",
+      "last_audited_utc": "2026-12-03T07:22:00Z"
     }
   },
   "unmapped_discovered": [

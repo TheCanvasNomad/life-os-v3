@@ -211,9 +211,10 @@ class TestYouTubeAnalyticsEngine(unittest.TestCase):
         self.assertIn("Est_Days_to_T1_(3000h)", ypp[20])
         self.assertIn("Est_Days_to_T2_(4000h)", ypp[20])
 
-        # Verify 🧮 METRICS_ENGINE & 🌱 GROWTH_LEDGER expanded to 1,825 data rows (5-year capacity = 1,826 incl. header)
-        self.assertEqual(len(payloads["🧮 METRICS_ENGINE"]), 1826)
-        self.assertEqual(len(payloads["🌱 GROWTH_LEDGER"]), 1826)
+        # Verify 🧮 METRICS_ENGINE & 🌱 GROWTH_LEDGER expanded to >= 1,825 data rows (3,000 multi-channel 5-yr capacity = 3,001 incl. header)
+        self.assertGreaterEqual(len(payloads["🧮 METRICS_ENGINE"]), 1826)
+        self.assertEqual(len(payloads["🧮 METRICS_ENGINE"]), 3001)
+        self.assertEqual(len(payloads["🌱 GROWTH_LEDGER"]), 3001)
 
         # Verify exact headers on RAW tabs (incl. Q:T format split) and ZERO formulas inside all 4 RAW tabs
         self.assertEqual(payloads["📥 RAW_CHANNEL_DAILY"][0], RAW_CHANNEL_DAILY_HEADERS)
