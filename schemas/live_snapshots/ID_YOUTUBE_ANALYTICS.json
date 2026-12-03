@@ -2,8 +2,8 @@
   "registry_key": "ID_YOUTUBE_ANALYTICS",
   "name": "YouTube_Analytics_Engine",
   "spreadsheet_id": "1ito0xPxorta8QmlYsTFPwtR1xNjtbTlWZzeEDOBxMpU",
-  "audited_utc": "2026-12-03T04:55:00Z",
-  "version": "1.1.0",
+  "audited_utc": "2026-12-03T06:05:00Z",
+  "version": "1.2.0",
   "relay_status": "STANDALONE_MODE",
   "privacy_boundary": "STRICT_ZERO_PII",
   "tab_count": 13,
@@ -24,11 +24,19 @@
   ],
   "signals_count": 11,
   "looker_rows": 27,
+  "hud_charts_count": 3,
+  "hud_horizons": 9,
   "formula_errors": 0,
   "total_merges": 0,
   "hide_gridlines_all": true,
-  "channels_seeded": [
-    "CANVAS_NOMAD",
-    "GILDED_AI"
-  ]
+  "channels_synced": {
+    "CANVAS_NOMAD": {
+      "videos_indexed": 1837,
+      "catalog_views": 1963543
+    },
+    "GILDED_AI": {
+      "videos_indexed": 129,
+      "catalog_views": 3197
+    }
+  }
 }

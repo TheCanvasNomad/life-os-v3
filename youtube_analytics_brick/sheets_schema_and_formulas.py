@@ -26,11 +26,11 @@ ERRORS = {"#REF!", "#DIV/0!", "#N/A", "#ERROR!", "#VALUE!", "#NAME?"}
 
 # Exact 13 color-coded tabs in canonical LifeOS v3.0 order
 TAB_SPECS = [
-    ("📊 YT_EXECUTIVE_HUD",     "#F59E0B", 45,   14, 2),
+    ("📊 YT_EXECUTIVE_HUD",     "#F59E0B", 65,   14, 2),
     ("🧮 METRICS_ENGINE",       "#8B5CF6", 505,  18, 1),
     ("🌱 GROWTH_LEDGER",        "#10B981", 505,  16, 1),
-    ("📥 RAW_CHANNEL_DAILY",    "#EF4444", 505,  18, 1),
-    ("📥 RAW_VIDEO_SNAPSHOT",   "#EF4444", 2000, 21, 1),
+    ("📥 RAW_CHANNEL_DAILY",    "#EF4444", 4000, 18, 1),
+    ("📥 RAW_VIDEO_SNAPSHOT",   "#EF4444", 2500, 21, 1),
     ("📥 RAW_TRAFFIC_WEEKLY",   "#EF4444", 505,  10, 1),
     ("📥 RAW_PLAYLIST_SNAPSHOT","#EF4444", 505,  10, 1),
     ("LOOKER_YOUTUBE",          "#06B6D4", 60,   10, 1),
@@ -39,6 +39,18 @@ TAB_SPECS = [
     ("🧩 MODULE_META",          "#3B82F6", 20,   5,  1),
     ("📡 CONTEXT_IN",           "#3B82F6", 20,   8,  1),
     ("📤 SIGNALS_OUT",          "#3B82F6", 25,   9,  1),
+]
+
+STUDIO_HORIZONS = [
+    ("Daily (Latest)",   1),
+    ("Weekly (7d)",      7),
+    ("Monthly (28d)",    28),
+    ("Quarter (90d)",    90),
+    ("6-Month (180d)",   180),
+    ("Yearly (365d)",    365),
+    ("3-Year (1,095d)",  1095),
+    ("5-Year (1,825d)",  1825),
+    ("Lifetime (All)",   99999),
 ]
 
 RAW_PLAYLIST_SNAPSHOT_HEADERS = [
@@ -253,42 +265,43 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
             f_col,
         ])
 
-    # 5. 🧮 METRICS_ENGINE (Row-by-row mirror of 📥 RAW_CHANNEL_DAILY — 100% blank-safe, ZERO volatile functions!)
+    # 5. 🧮 METRICS_ENGINE (Row-by-row mirror of 📥 RAW_CHANNEL_DAILY — strict OR(ISBLANK, ="") guards!)
     R = "'📥 RAW_CHANNEL_DAILY'"
     metrics_engine = [METRICS_ENGINE_HEADERS]
     for r in range(2, ENGINE_ROWS_MAX + 1):
+        empty_raw = f'OR(ISBLANK({R}!A{r}),{R}!A{r}="",ISBLANK({R}!B{r}),{R}!B{r}="")'
         metrics_engine.append([
-            f'=IF(ISBLANK({R}!A{r}),"",{R}!A{r})',
-            f'=IF(ISBLANK({R}!A{r}),"",{R}!B{r})',
-            f'=IF(ISBLANK({R}!A{r}),"",{R}!C{r})',
-            f'=IF(ISBLANK({R}!A{r}),"",{R}!D{r})',
-            f'=IF(ISBLANK({R}!A{r}),"",{R}!E{r})',
-            f'=IF(ISBLANK({R}!A{r}),"",{R}!F{r})',
+            f'=IF({empty_raw},"",{R}!A{r})',
+            f'=IF({empty_raw},"",{R}!B{r})',
+            f'=IF({empty_raw},"",{R}!C{r})',
+            f'=IF({empty_raw},"",{R}!D{r})',
+            f'=IF({empty_raw},"",{R}!E{r})',
+            f'=IF({empty_raw},"",{R}!F{r})',
             # G: Watch_Hours
-            f'=IF(ISBLANK(A{r}),"",IFERROR(ROUND(F{r}/60,2),""))',
+            f'=IF({empty_raw},"",IFERROR(ROUND(F{r}/60,2),""))',
             # H: Avg_View_Duration_Sec
-            f'=IF(ISBLANK(A{r}),"",IFERROR(IF(D{r}=0,"",ROUND((F{r}*60)/D{r},1)),""))',
+            f'=IF({empty_raw},"",IFERROR(IF(D{r}=0,"",ROUND((F{r}*60)/D{r},1)),""))',
             # I: Engaged_View_Ratio
-            f'=IF(ISBLANK(A{r}),"",IFERROR(IF(D{r}=0,"",ROUND(E{r}/D{r},4)),""))',
+            f'=IF({empty_raw},"",IFERROR(IF(D{r}=0,"",ROUND(E{r}/D{r},4)),""))',
             # J: Net_Subs_Delta
-            f'=IF(ISBLANK(A{r}),"",IFERROR({R}!J{r}-{R}!K{r},""))',
+            f'=IF({empty_raw},"",IFERROR({R}!J{r}-{R}!K{r},""))',
             # K: Engagement_Rate ((Likes+Comments+Shares)/Views)
-            f'=IF(ISBLANK(A{r}),"",IFERROR(IF(D{r}=0,"",ROUND(({R}!G{r}+{R}!H{r}+{R}!I{r})/D{r},4)),""))',
+            f'=IF({empty_raw},"",IFERROR(IF(D{r}=0,"",ROUND(({R}!G{r}+{R}!H{r}+{R}!I{r})/D{r},4)),""))',
             # L: Playback_CPM (Ad_Revenue / Monetized_Playbacks * 1000)
-            f'=IF(ISBLANK(A{r}),"",IFERROR(IF(OR(ISBLANK({R}!O{r}),{R}!O{r}=0),"",ROUND(({R}!N{r}/{R}!O{r})*1000,2)),""))',
+            f'=IF({empty_raw},"",IFERROR(IF(OR(ISBLANK({R}!O{r}),{R}!O{r}=0),"",ROUND(({R}!N{r}/{R}!O{r})*1000,2)),""))',
             # M: RPM (Estimated_Revenue / Views * 1000)
-            f'=IF(ISBLANK(A{r}),"",IFERROR(IF(OR(ISBLANK({R}!M{r}),D{r}=0),"",ROUND(({R}!M{r}/D{r})*1000,2)),""))',
+            f'=IF({empty_raw},"",IFERROR(IF(OR(ISBLANK({R}!M{r}),D{r}=0),"",ROUND(({R}!M{r}/D{r})*1000,2)),""))',
             # N: Rolling_7d_Views (non-volatile SUMIFS per channel)
-            f'=IF(ISBLANK(A{r}),"",SUMIFS($D$2:$D${ENGINE_ROWS_MAX},$C$2:$C${ENGINE_ROWS_MAX},$C{r},$B$2:$B${ENGINE_ROWS_MAX},">="&($B{r}-6),$B$2:$B${ENGINE_ROWS_MAX},"<="&$B{r}))',
+            f'=IF({empty_raw},"",SUMIFS($D$2:$D${ENGINE_ROWS_MAX},$C$2:$C${ENGINE_ROWS_MAX},$C{r},$B$2:$B${ENGINE_ROWS_MAX},">="&($B{r}-6),$B$2:$B${ENGINE_ROWS_MAX},"<="&$B{r}))',
             # O: Rolling_28d_Views (non-volatile SUMIFS per channel)
-            f'=IF(ISBLANK(A{r}),"",SUMIFS($D$2:$D${ENGINE_ROWS_MAX},$C$2:$C${ENGINE_ROWS_MAX},$C{r},$B$2:$B${ENGINE_ROWS_MAX},">="&($B{r}-27),$B$2:$B${ENGINE_ROWS_MAX},"<="&$B{r}))',
+            f'=IF({empty_raw},"",SUMIFS($D$2:$D${ENGINE_ROWS_MAX},$C$2:$C${ENGINE_ROWS_MAX},$C{r},$B$2:$B${ENGINE_ROWS_MAX},">="&($B{r}-27),$B$2:$B${ENGINE_ROWS_MAX},"<="&$B{r}))',
             # P: Rolling_7d_Watch_Hours (non-volatile SUMIFS per channel)
-            f'=IF(ISBLANK(A{r}),"",ROUND(SUMIFS($G$2:$G${ENGINE_ROWS_MAX},$C$2:$C${ENGINE_ROWS_MAX},$C{r},$B$2:$B${ENGINE_ROWS_MAX},">="&($B{r}-6),$B$2:$B${ENGINE_ROWS_MAX},"<="&$B{r}),2))',
+            f'=IF({empty_raw},"",ROUND(SUMIFS($G$2:$G${ENGINE_ROWS_MAX},$C$2:$C${ENGINE_ROWS_MAX},$C{r},$B$2:$B${ENGINE_ROWS_MAX},">="&($B{r}-6),$B$2:$B${ENGINE_ROWS_MAX},"<="&$B{r}),2))',
             # Q: Momentum_Index_7d_vs_28d ((7d/7) / (28d/28))
-            f'=IF(ISBLANK(A{r}),"",IFERROR(IF(O{r}=0,"",ROUND((N{r}/7)/(O{r}/28),2)),""))',
+            f'=IF({empty_raw},"",IFERROR(IF(O{r}=0,"",ROUND((N{r}/7)/(O{r}/28),2)),""))',
         ])
 
-    # 6. 🌱 GROWTH_LEDGER (Artifact XP + Traction XP + Behavioral & Blended Conscientiousness; Maritime_Hitch_Mode protected!)
+    # 6. 🌱 GROWTH_LEDGER (Strict blank-row guard against RAW_CHANNEL_DAILY — kills 337-playlist phantom bug!)
     M = "'🧮 METRICS_ENGINE'"
     P = "'🎛️ PARAM_CONFIG_HUB'"
     C = "'⚙️ CHANNEL_REGISTRY'"
@@ -296,34 +309,34 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
     PL = "'📥 RAW_PLAYLIST_SNAPSHOT'"
     growth_ledger = [GROWTH_LEDGER_HEADERS]
     for r in range(2, ENGINE_ROWS_MAX + 1):
-        # Per-channel 7-day rolling Artifact XP (non-volatile SUMIFS — never mixes channels!)
+        empty_gl = f'OR(ISBLANK({R}!B{r}),{R}!B{r}="",ISBLANK({R}!C{r}),{R}!C{r}="")'
         r7_art = f'SUMIFS($H$2:$H${ENGINE_ROWS_MAX},$B$2:$B${ENGINE_ROWS_MAX},B{r},$A$2:$A${ENGINE_ROWS_MAX},">="&(A{r}-6),$A$2:$A${ENGINE_ROWS_MAX},"<="&A{r})'
         growth_ledger.append([
-            f'=IF(ISBLANK({M}!A{r}),"",{M}!B{r})',
-            f'=IF(ISBLANK({M}!A{r}),"",{M}!C{r})',
-            f'=IF(ISBLANK(B{r}),"",IFERROR(XLOOKUP(B{r},{C}!$A$2:$A$20,{C}!$E$2:$E$20,"P4_Creative_Brand"),"P4_Creative_Brand"))',
+            f'=IF({empty_gl},"",{R}!B{r})',
+            f'=IF({empty_gl},"",{R}!C{r})',
+            f'=IF({empty_gl},"",IFERROR(XLOOKUP(B{r},{C}!$A$2:$A$20,{C}!$E$2:$E$20,"P4_Creative_Brand"),"P4_Creative_Brand"))',
             # D: Long_Form_Count (>180s published on Date & Channel)
-            f'=IF(ISBLANK(A{r}),"",COUNTIFS({V}!$B$2:$B$2000,B{r},{V}!$D$2:$D$2000,A{r},{V}!$F$2:$F$2000,"Long_Form"))',
+            f'=IF({empty_gl},"",COUNTIFS({V}!$B$2:$B$2500,B{r},{V}!$D$2:$D$2500,TEXT(A{r},"yyyy-mm-dd"),{V}!$F$2:$F$2500,"Long_Form"))',
             # E: Shorts_Count (<=180s published on Date & Channel)
-            f'=IF(ISBLANK(A{r}),"",COUNTIFS({V}!$B$2:$B$2000,B{r},{V}!$D$2:$D$2000,A{r},{V}!$F$2:$F$2000,"Short"))',
+            f'=IF({empty_gl},"",COUNTIFS({V}!$B$2:$B$2500,B{r},{V}!$D$2:$D$2500,TEXT(A{r},"yyyy-mm-dd"),{V}!$F$2:$F$2500,"Short"))',
             # F: Playlists_Created (on Date & Channel)
-            f'=IF(ISBLANK(A{r}),"",COUNTIFS({PL}!$B$2:$B$500,B{r},{PL}!$D$2:$D$500,A{r}))',
+            f'=IF({empty_gl},"",COUNTIFS({PL}!$B$2:$B$500,B{r},{PL}!$D$2:$D$500,TEXT(A{r},"yyyy-mm-dd")))',
             # G: Other_Artifacts (0 when active row; user-overridable for posts/chapters)
-            f'=IF(ISBLANK(A{r}),"",0)',
+            f'=IF({empty_gl},"",0)',
             # H: Artifact_XP (Long*B11 + Short*B12 + Playlists*B13 + Other*B14)
-            f'=IF(ISBLANK(A{r}),"",ROUND((D{r}*{P}!$B$11)+(E{r}*{P}!$B$12)+(F{r}*{P}!$B$13)+(G{r}*{P}!$B$14),1))',
+            f'=IF({empty_gl},"",ROUND((D{r}*{P}!$B$11)+(E{r}*{P}!$B$12)+(F{r}*{P}!$B$13)+(G{r}*{P}!$B$14),1))',
             # I: Traction_XP ((Engaged_Views/1000)*B5 + Watch_Hours*B6 + MAX(0,Net_Subs)*B7)
-            f'=IF(ISBLANK(A{r}),"",IFERROR(ROUND(({M}!E{r}/1000)*{P}!$B$5+{M}!G{r}*{P}!$B$6+MAX(0,{M}!J{r})*{P}!$B$7,1),0))',
+            f'=IF({empty_gl},"",IFERROR(ROUND(({R}!E{r}/1000)*{P}!$B$5+({R}!F{r}/60)*{P}!$B$6+MAX(0,{R}!J{r}-{R}!K{r})*{P}!$B$7,1),0))',
             # J: Total_Earned_XP
-            f'=IF(ISBLANK(A{r}),"",ROUND(H{r}+I{r},1))',
+            f'=IF({empty_gl},"",ROUND(H{r}+I{r},1))',
             # K: Cumulative_XP (non-volatile per-channel running sum)
-            f'=IF(ISBLANK(A{r}),"",ROUND(SUMIFS($J$2:J{r},$B$2:B{r},B{r}),1))',
-            # L: Behavioral_Conscientiousness_0_100 (7-day channel Artifact XP vs B17 target, floored 50, Hitch-protected!)
-            f'=IF(ISBLANK(A{r}),"",IF(AND({P}!$B$10=TRUE,H{r}=0),{P}!$B$15,IFERROR(ROUND(MIN(100,MAX(50,({r7_art}/{P}!$B$17)*100)),1),50)))',
+            f'=IF({empty_gl},"",ROUND(SUMIFS($J$2:J{r},$B$2:B{r},B{r}),1))',
+            # L: Behavioral_Conscientiousness_0_100 (7-day channel Artifact XP vs B17 target, Hitch-protected!)
+            f'=IF({empty_gl},"",IF(AND({P}!$B$10=TRUE,H{r}=0),{P}!$B$15,IFERROR(ROUND(MIN(100,MAX(50,({r7_art}/{P}!$B$17)*100)),1),50)))',
             # M: Blended_Conscientiousness_0_100 = ((1-w)*Trait_Baseline) + (w*Behavioral_C)
-            f'=IF(ISBLANK(A{r}),"",ROUND(((1-{P}!$B$16)*{P}!$B$15)+({P}!$B$16*L{r}),1))',
+            f'=IF({empty_gl},"",ROUND(((1-{P}!$B$16)*{P}!$B$15)+({P}!$B$16*L{r}),1))',
             # N: Execution_Tier_Badge (honors Maritime_Hitch_Mode in PARAM_CONFIG_HUB!$B$10!)
-            f'=IF(ISBLANK(A{r}),"",IF(AND({P}!$B$10=TRUE,J{r}=0),"⚓ OFFSHORE_HITCH_PROTECTED",IF(L{r}>=85,"HIGH_OUTPUT_BUILDER",IF(L{r}>=70,"CONSISTENT_SHIPPER","ACTIVE_CALIBRATION"))))',
+            f'=IF({empty_gl},"",IF(AND({P}!$B$10=TRUE,J{r}=0),"⚓ OFFSHORE_HITCH_PROTECTED",IF(L{r}>=85,"HIGH_OUTPUT_BUILDER",IF(L{r}>=70,"CONSISTENT_SHIPPER","ACTIVE_CALIBRATION"))))',
         ])
 
     # Helper expressions for latest synced date anchor (avoids volatile TODAY() inside row math!)
@@ -476,210 +489,83 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
         ["CONSCIENTIOUS",   "PORTFOLIO",    "YT_BLENDED_CONSCIENTIOUSNESS",   "Blended Conscientiousness (Trait 56.2 + 60% Exec)", f'=IF(NOT({HAS_DATA}),"",{LATEST_BLEND_C})',                         '=IF(NOT(ISNUMBER(E28)),"UNLOGGED",TEXT(E28,"0.0")&" / 100")',  "", "='📤 SIGNALS_OUT'!E12", LAST_SYNC_TS],
     ]
 
-    # 9. 📊 YT_EXECUTIVE_HUD (Gold #F59E0B — Unmerged Executive Cockpit, 0 Merges!)
-    hud = [[""] * 12 for _ in range(36)]
-    hud[0][1] = "📺 LIFE OS v3.0 — MULTI-CHANNEL YOUTUBE ANALYTICS ENGINE (EXECUTIVE HUD • STANDALONE-READY)"
-    hud[1][1] = (
-        f'="Channels: "&COUNTA({C}!A2:A20)&" Registered  •  Videos Indexed: "&COUNTA({V}!A2:A2000)'
-        f'&"  •  Relay: "&\'📡 CONTEXT_IN\'!F2&"  •  Hitch Mode: "&IF({P}!B10=TRUE,"⚓ PROTECTED","STANDARD")'
+    # 9. 📊 YT_EXECUTIVE_HUD (Gold #F59E0B — Unmerged 9-Horizon YouTube Studio Mirror, 0 Merges!)
+    hud = [[""] * 12 for _ in range(42)]
+    hud[0][0] = "📺 LIFE OS v3.0 — YOUTUBE STUDIO & ANALYTICS MIRROR (MULTI-HORIZON ENGINE • ZERO MERGES)"
+    hud[1][0] = (
+        f'="Channels: "&COUNTA({C}!A2:A20)&" Registered  •  Videos Indexed: "&COUNTA({V}!A2:A2500)'
+        f'&"  •  Playlists: "&COUNTA({PL}!A2:A500)&"  •  Last Sync: "&IF({HAS_DATA},TEXT({MAX_DT},"yyyy-mm-dd"),"Awaiting Sync")'
+        f'&"  •  Relay: "&\'📡 CONTEXT_IN\'!F2&"  •  Hitch: "&IF({P}!B10=TRUE,"⚓ PROTECTED","STANDARD")'
     )
 
-    # Section 1: Portfolio Rollup Matrix (7d / 28d / 90d / Lifetime) — Rows 4..14 (idx 3..13)
-    hud[3][1] = "1. COMBINED PORTFOLIO ROLLUPS (7D / 28D / 90D / LIFETIME) & LIFEOS XP MOMENTUM"
-    hud[4][1:11] = [
-        "Portfolio Metric", "7-Day", "28-Day", "90-Day", "Lifetime (Raw)",
-        "Trend Gauge", "The Canvas Nomad (28d)", "The Gilded AI (28d)", "Channel Share", "Status / Notes",
+    # Section 1: 9-Horizon Timeframe Matrix (Rows 4..14 -> idx 3..13, Cols A..K)
+    hud[3][0] = "1. MULTI-HORIZON ANALYTICS MATRIX (DAILY • WEEKLY 7D • MONTHLY 28D • 90D • 6-MONTH • YEARLY • 3-YEAR • 5-YEAR • LIFETIME)"
+    hud[4][0:11] = [
+        "Time Horizon", "Window Days", "Views", "Engaged Views", "Watch Hours",
+        "Net Subs", "Videos Published", "Artifact XP", "Traction XP", "Total XP", "Avg View Dur (sec)",
     ]
+    for i, (h_label, h_days) in enumerate(STUDIO_HORIZONS):
+        r = 6 + i
+        if h_days >= 90000:
+            f_views = f'=IF(NOT({HAS_DATA}),"",SUM({R}!$D$2:$D$4000))'
+            f_engv  = f'=IF(NOT({HAS_DATA}),"",SUM({R}!$E$2:$E$4000))'
+            f_wh    = f'=IF(NOT({HAS_DATA}),"",ROUND(SUM({R}!$F$2:$F$4000)/60,2))'
+            f_subs  = f'=IF(NOT({HAS_DATA}),"",SUM({R}!$J$2:$J$4000)-SUM({R}!$K$2:$K$4000))'
+            f_pubs  = f'=IF(NOT({HAS_VID}),"",COUNTA({V}!$A$2:$A$2500))'
+            f_axp   = f'=IF(NOT({HAS_DATA}),"",ROUND(SUM({G}!$H$2:$H${ENGINE_ROWS_MAX}),1))'
+            f_txp   = f'=IF(NOT({HAS_DATA}),"",ROUND(SUM({G}!$I$2:$I${ENGINE_ROWS_MAX}),1))'
+        else:
+            cutoff = f"({MAX_DT}-{h_days-1})"
+            cutoff_txt = f'TEXT({cutoff},"yyyy-mm-dd")'
+            f_views = f'=IF(NOT({HAS_DATA}),"",SUMIFS({R}!$D$2:$D$4000,{R}!$B$2:$B$4000,">="&{cutoff}))'
+            f_engv  = f'=IF(NOT({HAS_DATA}),"",SUMIFS({R}!$E$2:$E$4000,{R}!$B$2:$B$4000,">="&{cutoff}))'
+            f_wh    = f'=IF(NOT({HAS_DATA}),"",ROUND(SUMIFS({R}!$F$2:$F$4000,{R}!$B$2:$B$4000,">="&{cutoff})/60,2))'
+            f_subs  = f'=IF(NOT({HAS_DATA}),"",SUMIFS({R}!$J$2:$J$4000,{R}!$B$2:$B$4000,">="&{cutoff})-SUMIFS({R}!$K$2:$K$4000,{R}!$B$2:$B$4000,">="&{cutoff}))'
+            f_pubs  = f'=IF(OR(NOT({HAS_VID}),NOT({HAS_DATA})),"",COUNTIFS({V}!$D$2:$D$2500,">="&{cutoff_txt}))'
+            f_axp   = f'=IF(NOT({HAS_DATA}),"",ROUND(SUMIFS({G}!$H$2:$H${ENGINE_ROWS_MAX},{G}!$A$2:$A${ENGINE_ROWS_MAX},">="&{cutoff}),1))'
+            f_txp   = f'=IF(NOT({HAS_DATA}),"",ROUND(SUMIFS({G}!$I$2:$I${ENGINE_ROWS_MAX},{G}!$A$2:$A${ENGINE_ROWS_MAX},">="&{cutoff}),1))'
+        f_tot = f'=IF(OR(NOT(ISNUMBER(H{r})),NOT(ISNUMBER(I{r}))),"",ROUND(H{r}+I{r},1))'
+        f_avd = f'=IF(OR(NOT(ISNUMBER(C{r})),C{r}=0,NOT(ISNUMBER(E{r}))),"",ROUND((E{r}*3600)/C{r},1))'
+        hud[5 + i][0:11] = [h_label, h_days, f_views, f_engv, f_wh, f_subs, f_pubs, f_axp, f_txp, f_tot, f_avd]
 
-    def safe_ratio_win(num_col, den_col, days, ch_key=None, mult=1.0, dec=2):
-        n_e = sum_win(num_col, days, ch_key)
-        d_e = sum_win(den_col, days, ch_key)
-        return f'=IF(NOT({HAS_DATA}),"",IFERROR(IF({d_e}=0,"",ROUND(({n_e}/{d_e})*{mult},{dec})),""))'
+    # Section 2: Channel & Format Intelligence (Rows 16..21 -> idx 15..20, Cols A..F) + Section 3: Traffic Sources (Cols H..K)
+    hud[15][0] = "2. CHANNEL & FORMAT INTELLIGENCE (CANVAS_NOMAD vs GILDED_AI • LONGS vs SHORTS)"
+    hud[15][7] = "3. WEEKLY TRAFFIC SOURCES (LIVE ROLLUP)"
+    hud[16][0:6] = ["Segment / Channel", "Videos Indexed", "Catalog Views", "Catalog Likes", "Watch Hours", "Artifact XP"]
+    hud[16][7:11] = ["Traffic Source", "Views", "Engaged Views", "Watch Minutes"]
 
-    def safe_eng_rate(days, ch_key=None):
-        l_e, c_e, s_e = sum_win("G", days, ch_key), sum_win("H", days, ch_key), sum_win("I", days, ch_key)
-        v_e = sum_win("D", days, ch_key)
-        return f'=IF(NOT({HAS_DATA}),"",IFERROR(IF({v_e}=0,"",ROUND(({l_e}+{c_e}+{s_e})/{v_e}*100,2)),""))'
+    seg_specs = [
+        ("CANVAS_NOMAD",    False),
+        ("GILDED_AI",       False),
+        ("Long_Form",       True),
+        ("Short",           True),
+    ]
+    for idx, (skey, is_fmt) in enumerate(seg_specs):
+        crit_col = f"{V}!$F$2:$F$2500" if is_fmt else f"{V}!$B$2:$B$2500"
+        f_cnt = f'=IF(NOT({HAS_VID}),0,COUNTIF({crit_col},"{skey}"))'
+        f_vw  = f'=IF(NOT({HAS_VID}),0,SUMIF({crit_col},"{skey}",{V}!$G$2:$G$2500))'
+        f_lk  = f'=IF(NOT({HAS_VID}),0,SUMIF({crit_col},"{skey}",{V}!$J$2:$J$2500))'
+        if is_fmt:
+            f_wh = f'=IF(NOT({HAS_VID}),0,ROUND(SUMIF({V}!$F$2:$F$2500,"{skey}",{V}!$I$2:$I$2500)/60,2))'
+            f_ax = f'=IF(NOT({HAS_DATA}),0,ROUND(SUM({G}!$D$2:$D${ENGINE_ROWS_MAX})*{P}!$B$11,1))' if skey == "Long_Form" else f'=IF(NOT({HAS_DATA}),0,ROUND(SUM({G}!$E$2:$E${ENGINE_ROWS_MAX})*{P}!$B$12,1))'
+            lbl = "Long-Form (>180s)" if skey == "Long_Form" else "Shorts (<=180s)"
+        else:
+            f_wh = f'=IF(NOT({HAS_DATA}),0,ROUND(SUMIF({R}!$C$2:$C$4000,"{skey}",{R}!$F$2:$F$4000)/60,2))'
+            f_ax = f'=IF(NOT({HAS_DATA}),0,ROUND(SUMIF({G}!$B$2:$B${ENGINE_ROWS_MAX},"{skey}",{G}!$H$2:$H${ENGINE_ROWS_MAX}),1))'
+            lbl = skey
+        hud[17 + idx][0:6] = [lbl, f_cnt, f_vw, f_lk, f_wh, f_ax]
 
-    def safe_net_subs(days, ch_key=None):
-        return f'=IF(NOT({HAS_DATA}),"",{sum_win("J",days,ch_key)}-{sum_win("K",days,ch_key)})'
+    # Single dynamic QUERY with empty labels to suppress Google Sheets synthetic "sum " header row
+    hud[17][7] = f'=IF(NOT({HAS_TRF}),"",QUERY({T}!A2:G500,"select D, sum(E), sum(F), sum(G) where D is not null group by D order by sum(E) desc limit 5 label D \'\', sum(E) \'\', sum(F) \'\', sum(G) \'\'",0))'
 
-    kpi_rows = [
-        (
-            "Views",
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("D",7)})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("D",28)})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("D",90)})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("D",None)})',
-            '=IF(ISNUMBER(D6),SPARKLINE({C6,D6,E6},{"charttype","column";"color","#F59E0B"}),"")',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("D",28,"CANVAS_NOMAD")})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("D",28,"GILDED_AI")})',
-            '=IF(OR(NOT(ISNUMBER(H6)),NOT(ISNUMBER(I6)),(H6+I6)=0),"",SPARKLINE({H6,I6},{"charttype","bar";"color1","#F59E0B";"color2","#3B82F6"}))',
-            "Total channel views",
-        ),
-        (
-            "Engaged Views",
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("E",7)})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("E",28)})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("E",90)})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("E",None)})',
-            '=IF(ISNUMBER(D7),SPARKLINE({C7,D7,E7},{"charttype","column";"color","#10B981"}),"")',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("E",28,"CANVAS_NOMAD")})',
-            f'=IF(NOT({HAS_DATA}),"",{sum_win("E",28,"GILDED_AI")})',
-            '=IF(OR(NOT(ISNUMBER(H7)),NOT(ISNUMBER(I7)),(H7+I7)=0),"",SPARKLINE({H7,I7},{"charttype","bar";"color1","#10B981";"color2","#06B6D4"}))',
-            "Primary quality view metric",
-        ),
-        (
-            "Watch Hours",
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("F",7)}/60,1))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("F",28)}/60,1))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("F",90)}/60,1))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("F",None)}/60,1))',
-            '=IF(ISNUMBER(D8),SPARKLINE({C8,D8,E8},{"charttype","column";"color","#8B5CF6"}),"")',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("F",28,"CANVAS_NOMAD")}/60,1))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("F",28,"GILDED_AI")}/60,1))',
-            '=IF(OR(NOT(ISNUMBER(H8)),NOT(ISNUMBER(I8)),(H8+I8)=0),"",SPARKLINE({H8,I8},{"charttype","bar";"color1","#8B5CF6";"color2","#6366F1"}))',
-            "Monetization YPP watch floor",
-        ),
-        (
-            "Avg View Duration (sec)",
-            safe_ratio_win("F", "D", 7, None, 60.0, 1),
-            safe_ratio_win("F", "D", 28, None, 60.0, 1),
-            safe_ratio_win("F", "D", 90, None, 60.0, 1),
-            safe_ratio_win("F", "D", None, None, 60.0, 1),
-            '=IF(ISNUMBER(D9),SPARKLINE({C9,D9,E9},{"charttype","line";"color","#2563EB";"linewidth",2}),"")',
-            safe_ratio_win("F", "D", 28, "CANVAS_NOMAD", 60.0, 1),
-            safe_ratio_win("F", "D", 28, "GILDED_AI", 60.0, 1),
-            "",
-            "Watch Minutes * 60 / Views",
-        ),
-        (
-            "Net Subscribers",
-            safe_net_subs(7),
-            safe_net_subs(28),
-            safe_net_subs(90),
-            safe_net_subs(None),
-            '=IF(ISNUMBER(D10),SPARKLINE({C10,D10,E10},{"charttype","column";"color","#16A34A"}),"")',
-            safe_net_subs(28, "CANVAS_NOMAD"),
-            safe_net_subs(28, "GILDED_AI"),
-            "",
-            "Subs Gained - Subs Lost",
-        ),
-        (
-            "Engagement Rate (%)",
-            safe_eng_rate(7),
-            safe_eng_rate(28),
-            safe_eng_rate(90),
-            safe_eng_rate(None),
-            '=IF(ISNUMBER(D11),SPARKLINE({C11,D11,E11},{"charttype","line";"color","#F59E0B";"linewidth",2}),"")',
-            safe_eng_rate(28, "CANVAS_NOMAD"),
-            safe_eng_rate(28, "GILDED_AI"),
-            "",
-            "(Likes+Comments+Shares)/Views",
-        ),
-        (
-            "Estimated Revenue ($)",
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("M",7)},2))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("M",28)},2))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("M",90)},2))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("M",None)},2))',
-            '=IF(ISNUMBER(D12),SPARKLINE({C12,D12,E12},{"charttype","column";"color","#059669"}),"")',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("M",28,"CANVAS_NOMAD")},2))',
-            f'=IF(NOT({HAS_DATA}),"",ROUND({sum_win("M",28,"GILDED_AI")},2))',
-            "",
-            "Guarded by Monetized_Flag",
-        ),
-        (
-            "Playback CPM ($)",
-            safe_ratio_win("N", "O", 7, None, 1000.0, 2),
-            safe_ratio_win("N", "O", 28, None, 1000.0, 2),
-            safe_ratio_win("N", "O", 90, None, 1000.0, 2),
-            safe_ratio_win("N", "O", None, None, 1000.0, 2),
-            "",
-            safe_ratio_win("N", "O", 28, "CANVAS_NOMAD", 1000.0, 2),
-            safe_ratio_win("N", "O", 28, "GILDED_AI", 1000.0, 2),
-            "",
-            "Ad_Revenue / Monetized_Playbacks * 1000",
-        ),
-        (
-            "RPM ($)",
-            safe_ratio_win("M", "D", 7, None, 1000.0, 2),
-            safe_ratio_win("M", "D", 28, None, 1000.0, 2),
-            safe_ratio_win("M", "D", 90, None, 1000.0, 2),
-            safe_ratio_win("M", "D", None, None, 1000.0, 2),
-            "",
-            safe_ratio_win("M", "D", 28, "CANVAS_NOMAD", 1000.0, 2),
-            safe_ratio_win("M", "D", 28, "GILDED_AI", 1000.0, 2),
-            "",
-            "Estimated_Revenue / Views * 1000",
-        ),
-    ]
-    for i, row in enumerate(kpi_rows):
-        hud[5 + i][1:11] = list(row)
-
-    # Section 2: Channel Comparison Cards + Active LifeOS XP & Momentum Badge (Rows 16..20 -> idx 15..19)
-    hud[15][1] = "2. CHANNEL SYNC ROSTER & ACTIVE LIFEOS XP / MOMENTUM BADGE"
-    hud[16][1:11] = [
-        "Channel Key", "Channel Name", "Pillar Tag", "Monetized", "Sync Status",
-        "Videos Indexed", "7d Creative XP", "28d Creative XP", "Active Momentum Badge", "Last Sync UTC",
-    ]
-    hud[17][1:11] = [
-        f"={C}!A2", f"={C}!B2", f"={C}!E2", f"={C}!G2", f"={C}!H2", f"={C}!J2",
-        f'=IF(NOT({HAS_DATA}),"",{xp_win(7,"CANVAS_NOMAD")})',
-        f'=IF(NOT({HAS_DATA}),"",{xp_win(28,"CANVAS_NOMAD")})',
-        f'=IF(NOT({HAS_DATA}),"AWAITING_OAUTH",IF({P}!$B$10=TRUE,"⚓ HITCH_PROTECTED",IF({xp_win(7,"CANVAS_NOMAD")}>=100,"🔥 HIGH_VELOCITY","✅ STEADY")))',
-        f"={C}!I2",
-    ]
-    hud[18][1:11] = [
-        f"={C}!A3", f"={C}!B3", f"={C}!E3", f"={C}!G3", f"={C}!H3", f"={C}!J3",
-        f'=IF(NOT({HAS_DATA}),"",{xp_win(7,"GILDED_AI")})',
-        f'=IF(NOT({HAS_DATA}),"",{xp_win(28,"GILDED_AI")})',
-        f'=IF(NOT({HAS_DATA}),"AWAITING_OAUTH",IF({P}!$B$10=TRUE,"⚓ HITCH_PROTECTED",IF({xp_win(7,"GILDED_AI")}>=100,"🔥 HIGH_VELOCITY","✅ STEADY")))',
-        f"={C}!I3",
-    ]
-    hud[19][1:11] = [
-        "PORTFOLIO", "Combined YouTube Portfolio", "P4 / P2",
-        f'=IF(COUNTIF({C}!G2:G20,TRUE)>0,"ACTIVE","PRE-YPP")',
-        f'=IF({HAS_DATA},"LIVE_SYNCED","AWAITING_OAUTH")',
-        f'=COUNTA({V}!A2:A2000)',
-        f'=IF(NOT({HAS_DATA}),"",{xp_win(7)})',
-        f'=IF(NOT({HAS_DATA}),"",{xp_win(28)})',
-        "='📤 SIGNALS_OUT'!E9",
-        LAST_SYNC_TS,
-    ]
-
-    # Section 3: Shorts vs. Long-Form Split & Traffic Discovery Mix (Rows 22..27 -> idx 21..26)
-    hud[21][1] = "3. SHORTS VS. LONG-FORM SPLIT & WEEKLY TRAFFIC DISCOVERY MIX"
-    hud[22][1:11] = [
-        "Format / Source", "Catalog Count", "Catalog Share %", "Lifetime Views", "Views Share %",
-        "Format Gauge", "Traffic Source", "Weekly Views", "Traffic Share %", "Privacy / Boundary",
-    ]
-    hud[23][1:11] = [
-        "Shorts (<= 180s)", "=LOOKER_YOUTUBE!E11", "=LOOKER_YOUTUBE!G11", "=LOOKER_YOUTUBE!E13", "=LOOKER_YOUTUBE!G13",
-        '=IF(ISNUMBER(F24),SPARKLINE(F24,{"charttype","bar";"max",100;"color1","#F59E0B";"color2","#E2E8F0"}),"")',
-        "YouTube Search", "=LOOKER_YOUTUBE!E15", "=LOOKER_YOUTUBE!G15", "STRICT_ZERO_PII",
-    ]
-    hud[24][1:11] = [
-        "Long-Form (> 180s)", "=LOOKER_YOUTUBE!E12", "=LOOKER_YOUTUBE!G12", "=LOOKER_YOUTUBE!E14", "=LOOKER_YOUTUBE!G14",
-        '=IF(ISNUMBER(F25),SPARKLINE(F25,{"charttype","bar";"max",100;"color1","#3B82F6";"color2","#E2E8F0"}),"")',
-        "Browse / Home Feed", "=LOOKER_YOUTUBE!E16", "=LOOKER_YOUTUBE!G16", "ZERO_RAW_PROSE",
-    ]
-    hud[25][1:11] = [
-        "Total Indexed Catalog", f'=COUNTA({V}!A2:A2000)', '=IF(ISNUMBER(C24),100,"")', f'=IF(NOT({HAS_VID}),"",SUM({V}!G2:G2000))', '=IF(ISNUMBER(F24),100,"")',
-        "", "Suggested Videos", "=LOOKER_YOUTUBE!E17", "=LOOKER_YOUTUBE!G17", "STANDALONE_READY",
-    ]
-    hud[26][1:11] = [
-        "Top-50 Analytics Cap", f"={P}!B4&\" Videos / Pass B\"", "", "Pass A: Full Catalog", "1 Unit / 50 Vids",
-        "", "Shorts Feed", "=LOOKER_YOUTUBE!E18", "=LOOKER_YOUTUBE!G18", "ZERO_SECRETS_IN_SHEET",
-    ]
-
-    # Section 4: Artifact XP & Behavioral/Blended Conscientiousness (Rows 29..32 -> idx 28..31)
-    hud[28][1] = "4. ARTIFACT XP & BEHAVIORAL CONSCIENTIOUSNESS (TRAIT 56.2 × 60% SHIPPING EXECUTION BLEND)"
-    hud[29][1:11] = [
+    # Section 4: Artifact XP & Behavioral/Blended Conscientiousness Strip (Rows 24..26 -> idx 23..25)
+    hud[23][0] = "4. ARTIFACT XP & BEHAVIORAL CONSCIENTIOUSNESS (TRAIT 56.2 × 60% EXECUTION BLEND)"
+    hud[24][0:11] = [
         "7d Artifact XP", "Lifetime Artifact XP", "Lifetime Traction XP", "Playlists Indexed",
-        "Trait C Baseline", "Behavioral C (0-100)", "Blended C (0-100)", "Conscientiousness Gauge", "Execution Tier", "Blend Formula",
+        "Trait C Baseline", "Behavioral C (0-100)", "Blended C (0-100)", "Conscientiousness Gauge",
+        "Execution Tier", "CANVAS_NOMAD Status", "GILDED_AI Status",
     ]
-    hud[30][1:11] = [
+    hud[25][0:11] = [
         f'=IF(NOT({HAS_DATA}),"",{xp_win(7,None,"H")})',
         "=LOOKER_YOUTUBE!E23",
         "=LOOKER_YOUTUBE!E24",
@@ -687,13 +573,19 @@ def build_all_tab_payloads(hud_gid: int = 0) -> Dict[str, List[List[object]]]:
         f"={P}!B15",
         "=LOOKER_YOUTUBE!E27",
         "=LOOKER_YOUTUBE!E28",
-        '=IF(ISNUMBER(H31),SPARKLINE(H31,{"charttype","bar";"max",100;"color1","#10B981";"color2","#E2E8F0"}),"")',
+        '=IF(ISNUMBER(G26),SPARKLINE(G26,{"charttype","bar";"max",100;"color1","#10B981";"color2","#E2E8F0"}),"")',
         "='📤 SIGNALS_OUT'!E12",
-        "40% Trait + 60% 7d Shipping",
+        f"={C}!H2",
+        f"={C}!H3",
     ]
 
+    # Section 5: Top 10 Videos Leaderboard (Rows 28..39 -> idx 27..38)
+    hud[27][0] = "5. TOP 10 VIDEOS LEADERBOARD (LIVE FROM FULL CATALOG SNAPSHOT)"
+    hud[28][0:8] = ["Channel", "Video Title", "Published", "Format", "Lifetime Views", "Engaged Views", "Likes", "Comments"]
+    hud[29][0] = f'=IF(NOT({HAS_VID}),"",QUERY({V}!A2:K2500,"select B, C, D, F, G, H, J, K where A is not null order by G desc limit 10",0))'
+
     return {
-        "📊 YT_EXECUTIVE_HUD": hud[:33],
+        "📊 YT_EXECUTIVE_HUD": hud[:30],
         "🧮 METRICS_ENGINE": metrics_engine,
         "🌱 GROWTH_LEDGER": growth_ledger,
         "📥 RAW_CHANNEL_DAILY": [RAW_CHANNEL_DAILY_HEADERS],
@@ -840,7 +732,7 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
         })
         existing["📊 YT_EXECUTIVE_HUD"] = existing.pop("Sheet1")
 
-    existing_cols = {s["properties"]["title"]: s["properties"].get("gridProperties", {}).get("columnCount", 0) for s in meta["sheets"]}
+    existing_gp = {s["properties"]["title"]: s["properties"].get("gridProperties", {}) for s in meta["sheets"]}
     for idx, (title, hx, rc, cc, fr) in enumerate(TAB_SPECS):
         if title not in existing:
             prep_reqs.append({
@@ -853,16 +745,19 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
                     }
                 }
             })
-        elif existing_cols.get(title, 0) < cc:
-            prep_reqs.append({
-                "updateSheetProperties": {
-                    "properties": {
-                        "sheetId": existing[title],
-                        "gridProperties": {"columnCount": cc},
-                    },
-                    "fields": "gridProperties.columnCount",
-                }
-            })
+        else:
+            cur_rc = existing_gp[title].get("rowCount", 0)
+            cur_cc = existing_gp[title].get("columnCount", 0)
+            if cur_rc < rc or cur_cc < cc:
+                prep_reqs.append({
+                    "updateSheetProperties": {
+                        "properties": {
+                            "sheetId": existing[title],
+                            "gridProperties": {"rowCount": max(cur_rc, rc), "columnCount": max(cur_cc, cc)},
+                        },
+                        "fields": "gridProperties.rowCount,gridProperties.columnCount",
+                    }
+                })
 
     if prep_reqs:
         gs_raw_batch(spreadsheet_id, prep_reqs)
@@ -871,14 +766,37 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
     sids = {s["properties"]["title"]: s["properties"].get("sheetId", 0) for s in meta["sheets"]}
     payloads = build_all_tab_payloads(hud_gid=sids["📊 YT_EXECUTIVE_HUD"])
 
-    # Write tabs in two clean batches (large engine tabs separated for reliability)
+    # Clear old HUD values, unmerge any legacy HUD merges & remove existing HUD charts before rewriting
+    hs = sids["📊 YT_EXECUTIVE_HUD"]
+    clear_reqs = [
+        {"unmergeCells": {"range": {"sheetId": hs, "startRowIndex": 0, "endRowIndex": 45, "startColumnIndex": 0, "endColumnIndex": 14}}},
+        {
+            "updateCells": {
+                "range": {"sheetId": hs, "startRowIndex": 0, "endRowIndex": 42, "startColumnIndex": 0, "endColumnIndex": 14},
+                "fields": "userEnteredValue",
+            }
+        },
+    ]
+    hud_sheet_obj = next(s for s in meta["sheets"] if s["properties"]["title"] == "📊 YT_EXECUTIVE_HUD")
+    for ch_obj in hud_sheet_obj.get("charts", []):
+        if ch_obj.get("chartId") is not None:
+            clear_reqs.append({"deleteEmbeddedObject": {"objectId": ch_obj["chartId"]}})
+    gs_raw_batch(spreadsheet_id, clear_reqs)
+
+    # Write non-destructive tabs: preserve existing synced rows in RAW_* and CHANNEL_REGISTRY!
     small_ops = []
-    for title in [
-        "📥 RAW_CHANNEL_DAILY", "📥 RAW_VIDEO_SNAPSHOT", "📥 RAW_TRAFFIC_WEEKLY",
-        "📥 RAW_PLAYLIST_SNAPSHOT",
-        "⚙️ CHANNEL_REGISTRY", "🎛️ PARAM_CONFIG_HUB", "🧩 MODULE_META",
-        "📡 CONTEXT_IN", "📤 SIGNALS_OUT", "LOOKER_YOUTUBE", "📊 YT_EXECUTIVE_HUD",
-    ]:
+    for raw_t in ["📥 RAW_CHANNEL_DAILY", "📥 RAW_VIDEO_SNAPSHOT", "📥 RAW_TRAFFIC_WEEKLY", "📥 RAW_PLAYLIST_SNAPSHOT"]:
+        if not gs_read(spreadsheet_id, f"'{raw_t}'!A1:B1"):
+            rows = payloads[raw_t]
+            end_col = col_letter(len(rows[0]))
+            small_ops.append({"op": "write", "range": f"'{raw_t}'!A1:{end_col}1", "data": rows})
+
+    if len(gs_read(spreadsheet_id, "'⚙️ CHANNEL_REGISTRY'!A1:B3")) < 2:
+        rows = payloads["⚙️ CHANNEL_REGISTRY"]
+        end_col = col_letter(max(len(r) for r in rows))
+        small_ops.append({"op": "write", "range": f"'⚙️ CHANNEL_REGISTRY'!A1:{end_col}{len(rows)}", "data": rows})
+
+    for title in ["🎛️ PARAM_CONFIG_HUB", "🧩 MODULE_META", "📡 CONTEXT_IN", "📤 SIGNALS_OUT", "LOOKER_YOUTUBE", "📊 YT_EXECUTIVE_HUD"]:
         rows = payloads[title]
         end_col = col_letter(max(len(r) for r in rows))
         small_ops.append({"op": "write", "range": f"'{title}'!A1:{end_col}{len(rows)}", "data": rows})
@@ -890,7 +808,44 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
         end_col = col_letter(max(len(r) for r in rows))
         gs_batch(spreadsheet_id, [{"op": "write", "range": f"'{title}'!A1:{end_col}{len(rows)}", "data": rows}])
 
-    # Apply Law 8 Executive Styling, Uniform Tab Colors & hideGridlines: true everywhere
+    # Apply Law 8 Executive Styling, Number Formats, Canonical Tab Colors, hideGridlines & 3 Embedded Charts
+    def num_fmt(sheet_id, r1, r2, c1, c2, pattern):
+        return {
+            "repeatCell": {
+                "range": {"sheetId": sheet_id, "startRowIndex": r1, "endRowIndex": r2, "startColumnIndex": c1, "endColumnIndex": c2},
+                "cell": {"userEnteredFormat": {"numberFormat": {"type": "NUMBER", "pattern": pattern}}},
+                "fields": "userEnteredFormat.numberFormat",
+            }
+        }
+
+    def basic_chart(sheet_id, chart_type, title_txt, domain_range, series_range, anchor_row, anchor_col, color_hex, w=540, h=290):
+        return {
+            "addChart": {
+                "chart": {
+                    "spec": {
+                        "title": title_txt,
+                        "basicChart": {
+                            "chartType": chart_type,
+                            "legendPosition": "NO_LEGEND",
+                            "headerCount": 1,
+                            "domains": [{"domain": {"sourceRange": {"sources": [domain_range]}}}],
+                            "series": [{
+                                "series": {"sourceRange": {"sources": [series_range]}},
+                                "colorStyle": {"rgbColor": rgb(color_hex)},
+                            }],
+                        },
+                    },
+                    "position": {
+                        "overlayPosition": {
+                            "anchorCell": {"sheetId": sheet_id, "rowIndex": anchor_row, "columnIndex": anchor_col},
+                            "widthPixels": w,
+                            "heightPixels": h,
+                        }
+                    },
+                }
+            }
+        }
+
     style_reqs = []
     for idx, (title, hx, _, cc, fr) in enumerate(TAB_SPECS):
         sid = sids[title]
@@ -909,49 +864,60 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
             style_reqs.append(fmt_cell(sid, 0, 1, 0, cc, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"))
             style_reqs.append(fmt_cell(sid, 1, 25, 0, cc, bg="#F8FAFC", fg="#0F172A", size=10, halign="LEFT"))
 
-    # Executive HUD styling
-    hs = sids["📊 YT_EXECUTIVE_HUD"]
+    # Executive HUD styling (0 merges — clean full-width dark-obsidian banners!)
+    gl_sid = sids["🌱 GROWTH_LEDGER"]
     style_reqs.extend([
-        fmt_cell(hs, 0, 33, 0, 12, bg="#F8FAFC", fg="#0F172A", size=10, valign="MIDDLE", wrap="WRAP"),
-        fmt_cell(hs, 0, 1, 0, 12, bg="#0F172A", fg="#F8FAFC", bold=True, size=13, halign="LEFT"),
-        fmt_cell(hs, 1, 2, 0, 12, bg="#1E293B", fg="#CBD5E1", italic=True, size=10, halign="LEFT"),
-        # Section banners
-        fmt_cell(hs, 3, 4, 1, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
-        fmt_cell(hs, 4, 5, 1, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
-        fmt_cell(hs, 15, 16, 1, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
-        fmt_cell(hs, 16, 17, 1, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
-        fmt_cell(hs, 19, 20, 1, 11, bg="#FEF3C7", fg="#78350F", bold=True, size=10, halign="LEFT"),
-        fmt_cell(hs, 21, 22, 1, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
-        fmt_cell(hs, 22, 23, 1, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
-        fmt_cell(hs, 28, 29, 1, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
-        fmt_cell(hs, 29, 30, 1, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
-        fmt_cell(hs, 30, 31, 1, 11, bg="#ECFDF5", fg="#065F46", bold=True, size=10, halign="LEFT"),
-        # Conditional badges on HUD Sync/Status & Signals
-        {
-            "addConditionalFormatRule": {
-                "rule": {
-                    "ranges": [{"sheetId": hs, "startRowIndex": 17, "endRowIndex": 20, "startColumnIndex": 5, "endColumnIndex": 10}],
-                    "booleanRule": {
-                        "condition": {"type": "TEXT_CONTAINS", "values": [{"userEnteredValue": "HIGH_VELOCITY"}]},
-                        "format": {"backgroundColor": rgb("#DCFCE7"), "textFormat": {"foregroundColor": rgb("#166534"), "bold": True}},
-                    },
-                },
-                "index": 0,
-            }
-        },
-        {
-            "addConditionalFormatRule": {
-                "rule": {
-                    "ranges": [{"sheetId": hs, "startRowIndex": 17, "endRowIndex": 20, "startColumnIndex": 5, "endColumnIndex": 10}],
-                    "booleanRule": {
-                        "condition": {"type": "TEXT_CONTAINS", "values": [{"userEnteredValue": "AWAITING"}]},
-                        "format": {"backgroundColor": rgb("#FEF3C7"), "textFormat": {"foregroundColor": rgb("#92400E"), "bold": True}},
-                    },
-                },
-                "index": 1,
-            }
-        },
-    ] + set_col_widths(hs, [24, 195, 115, 115, 115, 120, 130, 165, 165, 145, 220, 24]))
+        fmt_cell(hs, 0, 42, 0, 12, bg="#F8FAFC", fg="#0F172A", size=10, valign="MIDDLE", wrap="WRAP"),
+        fmt_cell(hs, 0, 1, 0, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=13, halign="LEFT"),
+        fmt_cell(hs, 1, 2, 0, 11, bg="#1E293B", fg="#CBD5E1", italic=True, size=10, halign="LEFT"),
+        # Section 1: 9-Horizon Matrix (Rows 4..14)
+        fmt_cell(hs, 3, 4, 0, 11, bg="#1D4ED8", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
+        fmt_cell(hs, 4, 5, 0, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        fmt_cell(hs, 13, 14, 0, 11, bg="#FEF3C7", fg="#78350F", bold=True, size=10, halign="LEFT"),
+        # Section 2 & 3: Channel/Format + Traffic Sources (Rows 16..22)
+        fmt_cell(hs, 15, 16, 0, 6, bg="#047857", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
+        fmt_cell(hs, 15, 16, 7, 11, bg="#6D28D9", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
+        fmt_cell(hs, 16, 17, 0, 6, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        fmt_cell(hs, 16, 17, 7, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        # Section 4: Artifact XP & Behavioral/Blended Conscientiousness (Rows 24..26)
+        fmt_cell(hs, 23, 24, 0, 11, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
+        fmt_cell(hs, 24, 25, 0, 11, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        fmt_cell(hs, 25, 26, 0, 11, bg="#ECFDF5", fg="#065F46", bold=True, size=10, halign="LEFT"),
+        # Section 5: Top 10 Videos Leaderboard (Rows 28..39)
+        fmt_cell(hs, 27, 28, 0, 8, bg="#0F172A", fg="#F8FAFC", bold=True, size=10, halign="LEFT"),
+        fmt_cell(hs, 28, 29, 0, 8, bg="#1E293B", fg="#E2E8F0", bold=True, size=9, halign="LEFT"),
+        # Crisp number formatting on HUD & GROWTH_LEDGER
+        num_fmt(hs, 5, 14, 1, 4, "#,##0"),
+        num_fmt(hs, 5, 14, 4, 5, "#,##0.0"),
+        num_fmt(hs, 5, 14, 5, 7, "#,##0"),
+        num_fmt(hs, 5, 14, 7, 11, "#,##0.0"),
+        num_fmt(hs, 17, 21, 1, 4, "#,##0"),
+        num_fmt(hs, 17, 21, 4, 6, "#,##0.0"),
+        num_fmt(hs, 17, 22, 8, 11, "#,##0"),
+        num_fmt(hs, 29, 39, 4, 8, "#,##0"),
+        num_fmt(gl_sid, 1, ENGINE_ROWS_MAX, 3, 7, "#,##0"),
+        num_fmt(gl_sid, 1, ENGINE_ROWS_MAX, 7, 11, "#,##0.0"),
+        num_fmt(gl_sid, 1, ENGINE_ROWS_MAX, 11, 13, "0.0"),
+        # 3 Embedded Native Google Sheets Charts placed cleanly below Row 41 (zero overlap!)
+        basic_chart(
+            hs, "COLUMN", "Views Across Time Horizons (Daily → 5-Year → Lifetime)",
+            {"sheetId": hs, "startRowIndex": 4, "endRowIndex": 14, "startColumnIndex": 0, "endColumnIndex": 1},
+            {"sheetId": hs, "startRowIndex": 4, "endRowIndex": 14, "startColumnIndex": 2, "endColumnIndex": 3},
+            anchor_row=40, anchor_col=0, color_hex="#3B82F6",
+        ),
+        basic_chart(
+            hs, "LINE", "Total LifeOS XP Across Time Horizons",
+            {"sheetId": hs, "startRowIndex": 4, "endRowIndex": 14, "startColumnIndex": 0, "endColumnIndex": 1},
+            {"sheetId": hs, "startRowIndex": 4, "endRowIndex": 14, "startColumnIndex": 9, "endColumnIndex": 10},
+            anchor_row=40, anchor_col=6, color_hex="#10B981",
+        ),
+        basic_chart(
+            hs, "BAR", "Catalog Views by Channel & Format",
+            {"sheetId": hs, "startRowIndex": 16, "endRowIndex": 21, "startColumnIndex": 0, "endColumnIndex": 1},
+            {"sheetId": hs, "startRowIndex": 16, "endRowIndex": 21, "startColumnIndex": 2, "endColumnIndex": 3},
+            anchor_row=55, anchor_col=0, color_hex="#F59E0B",
+        ),
+    ] + set_col_widths(hs, [175, 220, 115, 115, 115, 115, 125, 155, 115, 115, 135, 24]))
 
     style_reqs.extend(set_col_widths(sids["⚙️ CHANNEL_REGISTRY"], [135, 175, 155, 210, 155, 215, 115, 145, 175, 155]))
     style_reqs.extend(set_col_widths(sids["🎛️ PARAM_CONFIG_HUB"], [230, 115, 120, 440]))
@@ -962,22 +928,24 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
 
     gs_raw_batch(spreadsheet_id, style_reqs)
 
-    # Full 12-Tab Audit
+    # Full 13-Tab Audit
     time.sleep(2.5)
     audit_meta = gs_info(spreadsheet_id)
     unexpected_errors = []
     missing_hide = []
     total_merges = 0
     tab_gids = {}
+    hud_charts_count = 0
 
     for s in audit_meta["sheets"]:
         p = s["properties"]
         t = p["title"]
         tab_gids[t] = p.get("sheetId", 0)
+        if t == "📊 YT_EXECUTIVE_HUD":
+            hud_charts_count = len(s.get("charts", []))
         if not p.get("gridProperties", {}).get("hideGridlines", False):
             missing_hide.append(t)
         total_merges += len(s.get("merges", []))
-        # Scan populated/key region of every tab
         scan_rows = 40 if t in ("🧮 METRICS_ENGINE", "🌱 GROWTH_LEDGER") else 60
         vals = gs_read(spreadsheet_id, f"'{t}'!A1:Z{scan_rows}")
         for ri, row in enumerate(vals, 1):
@@ -989,10 +957,15 @@ def provision_spreadsheet(spreadsheet_id: Optional[str] = None) -> Tuple[str, di
     report = {
         "spreadsheet_id": spreadsheet_id,
         "tab_count": len(audit_meta["sheets"]),
+        "hud_charts_count": hud_charts_count,
         "tab_gids": tab_gids,
         "unexpected_errors": unexpected_errors,
         "missing_hide_gridlines": missing_hide,
         "total_merges": total_merges,
+        "growth_ledger_r2_r4": gs_read(spreadsheet_id, "'🌱 GROWTH_LEDGER'!A2:N4"),
+        "metrics_engine_r2_r4": gs_read(spreadsheet_id, "'🧮 METRICS_ENGINE'!A2:Q4"),
+        "hud_horizons_r5_r14": gs_read(spreadsheet_id, "'📊 YT_EXECUTIVE_HUD'!A5:K14"),
+        "hud_segments_r17_r21": gs_read(spreadsheet_id, "'📊 YT_EXECUTIVE_HUD'!A17:K21"),
         "context_in_f2": gs_read(spreadsheet_id, "'📡 CONTEXT_IN'!F2"),
         "signals_out": gs_read(spreadsheet_id, "'📤 SIGNALS_OUT'!A1:G13"),
     }
