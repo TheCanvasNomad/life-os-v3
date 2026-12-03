@@ -1,0 +1,27 @@
+{
+  "registry_key": "ID_MASTER_BUS",
+  "spreadsheet_id": "1Ti15qi_hkJ27LJ4VopZR5w5Gbo-MQw4xx_APh8KY5iQ",
+  "audited_utc": "2026-12-03T03:25:00Z",
+  "privacy_boundary": "STRICT_ZERO_PII",
+  "tab_count": 8,
+  "live_tabs": [
+    "\u26a1 SYMBIOSIS_HUD",
+    "SYMBIOSIS_BUS",
+    "WORKBOOK_DIRECTORY",
+    "SCHEMA_MANIFEST",
+    "LOOKER_MASTER_BUS",
+    "HUB_SIGNAL_RELAY",
+    "MODULE_META",
+    "SIGNALS_OUT"
+  ],
+  "formula_errors": 0,
+  "signals_out_gid": 1787908665,
+  "published_signals": [
+    "TASKS_HABITS_COMPLETED_TODAY",
+    "TASKS_QUESTS_COMPLETED_7D"
+  ],
+  "hub_signal_bus_rows": {
+    "TASKS_HABITS_COMPLETED_TODAY": 317,
+    "TASKS_QUESTS_COMPLETED_7D": 318
+  }
+}

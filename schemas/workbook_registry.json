@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-11-28T04:02:00Z",
+  "last_updated_utc": "2026-12-03T03:25:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -1964,10 +1964,15 @@
       "layer": "raw_silo",
       "domain": "Daily State, Gunas, Flow & Kabbalah Pillars Intake",
       "live_tabs": [
-        "Form Responses 1",
+        "\ud83e\udded DAILY_HUD",
+        "SCORING_ENGINE",
+        "AFFORMATION_DECK",
+        "LEGACY_DAYLIO_BASELINE",
+        "LOOKER_DAILY_INTAKE",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "Form Responses 1"
       ],
       "search_aliases": [
         "DAILY INTAKE FORM (Responses)",
@@ -2639,11 +2644,14 @@
         "CALCULATIONS",
         "HEROS_JOURNEY",
         "ANNUAL_REVIEW_DATA",
+        "LEGACY_LIFE_GOALS_ARCHIVE",
         "P5_CONFIG",
         "IMPORTS",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "LOOKER_QUESTS_&_EPICS",
+        "CLEAN_BUCKET_LIST_AUDIT"
       ],
       "all_tabs": [
         "DASHBOARD",
