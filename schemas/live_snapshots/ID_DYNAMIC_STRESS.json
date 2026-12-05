@@ -116,6 +116,9 @@
       ]
     }
   ],
-  "last_audited_utc": "2026-12-05T05:37:00Z",
-  "audit_notes": "Repaired CONTEXT_IN bare #gid=387897381 trigger in E2, fixed ISBLANK(\"\") & LET guards across STRESS_ASSESSMENT, ADVISORY_MATRIX!F2, SIGNALS_OUT (0 errors, neutral 1.000x Tier-3 modifiers, hideGridlines=true on all 5 tabs)"
+  "last_audited_utc": "2026-12-05T06:39:00Z",
+  "audit_notes": "Repaired CONTEXT_IN bare #gid=387897381 trigger in E2, fixed ISBLANK(\"\") & LET guards across STRESS_ASSESSMENT, ADVISORY_MATRIX!F2, SIGNALS_OUT (0 errors, neutral 1.000x Tier-3 modifiers, hideGridlines=true on all 5 tabs)",
+  "context_in_status": "AUTHORIZED_7_OF_7_SIGNALS_LIVE",
+  "formula_errors": 0,
+  "hide_gridlines_all": true
 }

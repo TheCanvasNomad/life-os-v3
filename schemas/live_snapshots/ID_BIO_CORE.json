@@ -158,6 +158,11 @@
       ]
     }
   ],
-  "last_audited_utc": "2026-12-05T05:37:00Z",
-  "audit_notes": "Fixed BIO_CALCULATIONS!J3 30D sparkline window to latest 30 days, set hideGridlines=true on RAW_DATA_Biometrics, upgraded Date-dedup in webhook & v4 backfill; awaiting Google Health OAuth token refresh after 7-day Testing-mode expiry"
+  "last_audited_utc": "2026-12-05T06:39:00Z",
+  "audit_notes": "Backfilled 12 deduplicated daily rows (2026-11-24..2026-12-05) via Google Health API v4; BIO_CALCULATIONS, BIO_DASHBOARD 30D sparklines (11/6..12/5), SIGNALS_OUT, and LifeOS_feed_hub!SIGNAL_BUS verified FRESH with 0 errors.",
+  "latest_sync_date": "2026-12-05",
+  "total_biometric_logs": 120,
+  "bio_readiness_score": 64.2,
+  "signal_bus_status": "ALL_7_BIO_SIGNALS_FRESH",
+  "oauth_consent_status": "TESTING_MODE_7D_EXPIRY_CONFIRMED (refresh_token_expires_in=604799s)"
 }
