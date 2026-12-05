@@ -1,0 +1,47 @@
+{
+  "registry_key": "ID_RUBRIC_GOVERNOR",
+  "name": "🎛️ LifeOS_Rubric_Governor",
+  "spreadsheet_id": "1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU",
+  "drive_url": "https://docs.google.com/spreadsheets/d/1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU/edit",
+  "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
+  "audited_utc": "2026-12-05T23:55:00Z",
+  "version": "1.0.0",
+  "privacy_boundary": "STRICT_ZERO_PII",
+  "tab_count": 7,
+  "live_tabs": [
+    "🎛️ RUBRIC_COMMAND_HUD",
+    "⚖️ PILLAR_RUBRIC_MATRIX",
+    "🧱 BRICK_SCORING_RUBRIC",
+    "⚡ BOOSTERS_&_DEBUFFS",
+    "📡 HUB_SIGNAL_INGEST",
+    "🧩 MODULE_META",
+    "📤 SIGNALS_OUT"
+  ],
+  "tab_gids": {
+    "🎛️ RUBRIC_COMMAND_HUD": 0,
+    "⚖️ PILLAR_RUBRIC_MATRIX": 1768651165,
+    "🧱 BRICK_SCORING_RUBRIC": 954990872,
+    "⚡ BOOSTERS_&_DEBUFFS": 596681594,
+    "📡 HUB_SIGNAL_INGEST": 823689698,
+    "🧩 MODULE_META": 764132353,
+    "📤 SIGNALS_OUT": 567579539
+  },
+  "signals_published": [
+    "RUBRIC_MASTER_SCORE",
+    "RUBRIC_MULTIPLIER_NET",
+    "RUBRIC_BOTTLENECK_PILLAR",
+    "RUBRIC_GOVERNANCE_STATE"
+  ],
+  "signal_bus_rows": "333:336",
+  "hub_ingest_range": "SIGNAL_BUS!A1:J332 (strictly non-circular DAG)",
+  "bricks_governed": 27,
+  "xp_symbiosis": {
+    "xp_leveler_id": "1_rVUsl98dIt_FO7qqVv1nC3r7jF1_Xg6Xo8QBNm2D4k",
+    "context_in_rows_added": "A34:F38",
+    "player_hud_synced_row": "R10 (96,564 XP | 2.005x | Level 23/144)",
+    "absorption_delta_row": "A27:C27 (MOD_RUBRIC_GOVERNOR_DELTA wired into B13)"
+  },
+  "formula_errors": 0,
+  "total_merges": 0,
+  "hide_gridlines_all": true
+}

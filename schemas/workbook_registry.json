@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-03T22:00:00Z",
+  "last_updated_utc": "2026-12-05T23:55:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4135,6 +4135,36 @@
       "tab_count": 26,
       "last_snapshot_utc": "2026-12-03T22:00:00Z",
       "last_audited_utc": "2026-12-03T22:00:00Z"
+    },
+    "ID_RUBRIC_GOVERNOR": {
+      "title": "\ud83c\udf9b\ufe0f LifeOS_Rubric_Governor",
+      "spreadsheet_id": "1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU",
+      "drive_url": "https://docs.google.com/spreadsheets/d/1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU/edit",
+      "status": "ACTIVE",
+      "layer": "core_os_hub",
+      "domain": "Core Governance / 7-Pillar Weights, Mastery Gates, Bounded Multipliers & XP Symbiosis",
+      "primary_tab": "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
+      "live_tabs": [
+        "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
+        "\u2696\ufe0f PILLAR_RUBRIC_MATRIX",
+        "\ud83e\uddf1 BRICK_SCORING_RUBRIC",
+        "\u26a1 BOOSTERS_&_DEBUFFS",
+        "\ud83d\udce4 SIGNALS_OUT"
+      ],
+      "all_tabs": [
+        "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
+        "\u2696\ufe0f PILLAR_RUBRIC_MATRIX",
+        "\ud83e\uddf1 BRICK_SCORING_RUBRIC",
+        "\u26a1 BOOSTERS_&_DEBUFFS",
+        "\ud83d\udce1 HUB_SIGNAL_INGEST",
+        "\ud83e\udde9 MODULE_META",
+        "\ud83d\udce4 SIGNALS_OUT"
+      ],
+      "tab_count": 7,
+      "tab_color_coded": true,
+      "universal_brick_compliant": true,
+      "last_snapshot_utc": "2026-12-05T23:55:00Z",
+      "last_audited_utc": "2026-12-05T23:55:00Z"
     }
   },
   "unmapped_discovered": [
