@@ -157,5 +157,7 @@
         "Notes"
       ]
     }
-  ]
+  ],
+  "last_audited_utc": "2026-12-05T05:37:00Z",
+  "audit_notes": "Fixed BIO_CALCULATIONS!J3 30D sparkline window to latest 30 days, set hideGridlines=true on RAW_DATA_Biometrics, upgraded Date-dedup in webhook & v4 backfill; awaiting Google Health OAuth token refresh after 7-day Testing-mode expiry"
 }

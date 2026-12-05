@@ -470,13 +470,13 @@ def backfill_google_health(access_token: str, days: int) -> Dict[str, Dict[str, 
     return dict(sorted(daily.items()))
 
 
-def load_existing_keys(spreadsheet_id: str) -> set:
+def load_existing_dates(spreadsheet_id: str) -> set:
     out = subprocess.check_output(
-        ["gsheets", "readonly", "read", spreadsheet_id, f"{RAW_TAB}!B2:C", "--json"],
+        ["gsheets", "readonly", "read", spreadsheet_id, f"{RAW_TAB}!B2:B", "--json"],
         text=True,
     )
     rows = json.loads(out) or []
-    return {(str(r[0]).strip(), str(r[1]).strip()) for r in rows if len(r) >= 2 and r[0]}
+    return {str(r[0]).strip()[:10] for r in rows if r and str(r[0]).strip()}
 
 
 def append_rows_via_gsheets(spreadsheet_id: str, rows: List[list]) -> None:
@@ -539,11 +539,11 @@ def main() -> int:
     print(f"Verified Google Health Identity: healthUserId={identity.get('healthUserId')}")
 
     daily = backfill_google_health(access_token, args.days)
-    existing = set() if (args.dry_run or args.export_json) else load_existing_keys(args.spreadsheet_id)
+    existing = set() if (args.dry_run or args.export_json) else load_existing_dates(args.spreadsheet_id)
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     rows = []
     for d_str, metrics in sorted(daily.items()):
-        if (d_str, args.source_tag) in existing:
+        if d_str in existing:
             continue
         vals = [metrics[c] if metrics[c] is not None else "" for c in COLUMNS[3:]]
         if not any(v != "" for v in vals):

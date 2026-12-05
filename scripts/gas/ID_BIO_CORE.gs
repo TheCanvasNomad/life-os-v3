@@ -286,7 +286,8 @@ function doPost(e) {
 }
 
 /**
- * Idempotently appends or upserts daily rows keyed by (Date, Source) into RAW_DATA_Biometrics.
+ * Idempotently appends or upserts daily rows deduplicated strictly by Date (YYYY-MM-DD)
+ * into RAW_DATA_Biometrics (merging non-blank fields in place if a date already exists).
  * Strictly obeys Law 3: missing numeric fields are written as "" (never false 0).
  */
 function upsertBiometricRecords_(records) {
@@ -299,10 +300,10 @@ function upsertBiometricRecords_(records) {
   const lastRow = sheet.getLastRow();
   const indexMap = {};
   if (lastRow >= 2) {
-    const existingKeys = sheet.getRange(2, 2, lastRow - 1, 2).getDisplayValues();
-    for (let i = 0; i < existingKeys.length; i++) {
-      const k = existingKeys[i][0].trim() + '|' + existingKeys[i][1].trim();
-      indexMap[k] = i + 2;
+    const existingDates = sheet.getRange(2, 2, lastRow - 1, 1).getDisplayValues();
+    for (let i = 0; i < existingDates.length; i++) {
+      const k = normalizeIsoDate_(existingDates[i][0]);
+      if (k) indexMap[k] = i + 2;
     }
   }
 
@@ -330,7 +331,7 @@ function upsertBiometricRecords_(records) {
       numOrBlank_(rec.workout_mins),
     ];
 
-    const key = dateStr + '|' + source;
+    const key = dateStr;
     if (indexMap[key]) {
       const rIdx = indexMap[key];
       const existingRow = sheet.getRange(rIdx, 1, 1, 12).getValues()[0];

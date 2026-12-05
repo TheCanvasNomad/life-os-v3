@@ -25,7 +25,7 @@
         "Normalized_Stress_0_100"
       ],
       "row_1": [
-        "DYNAMIC STRESS & ALLOSTATIC LOAD DIAGNOSTIC — 14-ITEM CLOSED-LOOP INSTRUMENT (SELECT 0–4 IN COLUMN E)"
+        "DYNAMIC STRESS & ALLOSTATIC LOAD DIAGNOSTIC \u2014 14-ITEM CLOSED-LOOP INSTRUMENT (SELECT 0\u20134 IN COLUMN E)"
       ]
     },
     {
@@ -48,7 +48,7 @@
         "LIVE_CONTEXTUAL_DIRECTIVE"
       ],
       "row_1": [
-        "DYNAMIC STRESS REGULATION MATRIX (STRESS DOMAIN × LIVE SIGNAL_BUS TELEMETRY)"
+        "DYNAMIC STRESS REGULATION MATRIX (STRESS DOMAIN \u00d7 LIVE SIGNAL_BUS TELEMETRY)"
       ]
     },
     {
@@ -115,5 +115,7 @@
         "Last_Updated"
       ]
     }
-  ]
+  ],
+  "last_audited_utc": "2026-12-05T05:37:00Z",
+  "audit_notes": "Repaired CONTEXT_IN bare #gid=387897381 trigger in E2, fixed ISBLANK(\"\") & LET guards across STRESS_ASSESSMENT, ADVISORY_MATRIX!F2, SIGNALS_OUT (0 errors, neutral 1.000x Tier-3 modifiers, hideGridlines=true on all 5 tabs)"
 }
