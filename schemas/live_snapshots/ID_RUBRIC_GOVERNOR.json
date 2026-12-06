@@ -4,8 +4,8 @@
   "spreadsheet_id": "1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU",
   "drive_url": "https://docs.google.com/spreadsheets/d/1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU/edit",
   "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
-  "audited_utc": "2026-12-06T01:35:00Z",
-  "version": "2.3.0",
+  "audited_utc": "2026-12-06T01:40:00Z",
+  "version": "2.4.0",
   "privacy_boundary": "STRICT_ZERO_PII",
   "tab_count": 10,
   "live_tabs": [
@@ -67,6 +67,17 @@
       "applied_net_mod": 0.0,
       "state": "⚖️ EQUILIBRIUM (GROUNDING_DEFICIT)",
       "context_in_wired_rows": "R11:R12 resolved + R15:R18 live & AUTHORIZED"
+    },
+    "hd_zodiac_symbiosis": {
+      "hd_id": "1yTiVyqmpz5FeZJSuN6_fmMfQZWq4HMcNCIKELBz8wp0",
+      "zodiac_id": "1wQcAdR6ZxETOA1_nUmq1XYvPb9WvgSzmwcA4M0StH9M",
+      "hd_strategy_coherence_norm": 100.0,
+      "zodiac_alignment_norm": 76.8,
+      "zodiac_wip_count": 2.0,
+      "section_e_net_display": 0.1,
+      "state": "🟢 COSMIC FLOW (SPLENIC_ALIGNED)",
+      "hd_context_in_rows": "R16:R19 live & AUTHORIZED",
+      "zodiac_context_in_rows": "R12:R15 live & AUTHORIZED"
     },
     "pyramid_coherence_bonus": "+0.123x",
     "net_xp_multiplier": "0.823x",
