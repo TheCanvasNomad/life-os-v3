@@ -25,8 +25,8 @@
       "schema_ref": "schemas/mbti_cognitive_stack_schema.json",
       "last_snapshot_utc": "2026-11-23T07:41:54Z",
       "all_tabs": [
-        "\ud83d\udcca MBTI_Dashboard",
-        "\ud83e\udded DYNAMIC_ADVISORY",
+        "📊 MBTI_Dashboard",
+        "🧭 DYNAMIC_ADVISORY",
         "Timeline_Snapshots",
         "Overall_Averages",
         "Shadow_Grip_Audit",
@@ -35,9 +35,9 @@
         "State_vs_Trait_Volatility",
         "OCEAN_Bridge",
         "Scoring_Engine",
-        "\ud83d\udccb MODULE_META",
-        "\ud83d\udce5 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT",
+        "📋 MODULE_META",
+        "📥 CONTEXT_IN",
+        "📤 SIGNALS_OUT",
         "Myers-Briggs Type Indicator Overview",
         "Legacy_Archive",
         "Form Responses 1",
@@ -54,14 +54,14 @@
       ]
     },
     "ID_PQ": {
-      "title": "\ud83c\udfad PQ_Saboteur_Brick",
+      "title": "🎭 PQ_Saboteur_Brick",
       "spreadsheet_id": "1NhqPJDFOp91qOp5Y9hPe0rIuqECKU_b08cZYXZAqxeE",
       "drive_url": "https://docs.google.com/spreadsheets/d/1NhqPJDFOp91qOp5Y9hPe0rIuqECKU_b08cZYXZAqxeE/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Pillar 0 Shadow Self / Positive Intelligence Saboteurs",
       "live_tabs": [
-        "\ud83c\udfad PQ_DASHBOARD",
+        "🎭 PQ_DASHBOARD",
         "Saboteur_Wanted_Poster",
         "LOOKER_PQ_SABOTEURS",
         "SIGNALS_OUT"
@@ -75,7 +75,7 @@
       "schema_ref": null,
       "last_snapshot_utc": "2026-11-26T16:17:19Z",
       "all_tabs": [
-        "\ud83c\udfad PQ_DASHBOARD",
+        "🎭 PQ_DASHBOARD",
         "Saboteur_Wanted_Poster",
         "Historical_Snapshots",
         "PQ_Scoring_Key",
@@ -93,7 +93,7 @@
         }
       ],
       "last_audited_utc": "2026-11-26T16:17:19Z",
-      "primary_tab": "\ud83c\udfad PQ_DASHBOARD",
+      "primary_tab": "🎭 PQ_DASHBOARD",
       "looker_tab": "LOOKER_PQ_SABOTEURS",
       "tab_color_coded": true,
       "universal_brick_compliant": true
@@ -118,7 +118,7 @@
       "schema_ref": "schemas/human_design_os_schema.json",
       "last_snapshot_utc": "2026-11-23T07:42:05Z",
       "all_tabs": [
-        "\ud83d\udca0 HD_DASHBOARD",
+        "💠 HD_DASHBOARD",
         "ADVISORY_MATRIX",
         "HD_CENTERS_9",
         "HD_CHANNELS_36",
@@ -136,7 +136,7 @@
       ],
       "tab_count": 10,
       "tabs": [
-        "\ud83d\udca0 HD_DASHBOARD",
+        "💠 HD_DASHBOARD",
         "ADVISORY_MATRIX",
         "DECISION_&_BATTERY_ENGINE",
         "CENTERS_&_CHANNELS",
@@ -147,7 +147,7 @@
         "CONTEXT_IN",
         "SIGNALS_OUT"
       ],
-      "primary_tab": "\ud83d\udca0 HD_DASHBOARD",
+      "primary_tab": "💠 HD_DASHBOARD",
       "looker_tab": "LOOKER_HUMAN_DESIGN",
       "redundant_tabs_deleted": [
         "Core Components",
@@ -198,7 +198,7 @@
       "universal_brick_compliant": true,
       "name": "Zodiac OS",
       "tabs": [
-        "\u2648 ZODIAC_HUD",
+        "♈ ZODIAC_HUD",
         "TRANSIT_RADAR",
         "LUMINARIES_&_HOUSES",
         "ASPECTS_&_ELEMENTS",
@@ -212,7 +212,7 @@
         "SIGNALS_OUT"
       ],
       "looker_tab": "LOOKER_ZODIAC",
-      "primary_tab": "\u2648 ZODIAC_HUD",
+      "primary_tab": "♈ ZODIAC_HUD",
       "last_audited_utc": "2026-11-27T01:26:15Z"
     },
     "ID_GRIT": {
@@ -223,7 +223,7 @@
       "layer": "brick",
       "domain": "Psychometrics / Grit Scale",
       "live_tabs": [
-        "\ud83d\udd25 GRIT_DASHBOARD",
+        "🔥 GRIT_DASHBOARD",
         "OCEAN_Bridge",
         "Item_Drift_Matrix",
         "Timeline_Progression",
@@ -240,7 +240,7 @@
       "schema_ref": null,
       "last_snapshot_utc": "2026-11-27T00:06:23Z",
       "all_tabs": [
-        "\ud83d\udd25 GRIT_DASHBOARD",
+        "🔥 GRIT_DASHBOARD",
         "OCEAN_Bridge",
         "Item_Drift_Matrix",
         "Timeline_Progression",
@@ -263,20 +263,20 @@
         }
       ],
       "universal_brick_compliant": true,
-      "primary_tab": "\ud83d\udd25 GRIT_DASHBOARD",
+      "primary_tab": "🔥 GRIT_DASHBOARD",
       "looker_tab": "LOOKER_GRIT",
       "tab_color_coded": true,
       "last_audited_utc": "2026-11-27T00:06:23Z"
     },
     "ID_RIASEC": {
-      "title": "\ud83e\udded RIASEC_Brick",
+      "title": "🧭 RIASEC_Brick",
       "spreadsheet_id": "1RmJ9bDzm6Vs59EC1BV99lqHnYxgp-bchV589rQc6ybM",
       "drive_url": "https://docs.google.com/spreadsheets/d/1RmJ9bDzm6Vs59EC1BV99lqHnYxgp-bchV589rQc6ybM/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Psychometrics / RIASEC Vocational Interests",
       "live_tabs": [
-        "\ud83e\udded RIASEC_DASHBOARD",
+        "🧭 RIASEC_DASHBOARD",
         "Career_Juxtaposition",
         "RIASEC_5Pillar_Codex",
         "RIASEC_Scoring_Engine",
@@ -285,7 +285,7 @@
         "SIGNALS_OUT"
       ],
       "search_aliases": [
-        "\ud83e\udded RIASEC_Brick",
+        "🧭 RIASEC_Brick",
         "RIASEC_Brick",
         "RAISEC Intake",
         "RAISEC Intake (Responses)",
@@ -295,7 +295,7 @@
       "schema_ref": null,
       "last_snapshot_utc": "2026-11-27T00:41:21Z",
       "all_tabs": [
-        "\ud83e\udded RIASEC_DASHBOARD",
+        "🧭 RIASEC_DASHBOARD",
         "Career_Juxtaposition",
         "RIASEC_5Pillar_Codex",
         "RIASEC_Scoring_Engine",
@@ -313,7 +313,7 @@
         }
       ],
       "universal_brick_compliant": true,
-      "primary_tab": "\ud83e\udded RIASEC_DASHBOARD",
+      "primary_tab": "🧭 RIASEC_DASHBOARD",
       "looker_tab": "LOOKER_RIASEC",
       "tab_color_coded": true,
       "deleted_legacy_tabs": [
@@ -329,7 +329,7 @@
       "layer": "core_os_hub",
       "domain": "Core OS Hub / Symbiosis Bus & Master Brick Staging",
       "live_tabs": [
-        "\u26a1 SYMBIOSIS_HUD",
+        "⚡ SYMBIOSIS_HUD",
         "SYMBIOSIS_BUS",
         "WORKBOOK_DIRECTORY",
         "SCHEMA_MANIFEST",
@@ -344,7 +344,7 @@
       "schema_ref": null,
       "last_snapshot_utc": "2026-11-26T23:58:49Z",
       "all_tabs": [
-        "\u26a1 SYMBIOSIS_HUD",
+        "⚡ SYMBIOSIS_HUD",
         "SYMBIOSIS_BUS",
         "WORKBOOK_DIRECTORY",
         "SCHEMA_MANIFEST",
@@ -355,7 +355,7 @@
       "tab_count": 7,
       "directory_entry_count": 57,
       "last_audited_utc": "2026-11-26T23:58:49Z",
-      "primary_tab": "\u26a1 SYMBIOSIS_HUD",
+      "primary_tab": "⚡ SYMBIOSIS_HUD",
       "looker_tab": "LOOKER_MASTER_BUS",
       "tab_color_coded": true,
       "deleted_legacy_tabs": [
@@ -400,7 +400,7 @@
       "last_snapshot_utc": "2026-11-23T07:42:38Z",
       "all_tabs": [
         "Executive_Dashboard",
-        "\ud83e\udded DYNAMIC_ADVISORY",
+        "🧭 DYNAMIC_ADVISORY",
         "Biological_Meta_Traits",
         "Dynamic_Scaffolding",
         "Rolling_Baselines",
@@ -409,9 +409,9 @@
         "MBTI_Bridge",
         "Norms_Percentiles",
         "Raw_Trait_Scores",
-        "\ud83d\udccb MODULE_META",
-        "\ud83d\udce5 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT",
+        "📋 MODULE_META",
+        "📥 CONTEXT_IN",
+        "📤 SIGNALS_OUT",
         "Taxonomy_Matrix",
         "Big Five Personality Traits Overview",
         "Item_Inversion",
@@ -435,10 +435,10 @@
       "layer": "brick",
       "domain": "Psychometrics / Enneagram Tritype Engine",
       "live_tabs": [
-        "\ud83d\udd2f ENNEAGRAM_DASHBOARD",
+        "🔯 ENNEAGRAM_DASHBOARD",
         "Enneagram_Scoring_Engine",
         "LOOKER_ENNEAGRAM",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "📤 SIGNALS_OUT"
       ],
       "search_aliases": [
         "Enneagram Assessment",
@@ -450,16 +450,16 @@
       "schema_ref": "schemas/enneagram_tritype_schema.json",
       "last_snapshot_utc": "2026-11-25T17:05:00Z",
       "all_tabs": [
-        "\ud83d\udd2f ENNEAGRAM_DASHBOARD",
-        "\ud83e\udded DYNAMIC_ADVISORY",
+        "🔯 ENNEAGRAM_DASHBOARD",
+        "🧭 DYNAMIC_ADVISORY",
         "Enneagram_Scoring_Engine",
         "Instinct_Subtypes_Telemetry",
         "Longitudinal_Timeline",
         "Enneagram_Taxonomy_Vault",
         "LOOKER_ENNEAGRAM",
-        "\ud83d\udccb MODULE_META",
-        "\ud83d\udce5 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT",
+        "📋 MODULE_META",
+        "📥 CONTEXT_IN",
+        "📤 SIGNALS_OUT",
         "Form Responses 1"
       ],
       "tab_count": 11,
@@ -469,7 +469,7 @@
           "form_id": "1znJXelISwrc_KzC9kpc_nPYGovFfzJC8JS6mzm3wRZA"
         }
       ],
-      "primary_tab": "\ud83d\udd2f ENNEAGRAM_DASHBOARD",
+      "primary_tab": "🔯 ENNEAGRAM_DASHBOARD",
       "looker_tab": "LOOKER_ENNEAGRAM",
       "redundant_tabs_deleted": [
         "MBTI_Raw_Ingest",
@@ -554,38 +554,38 @@
       "schema_ref": "schemas/kabbalah_tree_of_life_schema.json",
       "last_snapshot_utc": "2026-11-23T07:42:58Z",
       "all_tabs": [
-        "\ud83c\udf33 KABBALAH_DASHBOARD",
+        "🌳 KABBALAH_DASHBOARD",
         "Tree_of_Life_Glyph",
-        "\ud83e\udded DYNAMIC_ADVISORY",
+        "🧭 DYNAMIC_ADVISORY",
         "Sefirot_10_&_Daat",
         "Pillars_Triads_&_Worlds",
         "22_Connecting_Paths",
         "Kabbalah_Gamification_Bus",
         "Kabbalah_Live_Telemetry",
         "Longitudinal_Analytics",
-        "\ud83d\udccb MODULE_META",
-        "\ud83d\udce5 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT",
+        "📋 MODULE_META",
+        "📥 CONTEXT_IN",
+        "📤 SIGNALS_OUT",
         "Form_Intake_Archive",
         "LifeOS_Feed_Hub",
         "Master_Bus_Mirror"
       ],
       "tab_count": 12,
       "tabs": [
-        "\ud83c\udf33 KABBALAH_DASHBOARD",
+        "🌳 KABBALAH_DASHBOARD",
         "Tree_of_Life_Glyph",
-        "\ud83e\udded DYNAMIC_ADVISORY",
+        "🧭 DYNAMIC_ADVISORY",
         "Sefirot_10_&_Daat",
         "Pillars_Triads_&_Worlds",
         "22_Connecting_Paths",
         "Longitudinal_Analytics",
         "LOOKER_KABBALAH",
-        "\ud83d\udccb MODULE_META",
-        "\ud83d\udce5 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT",
+        "📋 MODULE_META",
+        "📥 CONTEXT_IN",
+        "📤 SIGNALS_OUT",
         "Form_Intake_Archive"
       ],
-      "primary_tab": "\ud83d\udce4 SIGNALS_OUT",
+      "primary_tab": "📤 SIGNALS_OUT",
       "secondary_tab": "Sefirot_10_&_Daat",
       "looker_tab": "LOOKER_KABBALAH",
       "redundant_tabs_deleted": [
@@ -645,7 +645,7 @@
         }
       ],
       "universal_brick_compliant": true,
-      "landing_tab": "\ud83d\udcca 16PF_HUD",
+      "landing_tab": "📊 16PF_HUD",
       "looker_tab": "LOOKER_16PF",
       "retired_import_tabs": [
         "Import_OCEAN",
@@ -665,7 +665,7 @@
       "layer": "brick",
       "domain": "Epistemics / Belief & Stance Tracker",
       "live_tabs": [
-        "\u2696\ufe0f BELIEF_DASHBOARD",
+        "⚖️ BELIEF_DASHBOARD",
         "Ranked_Ideas",
         "Worldview_Synthesis",
         "Prompt_Registry",
@@ -683,7 +683,7 @@
       "schema_ref": null,
       "last_snapshot_utc": "2026-11-27T00:22:59Z",
       "all_tabs": [
-        "\u2696\ufe0f BELIEF_DASHBOARD",
+        "⚖️ BELIEF_DASHBOARD",
         "Ranked_Ideas",
         "Worldview_Synthesis",
         "Prompt_Registry",
@@ -709,7 +709,7 @@
         }
       ],
       "universal_brick_compliant": true,
-      "primary_tab": "\u2696\ufe0f BELIEF_DASHBOARD",
+      "primary_tab": "⚖️ BELIEF_DASHBOARD",
       "looker_tab": "LOOKER_BELIEF_STANCE",
       "tab_color_coded": true,
       "deleted_legacy_tabs": [
@@ -785,7 +785,7 @@
       "last_audited_utc": "2026-11-25T21:16:00Z"
     },
     "ID_TRAVEL": {
-      "title": "\ud83c\udf0d Travel_Tracker_Brick",
+      "title": "🌍 Travel_Tracker_Brick",
       "spreadsheet_id": "11BgMqFD8djTpkqSLx9gf2YB1Tam_JZIg-CjZ_wvvKhc",
       "drive_url": "https://docs.google.com/spreadsheets/d/11BgMqFD8djTpkqSLx9gf2YB1Tam_JZIg-CjZ_wvvKhc/edit",
       "status": "ACTIVE",
@@ -808,7 +808,7 @@
         "TRAVEL_CODEX_SNAPSHOT"
       ],
       "search_aliases": [
-        "\ud83c\udf0d Travel_Tracker_Brick",
+        "🌍 Travel_Tracker_Brick",
         "Travel_Tracker_Brick",
         "Travel Tracker"
       ],
@@ -1861,7 +1861,7 @@
       ],
       "search_aliases": [
         "Doppelganger_Brick",
-        "Doppelg\u00e4nger_Score"
+        "Doppelgänger_Score"
       ],
       "schema_ref": "schemas/doppelganger_brick_schema.json",
       "last_snapshot_utc": "2026-11-23T07:47:36Z",
@@ -1957,14 +1957,14 @@
       "tab_count": 4
     },
     "ID_DAILY_INTAKE": {
-      "title": "\ud83e\udded Daily_Intake_Brick",
+      "title": "🧭 Daily_Intake_Brick",
       "spreadsheet_id": "16ohf5mBA9xrRsyv5sOYqY1s7gaOSpSOzK1rE1Gw6BNI",
       "drive_url": "https://docs.google.com/spreadsheets/d/16ohf5mBA9xrRsyv5sOYqY1s7gaOSpSOzK1rE1Gw6BNI/edit",
       "status": "ACTIVE",
       "layer": "raw_silo",
       "domain": "Daily State, Gunas, Flow & Kabbalah Pillars Intake",
       "live_tabs": [
-        "\ud83e\udded DAILY_HUD",
+        "🧭 DAILY_HUD",
         "SCORING_ENGINE",
         "AFFORMATION_DECK",
         "LEGACY_DAYLIO_BASELINE",
@@ -1981,7 +1981,7 @@
       "schema_ref": "schemas/daily_intake_brick_schema.json",
       "last_snapshot_utc": "2026-11-23T07:47:46Z",
       "all_tabs": [
-        "\ud83e\udded DAILY_HUD",
+        "🧭 DAILY_HUD",
         "SCORING_ENGINE",
         "LEGACY_DAYLIO_BASELINE",
         "LOOKER_DAILY_INTAKE",
@@ -1992,7 +1992,7 @@
       ],
       "tab_count": 8,
       "tabs": [
-        "\ud83e\udded DAILY_HUD",
+        "🧭 DAILY_HUD",
         "SCORING_ENGINE",
         "LOOKER_DAILY_INTAKE",
         "MODULE_META",
@@ -2000,7 +2000,7 @@
         "SIGNALS_OUT",
         "Form Responses 1"
       ],
-      "primary_tab": "\ud83e\udded DAILY_HUD",
+      "primary_tab": "🧭 DAILY_HUD",
       "looker_tab": "LOOKER_DAILY_INTAKE",
       "tab_color_coded": true,
       "privacy_boundary": "STRICT_ZERO_PROSE_ZERO_PII",
@@ -2104,7 +2104,7 @@
       "last_snapshot_utc": "2026-11-24T01:51:53Z",
       "universal_brick_compliant": true,
       "tabs": [
-        "\u2764\ufe0f BODY_COUNT_DASHBOARD",
+        "❤️ BODY_COUNT_DASHBOARD",
         "MASTER_LEADERBOARD_ENGINE",
         "CATEGORY_&_COHORT_LEADERBOARDS",
         "ALL_TIME_UNIFIED_ARCHIVE",
@@ -2120,7 +2120,7 @@
         "Body_Count_Legacy_Data",
         "Sex Logistics"
       ],
-      "primary_tab": "\u2764\ufe0f BODY_COUNT_DASHBOARD",
+      "primary_tab": "❤️ BODY_COUNT_DASHBOARD",
       "looker_tab": "LOOKER_BODY_COUNT",
       "redundant_tabs_deleted_count": 35,
       "tab_color_coded": true,
@@ -2128,14 +2128,14 @@
       "last_audited_utc": "2026-11-25T07:12:14Z"
     },
     "ID_MOVIES": {
-      "title": "\ud83c\udfac Cinema_Intelligence_Brick",
+      "title": "🎬 Cinema_Intelligence_Brick",
       "spreadsheet_id": "1SIRiqfY1r62g8_XOkwe37d4KnZAr_-DBUx-r-wczkMY",
       "drive_url": "https://docs.google.com/spreadsheets/d/1SIRiqfY1r62g8_XOkwe37d4KnZAr_-DBUx-r-wczkMY/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Pillar 4/5 Cultural & Influence Telemetry",
       "live_tabs": [
-        "\ud83c\udfac CINEMA_HUD",
+        "🎬 CINEMA_HUD",
         "MOVIE_METADATA_&_LEDGER",
         "RANKINGS_&_LEADERBOARDS",
         "CAST_CREW_&_GENRE_ENGINE",
@@ -2144,7 +2144,7 @@
         "SIGNALS_OUT"
       ],
       "all_tabs": [
-        "\ud83c\udfac CINEMA_HUD",
+        "🎬 CINEMA_HUD",
         "MOVIE_METADATA_&_LEDGER",
         "RANKINGS_&_LEADERBOARDS",
         "CAST_CREW_&_GENRE_ENGINE",
@@ -2182,7 +2182,7 @@
         }
       ],
       "search_aliases": [
-        "\ud83c\udfac Cinema_Intelligence_Brick",
+        "🎬 Cinema_Intelligence_Brick",
         "Cinema_Intelligence_Brick",
         "Movie Input Form (Responses)",
         "Movie Input Form (Movie Tracker)",
@@ -2192,7 +2192,7 @@
       "schema_ref": null,
       "last_snapshot_utc": "2026-11-27T00:32:31Z",
       "universal_brick_compliant": true,
-      "primary_tab": "\ud83c\udfac CINEMA_HUD",
+      "primary_tab": "🎬 CINEMA_HUD",
       "looker_tab": "LOOKER_CINEMA",
       "tab_color_coded": true,
       "apps_script_helper": "src/bricks_sync/cinema_intelligence/sync_dropdowns.gs",
@@ -2231,7 +2231,7 @@
       "last_audited_utc": "2026-11-27T00:32:31Z"
     },
     "ID_BIO_CORE": {
-      "title": "\ud83e\ude7a BIO_CORE",
+      "title": "🩺 BIO_CORE",
       "spreadsheet_id": "1EecdB1CnjvaR6C7zx9mTVMx7M-vSIMOUgd3lMlEPmEA",
       "url": "https://docs.google.com/spreadsheets/d/1EecdB1CnjvaR6C7zx9mTVMx7M-vSIMOUgd3lMlEPmEA/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2260,7 +2260,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_BIO_CORE.json"
     },
     "ID_PILLAR_1": {
-      "title": "\ud83d\udc9a Pillar_1_Health",
+      "title": "💚 Pillar_1_Health",
       "spreadsheet_id": "1dzuXlVWO5VRtla0p0ZuziZAvpm2ZySslPLZOhWDQGSI",
       "url": "https://docs.google.com/spreadsheets/d/1dzuXlVWO5VRtla0p0ZuziZAvpm2ZySslPLZOhWDQGSI/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2325,7 +2325,7 @@
       "linked_form_edit_url": "https://docs.google.com/forms/d/1wJV0-OBFUHnCQVK9M3-nKh1EX_eLh842HAkMcU9b77U/edit"
     },
     "ID_PILLAR_3": {
-      "title": "\ud83d\udc9e Pillar_3_Relationships",
+      "title": "💞 Pillar_3_Relationships",
       "spreadsheet_id": "1hi-hShSgH9X8i5NpCmh_a5HfuxevrxWkFDuJmbB1D0k",
       "url": "https://docs.google.com/spreadsheets/d/1hi-hShSgH9X8i5NpCmh_a5HfuxevrxWkFDuJmbB1D0k/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2392,7 +2392,7 @@
           "name": "Body_Count_2_0",
           "spreadsheet_id": "1aqYHU_bc-AqgREdvutE3VgG952_gd70yDKt4dMH6L1E",
           "tabs": [
-            "\u2764\ufe0f BODY_COUNT_DASHBOARD",
+            "❤️ BODY_COUNT_DASHBOARD",
             "MASTER_LEADERBOARD_ENGINE",
             "CATEGORY_&_COHORT_LEADERBOARDS",
             "ALL_TIME_UNIFIED_ARCHIVE",
@@ -2409,7 +2409,7 @@
             "Sex Logistics"
           ],
           "tab_count": 15,
-          "primary_tab": "\u2764\ufe0f BODY_COUNT_DASHBOARD",
+          "primary_tab": "❤️ BODY_COUNT_DASHBOARD",
           "looker_tab": "LOOKER_BODY_COUNT",
           "redundant_tabs_deleted_count": 35,
           "tab_color_coded": true,
@@ -2436,7 +2436,7 @@
           "spreadsheet_id": "1jMWrerLnpcbv3QSrkHLdW8x83irEgCecdHrJopQyvQE",
           "form_id": "18w3pqXxZZ_ZkXYwX6Q9PDLK4CCB9UROWS-CnQ0rASCk",
           "drive_url": "https://docs.google.com/spreadsheets/d/1jMWrerLnpcbv3QSrkHLdW8x83irEgCecdHrJopQyvQE/edit",
-          "layer": "Layer 1 Raw Silo (Consolidated into RELATIONSHIP_CHECKUP_LOG \u2014 Not Standalone; Zero-PII Export)",
+          "layer": "Layer 1 Raw Silo (Consolidated into RELATIONSHIP_CHECKUP_LOG — Not Standalone; Zero-PII Export)",
           "auth_anchor": "P3_CONFIG!I10"
         },
         {
@@ -2444,7 +2444,7 @@
           "spreadsheet_id": "136a21zAd6FInQSeyB507ze5scrZX-paurXNWm-0aMMU",
           "form_id": "15FV6LmGRW4zdr0RHpRN1O8Ww_AD9xWXkX_GO1dZaAqE",
           "drive_url": "https://docs.google.com/spreadsheets/d/136a21zAd6FInQSeyB507ze5scrZX-paurXNWm-0aMMU/edit",
-          "layer": "Layer 1 Raw Silo (Consolidated into RELATIONSHIP_CHECKUP_LOG Sec 5 \u2014 Not Standalone; Zero-PII Export)",
+          "layer": "Layer 1 Raw Silo (Consolidated into RELATIONSHIP_CHECKUP_LOG Sec 5 — Not Standalone; Zero-PII Export)",
           "auth_anchor": "P3_CONFIG!I11"
         }
       ],
@@ -2493,7 +2493,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_RAW_EVENTLOG.json"
     },
     "ID_MASTER_CONTACTS_SYNC": {
-      "title": "\ud83d\udcf1 Master_Contacts_Sync",
+      "title": "📱 Master_Contacts_Sync",
       "spreadsheet_id": "1VtJ4_beXHe8N_zfmcB5yBTPm0App8prl3IgY7CMeU8g",
       "url": "https://docs.google.com/spreadsheets/d/1VtJ4_beXHe8N_zfmcB5yBTPm0App8prl3IgY7CMeU8g/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2524,7 +2524,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_MASTER_CONTACTS_SYNC.json"
     },
     "ID_PURGED_CONTACTS_VAULT": {
-      "title": "\ud83d\uddc4\ufe0f Purged_Contacts_Vault",
+      "title": "🗄️ Purged_Contacts_Vault",
       "spreadsheet_id": "1eoLRVMOxdpHx3YkkWnfkOfowhTH8fbam8R2jDzUJB84",
       "url": "https://docs.google.com/spreadsheets/d/1eoLRVMOxdpHx3YkkWnfkOfowhTH8fbam8R2jDzUJB84/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2552,7 +2552,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_PURGED_CONTACTS_VAULT.json"
     },
     "ID_CORE_CRM": {
-      "title": "\ud83d\udcc7 Core_CRM",
+      "title": "📇 Core_CRM",
       "spreadsheet_id": "1PKYbEie4QUgSqqTVW1Y2UVjBgRStz4Aok2BhCWCvU5M",
       "url": "https://docs.google.com/spreadsheets/d/1PKYbEie4QUgSqqTVW1Y2UVjBgRStz4Aok2BhCWCvU5M/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2567,7 +2567,7 @@
       ],
       "live_tabs": [
         "CRM_DASHBOARD",
-        "\u26a1 BULK_OPERATIONS",
+        "⚡ BULK_OPERATIONS",
         "CIRCLES_&_COHORTS",
         "CONTACT_DIRECTORY",
         "TAXONOMY_MATRIX",
@@ -2581,7 +2581,7 @@
       ],
       "all_tabs": [
         "CRM_DASHBOARD",
-        "\u26a1 BULK_OPERATIONS",
+        "⚡ BULK_OPERATIONS",
         "CIRCLES_&_COHORTS",
         "CONTACT_DIRECTORY",
         "TAXONOMY_MATRIX",
@@ -2602,7 +2602,7 @@
       ]
     },
     "ID_NOTEBOOKLM_SOCIAL": {
-      "title": "\ud83d\udcd3 NotebookLM_Social_Workbook",
+      "title": "📓 NotebookLM_Social_Workbook",
       "spreadsheet_id": "1gwnGKdfZrtJi6QwEWniPMli6i-Se8Fi2pwjX1ebaaPs",
       "url": "https://docs.google.com/spreadsheets/d/1gwnGKdfZrtJi6QwEWniPMli6i-Se8Fi2pwjX1ebaaPs/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2630,7 +2630,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_NOTEBOOKLM_SOCIAL.json"
     },
     "ID_PILLAR_5": {
-      "title": "\ud83c\udfc6 Pillar_5_Experience_Legacy",
+      "title": "🏆 Pillar_5_Experience_Legacy",
       "spreadsheet_id": "1AdMP-VKzTPNbSSTUoLrbqAjtBdYlf4mzLYwyWbaUrQw",
       "url": "https://docs.google.com/spreadsheets/d/1AdMP-VKzTPNbSSTUoLrbqAjtBdYlf4mzLYwyWbaUrQw/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2717,7 +2717,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_RAW_ANNUAL_REVIEW.json"
     },
     "ID_PILLAR_4": {
-      "title": "\ud83d\udee0\ufe0f Pillar_4_Skills_Mission",
+      "title": "🛠️ Pillar_4_Skills_Mission",
       "spreadsheet_id": "1PHTTv1Qpdy5JAyLarOaXYAIsNIuAk8YFBw9GqvIslT0",
       "url": "https://docs.google.com/spreadsheets/d/1PHTTv1Qpdy5JAyLarOaXYAIsNIuAk8YFBw9GqvIslT0/edit",
       "drive_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
@@ -2808,7 +2808,7 @@
       "snapshot_file": "schemas/live_snapshots/ID_RAW_CAREER_REVIEW.json"
     },
     "ID_PILLAR_2": {
-      "title": "\ud83d\udcb0 Pillar_2_Wealth",
+      "title": "💰 Pillar_2_Wealth",
       "spreadsheet_id": "1NcqV_nHIXuyGz6SuwyXNZbh3AtazGOkuZcIZlTBxw5c",
       "drive_url": "https://docs.google.com/spreadsheets/d/1NcqV_nHIXuyGz6SuwyXNZbh3AtazGOkuZcIZlTBxw5c/edit",
       "status": "ACTIVE",
@@ -2825,7 +2825,7 @@
         "SIGNALS_OUT"
       ],
       "search_aliases": [
-        "\ud83d\udcb0 Pillar_2_Wealth",
+        "💰 Pillar_2_Wealth",
         "Pillar_2_Wealth",
         "Pillar 2 Wealth",
         "Wealth Spoke",
@@ -2890,7 +2890,7 @@
       "universal_brick_compliant": false
     },
     "ID_PILLAR_0": {
-      "title": "\ud83c\udf11 Pillar_0_Shadow_Self",
+      "title": "🌑 Pillar_0_Shadow_Self",
       "spreadsheet_id": "1dst5RTOgaIBr6EsXkuuqK5p18fSxnP3wUsn6gmhx-LU",
       "drive_url": "https://docs.google.com/spreadsheets/d/1dst5RTOgaIBr6EsXkuuqK5p18fSxnP3wUsn6gmhx-LU/edit",
       "status": "ACTIVE",
@@ -2908,7 +2908,7 @@
         "FEAR_&_INSECURITY_MATRIX"
       ],
       "search_aliases": [
-        "\ud83c\udf11 Pillar_0_Shadow_Self",
+        "🌑 Pillar_0_Shadow_Self",
         "Pillar_0_Shadow_Self",
         "Pillar 0 Shadow Self",
         "Shadow Work Bench"
@@ -2969,14 +2969,14 @@
           "name": "RAW_DATA_KnowThySelf",
           "spreadsheet_id": "1wIWInPaM_YpWg995MfWdnzHT8_OVG_stwwVuf2AIgTw",
           "form_id": "1FQqNSMSgDVG6lPirONfcpwbRZfriHJIjuTByUPdgQOQ",
-          "layer": "Layer 1 Raw Silo (Consolidated into SELF_CODEX_PROFILE \u2014 Not Standalone)"
+          "layer": "Layer 1 Raw Silo (Consolidated into SELF_CODEX_PROFILE — Not Standalone)"
         },
         {
           "name": "RAW_DATA_PersonalDevelopment",
           "spreadsheet_id": "1hygpK684uimaG-uiV0-kq-MkTAPqmRUJmXoxI5qlHQ0",
           "form_id": "1HWuW9SrUofKDo8iWko-AltI0wubOkcCqze8NLPQOyxw",
           "drive_url": "https://docs.google.com/spreadsheets/d/1hygpK684uimaG-uiV0-kq-MkTAPqmRUJmXoxI5qlHQ0/edit",
-          "layer": "Layer 1 Raw Silo (Consolidated into PERSONAL_GROWTH_AUDIT \u2014 Not Standalone)",
+          "layer": "Layer 1 Raw Silo (Consolidated into PERSONAL_GROWTH_AUDIT — Not Standalone)",
           "auth_anchor": "P0_CONFIG!I10"
         },
         {
@@ -2984,7 +2984,7 @@
           "spreadsheet_id": "1dy5b0b2nZFdlftuvKCUu6NngvSyyvTDUbfPT1Z9lG8g",
           "form_id": "1NSgrf12tzhVFTf_p1DdIp48-B1RSAaorXPZk-rnGyrU",
           "drive_url": "https://docs.google.com/spreadsheets/d/1dy5b0b2nZFdlftuvKCUu6NngvSyyvTDUbfPT1Z9lG8g/edit",
-          "layer": "Layer 1 Raw Silo (Consolidated into LIFE_AUDIT_SNAPSHOT \u2014 Not Standalone)",
+          "layer": "Layer 1 Raw Silo (Consolidated into LIFE_AUDIT_SNAPSHOT — Not Standalone)",
           "auth_anchor": "P0_CONFIG!I11"
         },
         {
@@ -2992,7 +2992,7 @@
           "spreadsheet_id": "10P9aPRrqmTBe4Q2HVPbf5SwmfSSsT6K_Aer5jbE-VLQ",
           "form_id": "1gBgxNA0ckH0BK5KeJlRSBaAd4t5RH9ycNHdH6HZFKeg",
           "drive_url": "https://docs.google.com/spreadsheets/d/10P9aPRrqmTBe4Q2HVPbf5SwmfSSsT6K_Aer5jbE-VLQ/edit",
-          "layer": "Layer 1 Raw Silo (Consolidated into LIFE_AUDIT_SNAPSHOT Longitudinal \u2014 Not Standalone)",
+          "layer": "Layer 1 Raw Silo (Consolidated into LIFE_AUDIT_SNAPSHOT Longitudinal — Not Standalone)",
           "auth_anchor": "P0_CONFIG!I12"
         },
         {
@@ -3050,7 +3050,7 @@
       "universal_brick_compliant": false
     },
     "ID_PILLAR_6": {
-      "title": "\ud83d\udd2e Pillar_6_Esoteric_Self",
+      "title": "🔮 Pillar_6_Esoteric_Self",
       "spreadsheet_id": "1vVvU5TfzjGYFMNbMlSNaUjREj8HBkDPMwbzLiBnfxA0",
       "drive_url": "https://docs.google.com/spreadsheets/d/1vVvU5TfzjGYFMNbMlSNaUjREj8HBkDPMwbzLiBnfxA0/edit",
       "status": "ACTIVE",
@@ -3068,7 +3068,7 @@
         "SIGNALS_OUT"
       ],
       "search_aliases": [
-        "\ud83d\udd2e Pillar_6_Esoteric_Self",
+        "🔮 Pillar_6_Esoteric_Self",
         "Pillar_6_Esoteric_Self",
         "Pillar 6 Esoteric Self",
         "Esoteric Capstone"
@@ -3100,7 +3100,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1bEnJp4tj1qCasykqDOCxg9yvlH3Gf5pl9i1bcigHpUs/edit",
       "status": "ACTIVE",
       "layer": "layer_1_raw_silo",
-      "domain": "Pillar 5 Travel / Raw Travel Bucket List Submissions -> folded into \ud83c\udf0d Travel_Tracker_Brick",
+      "domain": "Pillar 5 Travel / Raw Travel Bucket List Submissions -> folded into 🌍 Travel_Tracker_Brick",
       "live_tabs": [
         "Form Responses 1"
       ],
@@ -3132,7 +3132,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1PyIMHlM5edRahBQH1py5B-zU2dQlev2PsUkkEKVd-mQ/edit",
       "status": "ACTIVE",
       "layer": "layer_1_raw_silo",
-      "domain": "Pillar 5 Legacy / Bucket List Strategy & Readiness Audit -> folded into \ud83c\udfc6 Pillar_5_Experience_Legacy",
+      "domain": "Pillar 5 Legacy / Bucket List Strategy & Readiness Audit -> folded into 🏆 Pillar_5_Experience_Legacy",
       "live_tabs": [
         "Form Responses 1"
       ],
@@ -3156,7 +3156,7 @@
       "universal_brick_compliant": false
     },
     "ID_ACHIEVEMENTS": {
-      "title": "\ud83c\udfc5 Achievements_Engine_Brick",
+      "title": "🏅 Achievements_Engine_Brick",
       "spreadsheet_id": "1oPwOgvsk49CJ7x9pmYIf0Ex2EBHlrKVpb7SO9Ja4-JQ",
       "drive_url": "https://docs.google.com/spreadsheets/d/1oPwOgvsk49CJ7x9pmYIf0Ex2EBHlrKVpb7SO9Ja4-JQ/edit",
       "status": "ACTIVE",
@@ -3174,7 +3174,7 @@
         "SIGNALS_OUT"
       ],
       "search_aliases": [
-        "\ud83c\udfc5 Achievements_Engine_Brick",
+        "🏅 Achievements_Engine_Brick",
         "Achievements_Engine_Brick",
         "Achievements (Responses)",
         "Achievements"
@@ -3230,7 +3230,7 @@
       }
     },
     "ID_LOVE_STYLES": {
-      "title": "\ud83d\udc9e Love_Styles_&_Languages_Brick",
+      "title": "💞 Love_Styles_&_Languages_Brick",
       "spreadsheet_id": "1qg60_G6kEB3wNFJ8JcX3UkyL14ohiJO69uGvoTrU2Bw",
       "drive_url": "https://docs.google.com/spreadsheets/d/1qg60_G6kEB3wNFJ8JcX3UkyL14ohiJO69uGvoTrU2Bw/edit",
       "status": "ACTIVE",
@@ -3248,7 +3248,7 @@
         "PHYSICAL_TOUCH_PROFILE"
       ],
       "search_aliases": [
-        "\ud83d\udc9e Love_Styles_&_Languages_Brick",
+        "💞 Love_Styles_&_Languages_Brick",
         "Love_Styles_&_Languages_Brick",
         "7 LOVE STYLES TEST (Responses)",
         "7 Love Styles"
@@ -3322,7 +3322,7 @@
       ]
     },
     "ID_EQ": {
-      "title": "\ud83e\udde0 Emotional_Intelligence_Brick",
+      "title": "🧠 Emotional_Intelligence_Brick",
       "spreadsheet_id": "1SCNYZjryNR7r3VLA_Np6_PaRUoR0tYJMzGkrWdR8_NU",
       "drive_url": "https://docs.google.com/spreadsheets/d/1SCNYZjryNR7r3VLA_Np6_PaRUoR0tYJMzGkrWdR8_NU/edit",
       "status": "ACTIVE",
@@ -3339,7 +3339,7 @@
         "SIGNALS_OUT"
       ],
       "search_aliases": [
-        "\ud83e\udde0 Emotional_Intelligence_Brick",
+        "🧠 Emotional_Intelligence_Brick",
         "Emotional_Intelligence_Brick",
         "Emotional Intelligence",
         "EQ Brick"
@@ -3366,7 +3366,7 @@
       ]
     },
     "ID_CHARACTER_HUD": {
-      "title": "\ud83c\udfae CHARACTER_PROFILE_HUD",
+      "title": "🎮 CHARACTER_PROFILE_HUD",
       "spreadsheet_id": "13fowIl8CIw9KgMp8OC4N5L-AwvAqANM8jNaUnujLo1E",
       "drive_url": "https://docs.google.com/spreadsheets/d/13fowIl8CIw9KgMp8OC4N5L-AwvAqANM8jNaUnujLo1E/edit",
       "status": "ACTIVE",
@@ -3381,9 +3381,9 @@
         "SIGNALS_OUT"
       ],
       "search_aliases": [
-        "\ud83c\udfae CHARACTER_PROFILE_HUD",
+        "🎮 CHARACTER_PROFILE_HUD",
         "CHARACTER_PROFILE_HUD",
-        "\ud83c\udfae CHARACTER CREATION: THE STATIC DOSSIER (Responses)",
+        "🎮 CHARACTER CREATION: THE STATIC DOSSIER (Responses)",
         "Character Profile HUD"
       ],
       "schema_ref": null,
@@ -3400,7 +3400,7 @@
       "tab_count": 7,
       "linked_forms": [
         {
-          "name": "\ud83c\udfae CHARACTER CREATION: THE STATIC DOSSIER",
+          "name": "🎮 CHARACTER CREATION: THE STATIC DOSSIER",
           "form_id": "1Z2R6a9-Y4U8I6pUoXZtQpDEcrifzSqfFP35-Jpjoqtc"
         }
       ],
@@ -3415,7 +3415,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1vLsHH-FyaiRXuyw5iTp_fgZmJ1bli8Bm9Zh-ZmBp7Vc/edit",
       "status": "ACTIVE",
       "layer": "raw_data_silo",
-      "domain": "Pillar 5 / Travel \u2014 101 Things to Ask a Traveler (Consolidated into Travel_Tracker_Brick)",
+      "domain": "Pillar 5 / Travel — 101 Things to Ask a Traveler (Consolidated into Travel_Tracker_Brick)",
       "parent_brick": "ID_TRAVEL",
       "registered_in_hub": false,
       "privacy_boundary": "STRICT_TRAVEL_BRICK_ONLY (Zero PII / Zero Incident Prose Exported)",
@@ -3436,7 +3436,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1PrfsW-XpoNyHFnQ68f8IO1Z0ncin7ltWFQw7S3WVbHI/edit",
       "status": "ACTIVE",
       "layer": "raw_data_silo",
-      "domain": "Pillar 0 Shadow Self \u2014 Do you regret? Longitudinal Audit (Consolidated into Pillar_0_Shadow_Self)",
+      "domain": "Pillar 0 Shadow Self — Do you regret? Longitudinal Audit (Consolidated into Pillar_0_Shadow_Self)",
       "parent_brick": "ID_PILLAR_0",
       "registered_in_hub": false,
       "privacy_boundary": "STRICT_PILLAR_0_ONLY (Sanitized Status Flag Only -> Hub)",
@@ -3457,7 +3457,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1V4PTEcFT4FixOsqb5JaEp-oU7hCIJmwZqUpVcJ0R29A/edit",
       "status": "ACTIVE",
       "layer": "raw_data_silo",
-      "domain": "Pillar 3 Relationships \u2014 Sense of Touch Profile (Consolidated into Love_Styles_&_Languages_Brick)",
+      "domain": "Pillar 3 Relationships — Sense of Touch Profile (Consolidated into Love_Styles_&_Languages_Brick)",
       "parent_brick": "ID_LOVE_STYLES",
       "registered_in_hub": false,
       "privacy_boundary": "STRICT_BRICK_ONLY (Status Flag Only -> Hub)",
@@ -3478,7 +3478,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1KfFvvrJh5ys_lSCFKZlrHXxcOiAWgWsvAQeajnS1exo/edit",
       "status": "ACTIVE",
       "layer": "raw_data_silo",
-      "domain": "Pillar 0 Shadow Self \u2014 Fear & Insecurities 11-Domain Matrix (Consolidated into Pillar_0_Shadow_Self)",
+      "domain": "Pillar 0 Shadow Self — Fear & Insecurities 11-Domain Matrix (Consolidated into Pillar_0_Shadow_Self)",
       "parent_brick": "ID_PILLAR_0",
       "registered_in_hub": false,
       "privacy_boundary": "STRICT_PILLAR_0_ONLY (Sanitized Status Flag Only -> Hub)",
@@ -3494,23 +3494,23 @@
       "last_audited_utc": "2026-11-26T20:11:21Z"
     },
     "ID_SOVEREIGNTY_DESIRE": {
-      "title": "\u2696\ufe0f Sovereignty_Desire_Brick",
+      "title": "⚖️ Sovereignty_Desire_Brick",
       "spreadsheet_id": "1eNHenM8QdiE_onsNYkkMJyvXOlo5D7y-n8e7LF5HpTc",
       "drive_url": "https://docs.google.com/spreadsheets/d/1eNHenM8QdiE_onsNYkkMJyvXOlo5D7y-n8e7LF5HpTc/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Pillar 0, 3 & 4 / 6-Dimension Sovereignty vs. Desire Diagnostic",
-      "primary_tab": "\u2696\ufe0f SOVEREIGNTY_HUD",
+      "primary_tab": "⚖️ SOVEREIGNTY_HUD",
       "looker_tab": "LOOKER_SOVEREIGNTY_DESIRE",
       "live_tabs": [
-        "\u2696\ufe0f SOVEREIGNTY_HUD",
+        "⚖️ SOVEREIGNTY_HUD",
         "SCORING_ENGINE",
         "TAXONOMY_&_ADVISORY",
         "LOOKER_SOVEREIGNTY_DESIRE",
         "SIGNALS_OUT"
       ],
       "all_tabs": [
-        "\u2696\ufe0f SOVEREIGNTY_HUD",
+        "⚖️ SOVEREIGNTY_HUD",
         "SCORING_ENGINE",
         "TAXONOMY_&_ADVISORY",
         "LOOKER_SOVEREIGNTY_DESIRE",
@@ -3532,23 +3532,23 @@
       "last_audited_utc": "2026-11-26T20:49:32Z"
     },
     "ID_CIVIC_SOVEREIGNTY": {
-      "title": "\ud83c\udfdb\ufe0f Civic_Sovereignty_Brick",
+      "title": "🏛️ Civic_Sovereignty_Brick",
       "spreadsheet_id": "13QRTtBXsCOyIcsRI2jeUhuJFCPjhmDbQtiBQTAni8Yo",
       "drive_url": "https://docs.google.com/spreadsheets/d/13QRTtBXsCOyIcsRI2jeUhuJFCPjhmDbQtiBQTAni8Yo/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Epistemics & Shadow / 6-Dimension Civic Sovereignty & Algorithmic Cave Diagnostic",
-      "primary_tab": "\ud83c\udfdb\ufe0f CIVIC_SOVEREIGNTY_HUD",
+      "primary_tab": "🏛️ CIVIC_SOVEREIGNTY_HUD",
       "looker_tab": "LOOKER_CIVIC_SOVEREIGNTY",
       "live_tabs": [
-        "\ud83c\udfdb\ufe0f CIVIC_SOVEREIGNTY_HUD",
+        "🏛️ CIVIC_SOVEREIGNTY_HUD",
         "SCORING_ENGINE",
         "TAXONOMY_&_RUBRIC",
         "LOOKER_CIVIC_SOVEREIGNTY",
         "SIGNALS_OUT"
       ],
       "all_tabs": [
-        "\ud83c\udfdb\ufe0f CIVIC_SOVEREIGNTY_HUD",
+        "🏛️ CIVIC_SOVEREIGNTY_HUD",
         "SCORING_ENGINE",
         "TAXONOMY_&_RUBRIC",
         "LOOKER_CIVIC_SOVEREIGNTY",
@@ -3575,7 +3575,7 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1jKLpR7osfWF_DrIb0N9SQcxy6ZYz6N2CQEqUOGOsDdk/edit",
       "status": "ACTIVE",
       "layer": "raw_data_silo",
-      "domain": "Pillar 0 Shadow Self \u2014 Past Reflections & Qualitative Regret Anchors (Consolidated into Pillar_0_Shadow_Self!REGRET_AUDIT_LOG)",
+      "domain": "Pillar 0 Shadow Self — Past Reflections & Qualitative Regret Anchors (Consolidated into Pillar_0_Shadow_Self!REGRET_AUDIT_LOG)",
       "parent_brick": "ID_PILLAR_0",
       "registered_in_hub": false,
       "privacy_boundary": "STRICT_PILLAR_0_ONLY (Zero Names / Zero Private Prose Exported)",
@@ -3592,11 +3592,11 @@
     },
     "ID_NUMEROLOGY": {
       "spreadsheet_id": "1wpZFBrMwMyOvIfp2K9TQ8UrhOCmlRcE8m4BwgrpiN_8",
-      "name": "\ud83d\udd22 Numerology_OS_Brick",
+      "name": "🔢 Numerology_OS_Brick",
       "status": "ACTIVE",
       "tab_count": 8,
       "tabs": [
-        "\ud83d\udd22 NUMEROLOGY_HUD",
+        "🔢 NUMEROLOGY_HUD",
         "NUMEROLOGY_MATRIX",
         "ALIGNMENT_LOG",
         "CHALDEAN_GEMATRIA_REF",
@@ -3605,7 +3605,7 @@
         "CONTEXT_IN",
         "SIGNALS_OUT"
       ],
-      "primary_tab": "\ud83d\udd22 NUMEROLOGY_HUD",
+      "primary_tab": "🔢 NUMEROLOGY_HUD",
       "looker_tab": "LOOKER_NUMEROLOGY",
       "last_audited_utc": "2026-11-27T03:51:00Z"
     },
@@ -3753,25 +3753,25 @@
     "ID_TEMPERAMENTS": {
       "id": "1VT2lwlz0wp7YDX2RR10HPrZWiCBCZhj1rInFFSXtF_M",
       "name": "Four_Temperaments_Brick",
-      "landing_tab": "\ud83c\udfad TEMPERAMENTS_HUD",
+      "landing_tab": "🎭 TEMPERAMENTS_HUD",
       "looker_tab": "LOOKER_TEMPERAMENTS",
       "tab_count": 7,
       "privacy_boundary": "STRICT_ZERO_PII"
     },
     "ID_MOC_BEHAVIOR": {
-      "title": "\ud83e\udde0 Consciousness_Behavior_Brick",
+      "title": "🧠 Consciousness_Behavior_Brick",
       "spreadsheet_id": "1jqvc8lbbOnHZ786F4dFbPO2193DEj0g5yCeyyUORexs",
       "drive_url": "https://docs.google.com/spreadsheets/d/1jqvc8lbbOnHZ786F4dFbPO2193DEj0g5yCeyyUORexs/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Pillar 0 Shadow & Pillar 6 Consciousness / Map of Consciousness Behavioral Check-In",
-      "primary_tab": "\ud83e\udde0 MOC_BEHAVIOR_HUD",
-      "landing_tab": "\ud83e\udde0 MOC_BEHAVIOR_HUD",
+      "primary_tab": "🧠 MOC_BEHAVIOR_HUD",
+      "landing_tab": "🧠 MOC_BEHAVIOR_HUD",
       "looker_tab": "LOOKER_MOC_BEHAVIOR",
       "live_tabs": [
-        "\ud83e\udde0 MOC_BEHAVIOR_HUD",
-        "\ud83d\udd3a MOC_PYRAMID_FUNNEL",
-        "\ud83d\udcdc LEVELS_OF_CONSCIOUSNESS_CHART",
+        "🧠 MOC_BEHAVIOR_HUD",
+        "🔺 MOC_PYRAMID_FUNNEL",
+        "📜 LEVELS_OF_CONSCIOUSNESS_CHART",
         "BEHAVIORAL_SCORES_&_CONTEXT",
         "SCORING_RUBRIC_&_TAXONOMY",
         "LOOKER_MOC_BEHAVIOR",
@@ -3780,9 +3780,9 @@
         "SIGNALS_OUT"
       ],
       "all_tabs": [
-        "\ud83e\udde0 MOC_BEHAVIOR_HUD",
-        "\ud83d\udd3a MOC_PYRAMID_FUNNEL",
-        "\ud83d\udcdc LEVELS_OF_CONSCIOUSNESS_CHART",
+        "🧠 MOC_BEHAVIOR_HUD",
+        "🔺 MOC_PYRAMID_FUNNEL",
+        "📜 LEVELS_OF_CONSCIOUSNESS_CHART",
         "BEHAVIORAL_SCORES_&_CONTEXT",
         "SCORING_RUBRIC_&_TAXONOMY",
         "LOOKER_MOC_BEHAVIOR",
@@ -3793,7 +3793,7 @@
       ],
       "tab_count": 10,
       "search_aliases": [
-        "\ud83e\udde0 Consciousness_Behavior_Brick",
+        "🧠 Consciousness_Behavior_Brick",
         "Consciousness_Behavior_Brick",
         "Map of Consciousness Behavioral Check-In (24 Items) (Responses)",
         "ID_MOC_BEHAVIOR"
@@ -3828,9 +3828,9 @@
       "universal_brick_compliant": true,
       "privacy_boundary": "STRICT_ZERO_PII",
       "last_audited_utc": "2026-11-27T23:00:00Z",
-      "pyramid_tab": "\ud83d\udd3a MOC_PYRAMID_FUNNEL",
+      "pyramid_tab": "🔺 MOC_PYRAMID_FUNNEL",
       "pyramid_gid": 1480675174,
-      "levels_chart_tab": "\ud83d\udcdc LEVELS_OF_CONSCIOUSNESS_CHART",
+      "levels_chart_tab": "📜 LEVELS_OF_CONSCIOUSNESS_CHART",
       "levels_chart_gid": 1386875903
     },
     "LEGACY_CAREER_REFLECTIONS": {
@@ -3863,7 +3863,7 @@
       "consolidated_into": "ID_DAILY_INTAKE",
       "consolidated_target_tab": "LEGACY_DAYLIO_BASELINE",
       "layer": "archived_silo",
-      "domain": "Daily Intake / 2023\u20132024 Legacy Daylio Mood & Habit Baseline",
+      "domain": "Daily Intake / 2023–2024 Legacy Daylio Mood & Habit Baseline",
       "linked_forms": [
         {
           "name": "Daylio",
@@ -3940,17 +3940,17 @@
       "consolidated_utc": "2026-11-28T02:22:00Z"
     },
     "ID_DISC": {
-      "title": "\ud83c\udfaf DISC_Behavioral_Brick",
+      "title": "🎯 DISC_Behavioral_Brick",
       "spreadsheet_id": "1VPQ7_KTxo7_PWNILqYcq5YG3jpei5UYWWfROkbz-dT4",
       "drive_url": "https://docs.google.com/spreadsheets/d/1VPQ7_KTxo7_PWNILqYcq5YG3jpei5UYWWfROkbz-dT4/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Workplace Communication, Dual Natural/Adapted DISC & Kim et al. (2025) Coaching",
-      "primary_tab": "\ud83c\udfaf DISC_HUD",
-      "landing_tab": "\ud83c\udfaf DISC_HUD",
+      "primary_tab": "🎯 DISC_HUD",
+      "landing_tab": "🎯 DISC_HUD",
       "looker_tab": "LOOKER_DISC",
       "live_tabs": [
-        "\ud83c\udfaf DISC_HUD",
+        "🎯 DISC_HUD",
         "DISC_SCORING_ENGINE",
         "COMMUNICATION_&_COACHING_MATRIX",
         "LOOKER_DISC",
@@ -3959,7 +3959,7 @@
         "SIGNALS_OUT"
       ],
       "all_tabs": [
-        "\ud83c\udfaf DISC_HUD",
+        "🎯 DISC_HUD",
         "DISC_SCORING_ENGINE",
         "COMMUNICATION_&_COACHING_MATRIX",
         "LOOKER_DISC",
@@ -4025,17 +4025,17 @@
       "consolidated_utc": "2026-11-28T03:02:00Z"
     },
     "ID_PSYCH_OS": {
-      "title": "\ud83e\udde0 Psych_OS_Brick",
+      "title": "🧠 Psych_OS_Brick",
       "spreadsheet_id": "1dqYPg3WraSnLk2EWAwqJmwWcSmjpvhr0p9UxNKnkez8",
       "drive_url": "https://docs.google.com/spreadsheets/d/1dqYPg3WraSnLk2EWAwqJmwWcSmjpvhr0p9UxNKnkez8/edit",
       "status": "ACTIVE",
       "layer": "brick",
       "domain": "Derived Diagnostic / Polyvagal Autonomic State, 5 Psychology Pillars & Execution Integrity",
-      "primary_tab": "\ud83e\udde0 PSYCH_HUD",
-      "landing_tab": "\ud83e\udde0 PSYCH_HUD",
+      "primary_tab": "🧠 PSYCH_HUD",
+      "landing_tab": "🧠 PSYCH_HUD",
       "looker_tab": "LOOKER_PSYCH",
       "live_tabs": [
-        "\ud83e\udde0 PSYCH_HUD",
+        "🧠 PSYCH_HUD",
         "PSYCH_OS_ENGINE",
         "LOOKER_PSYCH",
         "MODULE_META",
@@ -4044,7 +4044,7 @@
         "PSYCH_OS_INGEST"
       ],
       "all_tabs": [
-        "\ud83e\udde0 PSYCH_HUD",
+        "🧠 PSYCH_HUD",
         "PSYCH_OS_ENGINE",
         "LOOKER_PSYCH",
         "MODULE_META",
@@ -4095,76 +4095,80 @@
       "domain_pillar": "P4_Creative_Brand / P2_Wealth",
       "relay_status": "STANDALONE_OUTSIDE_HUB_FOR_OAUTH_TEST",
       "live_tabs": [
-        "\ud83d\udcca YT_EXECUTIVE_HUD",
-        "\ud83e\udded HUD_CANVAS_NOMAD",
-        "\ud83e\udd16 HUD_GILDED_AI",
-        "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
+        "📊 YT_EXECUTIVE_HUD",
+        "🧭 HUD_CANVAS_NOMAD",
+        "🤖 HUD_GILDED_AI",
+        "💰 YPP_MONETIZATION_RADAR",
         "LOOKER_YOUTUBE",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "📤 SIGNALS_OUT"
       ],
       "looker_export_tab": "LOOKER_YOUTUBE",
       "privacy_boundary": "STRICT_ZERO_PII",
       "all_tabs": [
-        "\ud83d\udcca YT_EXECUTIVE_HUD",
-        "\ud83e\udded HUD_CANVAS_NOMAD",
-        "\ud83e\udd16 HUD_GILDED_AI",
-        "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
-        "\ud83e\uddee METRICS_ENGINE",
-        "\ud83c\udf31 GROWTH_LEDGER",
-        "\ud83d\udce5 RAW_CHANNEL_DAILY",
-        "\ud83d\udce5 RAW_VIDEO_SNAPSHOT",
-        "\ud83d\udce5 RAW_TRAFFIC_WEEKLY",
-        "\ud83d\udce5 RAW_PLAYLIST_SNAPSHOT",
+        "📊 YT_EXECUTIVE_HUD",
+        "🧭 HUD_CANVAS_NOMAD",
+        "🤖 HUD_GILDED_AI",
+        "💰 YPP_MONETIZATION_RADAR",
+        "🧮 METRICS_ENGINE",
+        "🌱 GROWTH_LEDGER",
+        "📥 RAW_CHANNEL_DAILY",
+        "📥 RAW_VIDEO_SNAPSHOT",
+        "📥 RAW_TRAFFIC_WEEKLY",
+        "📥 RAW_PLAYLIST_SNAPSHOT",
         "LOOKER_YOUTUBE",
-        "\u2699\ufe0f CHANNEL_REGISTRY",
-        "\ud83c\udf9b\ufe0f PARAM_CONFIG_HUB",
-        "\ud83e\udde9 MODULE_META",
-        "\ud83d\udce1 CONTEXT_IN",
-        "\ud83d\udce4 SIGNALS_OUT",
-        "\ud83d\udce5 RAW_AUDIENCE_BREAKDOWN",
-        "\ud83e\udded AUDIENCE_&_DEVICE_HUB",
-        "\ud83d\udea6 TRAFFIC_&_FUNNEL_AUDIT",
-        "\ud83d\udd25 FIIRE_&_SEAS_WORKBENCH",
-        "\ud83d\uddd3\ufe0f EXPORT_MONTHLY_TRENDS",
-        "\ud83c\udfac EXPORT_UNIFIED_VIDEOS",
-        "\ud83d\udcdc EXPORT_HIST_TOP500",
-        "\u26a1 EXPORT_RECENT_2025",
-        "\ud83d\udcda EXPORT_MASTER_1512",
-        "\u23f1\ufe0f EXPORT_DAILY_1219"
+        "⚙️ CHANNEL_REGISTRY",
+        "🎛️ PARAM_CONFIG_HUB",
+        "🧩 MODULE_META",
+        "📡 CONTEXT_IN",
+        "📤 SIGNALS_OUT",
+        "📥 RAW_AUDIENCE_BREAKDOWN",
+        "🧭 AUDIENCE_&_DEVICE_HUB",
+        "🚦 TRAFFIC_&_FUNNEL_AUDIT",
+        "🔥 FIIRE_&_SEAS_WORKBENCH",
+        "🗓️ EXPORT_MONTHLY_TRENDS",
+        "🎬 EXPORT_UNIFIED_VIDEOS",
+        "📜 EXPORT_HIST_TOP500",
+        "⚡ EXPORT_RECENT_2025",
+        "📚 EXPORT_MASTER_1512",
+        "⏱️ EXPORT_DAILY_1219"
       ],
       "tab_count": 26,
       "last_snapshot_utc": "2026-12-03T22:00:00Z",
       "last_audited_utc": "2026-12-03T22:00:00Z"
     },
     "ID_RUBRIC_GOVERNOR": {
-      "title": "\ud83c\udf9b\ufe0f LifeOS_Rubric_Governor",
+      "title": "🎛️ LifeOS_Rubric_Governor",
       "spreadsheet_id": "1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU",
       "drive_url": "https://docs.google.com/spreadsheets/d/1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU/edit",
       "status": "ACTIVE",
       "layer": "core_os_hub",
-      "domain": "Core Governance / 7-Pillar Weights, Mastery Gates, Bounded Multipliers & XP Symbiosis",
-      "primary_tab": "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
+      "domain": "Core Governance / 7-Pillar Weights, 90% Mastery Dynamic Difficulty, Synergy Engine, 9-Stream XP Absorption & 144-Level Fibonacci Ladder",
+      "primary_tab": "🎛️ RUBRIC_COMMAND_HUD",
       "live_tabs": [
-        "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
-        "\u2696\ufe0f PILLAR_RUBRIC_MATRIX",
-        "\ud83e\uddf1 BRICK_SCORING_RUBRIC",
-        "\u26a1 BOOSTERS_&_DEBUFFS",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "🎛️ RUBRIC_COMMAND_HUD",
+        "⚖️ PILLAR_RUBRIC_MATRIX",
+        "🧱 BRICK_SCORING_RUBRIC",
+        "⚡ RULES_&_SYNERGY_ENGINE",
+        "🏆 XP_ABSORPTION",
+        "🌀 XP_144_LADDER",
+        "📤 SIGNALS_OUT"
       ],
       "all_tabs": [
-        "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
-        "\u2696\ufe0f PILLAR_RUBRIC_MATRIX",
-        "\ud83e\uddf1 BRICK_SCORING_RUBRIC",
-        "\u26a1 BOOSTERS_&_DEBUFFS",
-        "\ud83d\udce1 HUB_SIGNAL_INGEST",
-        "\ud83e\udde9 MODULE_META",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "🎛️ RUBRIC_COMMAND_HUD",
+        "⚖️ PILLAR_RUBRIC_MATRIX",
+        "🧱 BRICK_SCORING_RUBRIC",
+        "⚡ RULES_&_SYNERGY_ENGINE",
+        "🏆 XP_ABSORPTION",
+        "🌀 XP_144_LADDER",
+        "📡 HUB_SIGNAL_INGEST",
+        "🧩 MODULE_META",
+        "📤 SIGNALS_OUT"
       ],
-      "tab_count": 7,
+      "tab_count": 9,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "last_snapshot_utc": "2026-12-05T23:55:00Z",
-      "last_audited_utc": "2026-12-05T23:55:00Z"
+      "last_snapshot_utc": "2026-12-06T00:30:00Z",
+      "last_audited_utc": "2026-12-06T00:30:00Z"
     }
   },
   "unmapped_discovered": [
@@ -4194,7 +4198,7 @@
       "modified_time": "2026-04-03"
     },
     {
-      "title": "\ud83c\udfae CHARACTER CREATION: THE STATIC DOSSIER (Responses)",
+      "title": "🎮 CHARACTER CREATION: THE STATIC DOSSIER (Responses)",
       "spreadsheet_id": "13fowIl8CIw9KgMp8OC4N5L-AwvAqANM8jNaUnujLo1E",
       "drive_url": "https://docs.google.com/spreadsheets/d/13fowIl8CIw9KgMp8OC4N5L-AwvAqANM8jNaUnujLo1E/edit",
       "modified_time": "2026-04-02"
