@@ -4,8 +4,8 @@
   "spreadsheet_id": "1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU",
   "drive_url": "https://docs.google.com/spreadsheets/d/1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU/edit",
   "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
-  "audited_utc": "2026-12-06T01:30:00Z",
-  "version": "2.2.0",
+  "audited_utc": "2026-12-06T01:35:00Z",
+  "version": "2.3.0",
   "privacy_boundary": "STRICT_ZERO_PII",
   "tab_count": 10,
   "live_tabs": [
@@ -59,14 +59,23 @@
       "bypass_guard_state": "HOLD_B_EXPANSION",
       "applied_net_mod": -0.1
     },
+    "kabbalah_symbiosis": {
+      "kabbalah_id": "19yYbAFijH5LH_PnQOQhpBNiYbmBbzqhSxZJEd4-tPw0",
+      "pillar_equilibrium_norm": 88.0,
+      "grounding_index_norm": 58.0,
+      "paths_32_flow_norm": 68.0,
+      "applied_net_mod": 0.0,
+      "state": "⚖️ EQUILIBRIUM (GROUNDING_DEFICIT)",
+      "context_in_wired_rows": "R11:R12 resolved + R15:R18 live & AUTHORIZED"
+    },
     "pyramid_coherence_bonus": "+0.123x",
     "net_xp_multiplier": "0.823x",
     "avg_mastery_cost_mult": "1.83x",
     "total_sovereignty_xp": 86428,
     "character_level_144": 24,
     "active_sephirotic_gate": "Gate 2 of 12",
-    "active_buffs": 2,
-    "active_debuffs": 4,
+    "active_buffs": 3,
+    "active_debuffs": 5,
     "system_posture": "🔴 FOUNDATION REPAIR",
     "priority_quest": "P2: Wealth & Resources is current #1 Priority Quest"
   },
