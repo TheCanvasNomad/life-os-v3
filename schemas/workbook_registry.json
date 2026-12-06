@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-05T23:55:00Z",
+  "last_updated_utc": "2026-12-06T23:05:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4235,6 +4235,67 @@
       "universal_brick_compliant": true,
       "last_snapshot_utc": "2026-12-06T21:21:00Z",
       "last_audited_utc": "2026-12-06T21:21:00Z"
+    },
+    "ID_COGNITIVE_REASONING": {
+      "title": "🧩 Cognitive_Reasoning_Brick",
+      "spreadsheet_id": "1y3TscDWGfA7JYIMiH7B8J9QJVpF89lKW06h15oKZkHQ",
+      "drive_url": "https://docs.google.com/spreadsheets/d/1y3TscDWGfA7JYIMiH7B8J9QJVpF89lKW06h15oKZkHQ/edit",
+      "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
+      "status": "ACTIVE",
+      "layer": "brick",
+      "domain": "Pillar 0 Wisdom & Intellect / CHC 4-Domain (Gf/Gq/Gc/Gv) Sample-Calibrated Deviation IQ Engine",
+      "primary_tab": "🧩 COGNITIVE_HUD",
+      "live_tabs": [
+        "🧩 COGNITIVE_HUD",
+        "Item_Bank",
+        "Scoring_Engine",
+        "Norm_Table",
+        "CONTEXT_IN",
+        "MODULE_META",
+        "📤 SIGNALS_OUT"
+      ],
+      "all_tabs": [
+        "🧩 COGNITIVE_HUD",
+        "Form Responses 1",
+        "Item_Bank",
+        "Scoring_Engine",
+        "Norm_Table",
+        "CONTEXT_IN",
+        "MODULE_META",
+        "📤 SIGNALS_OUT"
+      ],
+      "tab_count": 8,
+      "search_aliases": [
+        "🧩 Cognitive_Reasoning_Brick",
+        "Cognitive_Reasoning_Brick",
+        "ID_COGNITIVE_REASONING",
+        "CHC Deviation IQ",
+        "Cognitive Reasoning"
+      ],
+      "signals_published": [
+        "COG_DEVIATION_IQ",
+        "COG_WEIGHTED_SCORE",
+        "COG_DOMAIN_SPREAD",
+        "COG_CALIBRATION_STATUS"
+      ],
+      "context_subscribed": [
+        "RUBRIC_MASTER_SCORE",
+        "RUBRIC_MULTIPLIER_NET",
+        "RUBRIC_PRIORITY_QUEST",
+        "SABOTEUR_HIJACK_RISK",
+        "FLOW_COHERENCE",
+        "ACUTE_STRESS"
+      ],
+      "signal_bus_rows": "350:353",
+      "rubric_governor_row": 34,
+      "master_bus_directory_row": 79,
+      "script_ref": "scripts/gas/deploy_cognitive_reasoning_brick.gs",
+      "snapshot_ref": "schemas/live_snapshots/ID_COGNITIVE_REASONING.json",
+      "last_snapshot_utc": "2026-12-06T23:04:30Z",
+      "last_audited_utc": "2026-12-06T23:04:30Z",
+      "tab_color_coded": true,
+      "universal_brick_compliant": true,
+      "privacy_boundary": "STRICT_ZERO_PII"
     }
   },
   "unmapped_discovered": [

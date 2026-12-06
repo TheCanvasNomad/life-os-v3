@@ -1,0 +1,68 @@
+{
+  "registry_key": "ID_COGNITIVE_REASONING",
+  "name": "🧩 Cognitive_Reasoning_Brick",
+  "spreadsheet_id": "1y3TscDWGfA7JYIMiH7B8J9QJVpF89lKW06h15oKZkHQ",
+  "drive_url": "https://docs.google.com/spreadsheets/d/1y3TscDWGfA7JYIMiH7B8J9QJVpF89lKW06h15oKZkHQ/edit",
+  "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
+  "audited_utc": "2026-12-06T23:04:30Z",
+  "version": "1.0.0",
+  "privacy_boundary": "STRICT_ZERO_PII",
+  "tab_count": 8,
+  "live_tabs": [
+    "🧩 COGNITIVE_HUD",
+    "Form Responses 1",
+    "Item_Bank",
+    "Scoring_Engine",
+    "Norm_Table",
+    "CONTEXT_IN",
+    "MODULE_META",
+    "📤 SIGNALS_OUT"
+  ],
+  "tab_gids": {
+    "🧩 COGNITIVE_HUD": 0,
+    "Form Responses 1": 639692187,
+    "Item_Bank": 2060381769,
+    "Scoring_Engine": 1369848581,
+    "Norm_Table": 1409471812,
+    "CONTEXT_IN": 519190733,
+    "MODULE_META": 453968057,
+    "📤 SIGNALS_OUT": 1691612588
+  },
+  "chc_psychometric_spec": {
+    "domains": ["Gf", "Gq", "Gc", "Gv"],
+    "item_count": 24,
+    "per_domain_max_pts": 13.0,
+    "total_max_weighted_pts": 52.0,
+    "baseline_check_items": ["Q1", "Q7", "Q13", "Q19"],
+    "validity_threshold_hits": 3,
+    "deviation_iq_scale": {"mu": 100, "sigma": 15, "clamp_min": 40, "clamp_max": 160},
+    "calibration_threshold_n": 30,
+    "script_file": "scripts/gas/deploy_cognitive_reasoning_brick.gs"
+  },
+  "signals_published": [
+    "COG_DEVIATION_IQ",
+    "COG_WEIGHTED_SCORE",
+    "COG_DOMAIN_SPREAD",
+    "COG_CALIBRATION_STATUS"
+  ],
+  "signal_bus_rows": "350:353",
+  "rubric_governor_row": 34,
+  "rubric_governor_pillar": "P0",
+  "rubric_governor_weight": 8,
+  "master_bus_directory_row": 79,
+  "live_defaults": {
+    "deviation_iq": 100.0,
+    "weighted_score": 0.0,
+    "classification_tier": "AWAITING RUN #1",
+    "validity_status": "UNLOGGED",
+    "calibration_flag": "PROVISIONAL (N=0<30)",
+    "domain_spread_pts": 0.0,
+    "profile_balance": "✅ BALANCED PROFILE"
+  },
+  "formula_errors": 0,
+  "total_merges": 0,
+  "auth_triggers_pending_click": [
+    "CONTEXT_IN!F2",
+    "LifeOS_feed_hub!SIGNAL_BUS!E350"
+  ]
+}
