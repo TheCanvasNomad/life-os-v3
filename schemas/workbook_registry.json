@@ -4201,6 +4201,38 @@
       "universal_brick_compliant": true,
       "last_snapshot_utc": "2026-12-06T04:22:00Z",
       "last_audited_utc": "2026-12-06T04:22:00Z"
+    },
+    "ID_PORTFOLIO_NETWORTH": {
+      "title": "💼 Portfolio_&_NetWorth_Brick",
+      "spreadsheet_id": "1u2jk6I6-CetYR0_PRyDHcMBVekU0-InJvVskchWJJls",
+      "drive_url": "https://docs.google.com/spreadsheets/d/1u2jk6I6-CetYR0_PRyDHcMBVekU0-InJvVskchWJJls/edit",
+      "status": "ACTIVE",
+      "layer": "pillar_2_wealth",
+      "domain": "Pillar 2 / Multi-Asset Portfolio (Equities/ETFs/REITs/Crypto), Balance Sheet & True Net Worth",
+      "primary_tab": "📊 PORTFOLIO_HUD",
+      "live_tabs": [
+        "📊 PORTFOLIO_HUD",
+        "📒 UNIFIED_TRADE_LEDGER",
+        "📈 HOLDINGS_&_PRICES",
+        "📡 PRICE_FEED",
+        "🏦 BALANCE_SHEET_&_DEBT",
+        "📤 SIGNALS_OUT"
+      ],
+      "all_tabs": [
+        "📊 PORTFOLIO_HUD",
+        "📒 UNIFIED_TRADE_LEDGER",
+        "📈 HOLDINGS_&_PRICES",
+        "📡 PRICE_FEED",
+        "🏦 BALANCE_SHEET_&_DEBT",
+        "CONTEXT_IN",
+        "MODULE_META",
+        "📤 SIGNALS_OUT"
+      ],
+      "tab_count": 8,
+      "tab_color_coded": true,
+      "universal_brick_compliant": true,
+      "last_snapshot_utc": "2026-12-06T04:34:00Z",
+      "last_audited_utc": "2026-12-06T04:34:00Z"
     }
   },
   "unmapped_discovered": [
