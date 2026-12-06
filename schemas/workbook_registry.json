@@ -4142,10 +4142,11 @@
       "drive_url": "https://docs.google.com/spreadsheets/d/1ODiEmCGMFulBizzwEKmMRinswVbyLRnbOwRCytKuJeU/edit",
       "status": "ACTIVE",
       "layer": "core_os_hub",
-      "domain": "Core Governance / 7-Pillar Weights, 90% Mastery Dynamic Difficulty, Synergy Engine, 9-Stream XP Absorption & 144-Level Fibonacci Ladder",
+      "domain": "Core Governance / Top-Down Master Pyramid Scorecard, 7-Pillar Mastery Curve, Synergy Engine, 9-Stream XP Absorption & 144-Level Ladder",
       "primary_tab": "🎛️ RUBRIC_COMMAND_HUD",
       "live_tabs": [
         "🎛️ RUBRIC_COMMAND_HUD",
+        "🏛️ MASTER_PYRAMID_SCORECARD",
         "⚖️ PILLAR_RUBRIC_MATRIX",
         "🧱 BRICK_SCORING_RUBRIC",
         "⚡ RULES_&_SYNERGY_ENGINE",
@@ -4155,6 +4156,7 @@
       ],
       "all_tabs": [
         "🎛️ RUBRIC_COMMAND_HUD",
+        "🏛️ MASTER_PYRAMID_SCORECARD",
         "⚖️ PILLAR_RUBRIC_MATRIX",
         "🧱 BRICK_SCORING_RUBRIC",
         "⚡ RULES_&_SYNERGY_ENGINE",
@@ -4164,11 +4166,11 @@
         "🧩 MODULE_META",
         "📤 SIGNALS_OUT"
       ],
-      "tab_count": 9,
+      "tab_count": 10,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "last_snapshot_utc": "2026-12-06T00:30:00Z",
-      "last_audited_utc": "2026-12-06T00:30:00Z"
+      "last_snapshot_utc": "2026-12-06T01:12:00Z",
+      "last_audited_utc": "2026-12-06T01:12:00Z"
     }
   },
   "unmapped_discovered": [
