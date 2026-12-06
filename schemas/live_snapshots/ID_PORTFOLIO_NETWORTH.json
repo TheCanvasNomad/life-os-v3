@@ -4,12 +4,13 @@
   "spreadsheet_id": "1u2jk6I6-CetYR0_PRyDHcMBVekU0-InJvVskchWJJls",
   "drive_url": "https://docs.google.com/spreadsheets/d/1u2jk6I6-CetYR0_PRyDHcMBVekU0-InJvVskchWJJls/edit",
   "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
-  "audited_utc": "2026-12-06T04:34:00Z",
-  "version": "1.0.0",
+  "audited_utc": "2026-12-06T21:21:00Z",
+  "version": "2.0.0",
   "privacy_boundary": "STRICT_ZERO_PII",
-  "tab_count": 8,
+  "tab_count": 9,
   "live_tabs": [
     "📊 PORTFOLIO_HUD",
+    "⛓️ ETHERSCAN_ONCHAIN",
     "📒 UNIFIED_TRADE_LEDGER",
     "📈 HOLDINGS_&_PRICES",
     "📡 PRICE_FEED",
@@ -20,6 +21,7 @@
   ],
   "tab_gids": {
     "📊 PORTFOLIO_HUD": 0,
+    "⛓️ ETHERSCAN_ONCHAIN": 1237064660,
     "📒 UNIFIED_TRADE_LEDGER": 1919994169,
     "📈 HOLDINGS_&_PRICES": 173553797,
     "📡 PRICE_FEED": 852201776,
@@ -28,6 +30,13 @@
     "MODULE_META": 1340458134,
     "📤 SIGNALS_OUT": 1333537088
   },
+  "etherscan_v2_engine": {
+    "chain_id": "1",
+    "onchain_assets": ["ETH", "USDC", "LINK", "AMP"],
+    "dedup_column": "📒 UNIFIED_TRADE_LEDGER!L (Tx_ID)",
+    "hybrid_unit_source": "📈 HOLDINGS_&_PRICES!D (ONCHAIN_ETH overrides ledger when >0; Ledger_Net_Check in Col M)",
+    "script_file": "scripts/gas/deploy_etherscan_symbiotic_portfolio.gs"
+  },
   "signals_published": [
     "NET_WORTH_USD",
     "LIQUID_ASSETS_USD",
@@ -35,31 +44,21 @@
     "CRYPTO_LIQUID_VALUE_USD",
     "DEBT_TO_ASSET_PCT"
   ],
-  "hub_relayed_signals": [
-    "NET_WORTH_USD",
-    "LIQUID_ASSETS_USD",
-    "INVESTED_PORTFOLIO_USD",
-    "DEBT_TO_ASSET_PCT"
-  ],
   "signal_bus_rows": "346:349",
-  "pillar_2_upgrades": {
-    "cash_flow_tab": "💸 CASH_FLOW_50_30_20 (gid=280871585, 0 errors)",
-    "context_in_rows_added": "A14:F16 (NET_WORTH_USD, LIQUID_ASSETS_USD, INVESTED_PORTFOLIO_USD)"
+  "live_kpis": {
+    "true_net_worth_usd": 38.72,
+    "liquid_capital_usd": 38.72,
+    "unrealized_pnl_usd": -1801.47,
+    "saboteur_hijack_risk": 64.3,
+    "execution_guardrail": "⚠️ HIJACK RISK >= 60 — DCA ONLY / NO IMPULSE TRADES",
+    "context_in_authorized": true
   },
-  "governor_brick_row": "🧱 BRICK_SCORING_RUBRIC!R33 (P2, NET_WORTH_USD, weight 9)",
   "live_fallback_prices_usd": {
     "AMP": 0.00042896,
     "HEX": 0.00088423,
     "PLS": 0.00000394,
-    "PLSX": 0.00000278,
-    "tabs_synced": ["📈 HOLDINGS_&_PRICES", "📡 PRICE_FEED"],
-    "synced_utc": "2026-12-06T04:30:00Z"
+    "PLSX": 0.00000278
   },
-  "seeded_trades": "9 historical AMP buys (90,266.978161 AMP, $1,840.19 cost basis, $38.72 live value)",
-  "pending_one_click_auth": [
-    "💼 Portfolio_&_NetWorth_Brick!CONTEXT_IN!F2 -> Allow access to LifeOS_feed_hub",
-    "LifeOS_feed_hub!SIGNAL_BUS!E346 -> Allow access to 💼 Portfolio_&_NetWorth_Brick"
-  ],
   "formula_errors": 0,
   "total_merges": 0,
   "hide_gridlines_all": true
