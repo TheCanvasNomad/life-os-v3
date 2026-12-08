@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-08T20:34:45Z",
+  "last_updated_utc": "2026-12-08T22:21:37Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -2549,10 +2549,10 @@
         "\u2696\ufe0f SCORING_ENGINE"
       ],
       "tab_count": 13,
-      "last_snapshot_utc": "2026-12-08T20:34:45Z",
+      "last_snapshot_utc": "2026-12-08T22:21:37Z",
       "snapshot_file": "schemas/live_snapshots/ID_BIO_CORE.json",
       "law_9_compliant": true,
-      "schema_version": "3.2.0",
+      "schema_version": "3.3.0",
       "search_aliases": [
         "\ud83e\ude7a BIO_CORE"
       ]
