@@ -4,31 +4,64 @@
   "spreadsheet_id": "1u2jk6I6-CetYR0_PRyDHcMBVekU0-InJvVskchWJJls",
   "drive_url": "https://docs.google.com/spreadsheets/d/1u2jk6I6-CetYR0_PRyDHcMBVekU0-InJvVskchWJJls/edit",
   "parent_folder_id": "1cCrkeThYdMl4BOTI0ww8dhSxlpBPE53J",
-  "audited_utc": "2026-12-06T21:21:00Z",
-  "version": "2.0.0",
+  "audited_utc": "2026-12-08T00:39:00Z",
+  "version": "2.1.0",
   "privacy_boundary": "STRICT_ZERO_PII",
-  "tab_count": 9,
+  "tab_count": 17,
   "live_tabs": [
     "📊 PORTFOLIO_HUD",
+    "👛 ETH_WALLETS",
     "⛓️ ETHERSCAN_ONCHAIN",
+    "👛 WALLET_REGISTRY",
+    "⛓️ MULTICHAIN_ONCHAIN",
     "📒 UNIFIED_TRADE_LEDGER",
     "📈 HOLDINGS_&_PRICES",
     "📡 PRICE_FEED",
     "🏦 BALANCE_SHEET_&_DEBT",
+    "💳 VENMO_CASHFLOW_LEDGER",
     "CONTEXT_IN",
     "MODULE_META",
-    "📤 SIGNALS_OUT"
+    "📤 SIGNALS_OUT",
+    "🏛️ FINANCIAL_HIERARCHY",
+    "🖼️ NFT_&_LP_REGISTRY",
+    "🪙 ERC20_TOKEN_TRANSFERS",
+    "⛓️ PULSECHAIN_TX_LEDGER"
   ],
   "tab_gids": {
     "📊 PORTFOLIO_HUD": 0,
+    "👛 ETH_WALLETS": 969710964,
     "⛓️ ETHERSCAN_ONCHAIN": 1237064660,
+    "👛 WALLET_REGISTRY": 1857362440,
+    "⛓️ MULTICHAIN_ONCHAIN": 1239372245,
     "📒 UNIFIED_TRADE_LEDGER": 1919994169,
     "📈 HOLDINGS_&_PRICES": 173553797,
     "📡 PRICE_FEED": 852201776,
     "🏦 BALANCE_SHEET_&_DEBT": 598104865,
+    "💳 VENMO_CASHFLOW_LEDGER": 939994744,
     "CONTEXT_IN": 599127436,
     "MODULE_META": 1340458134,
-    "📤 SIGNALS_OUT": 1333537088
+    "📤 SIGNALS_OUT": 1333537088,
+    "🏛️ FINANCIAL_HIERARCHY": 1836827368,
+    "🖼️ NFT_&_LP_REGISTRY": 1048576123,
+    "🪙 ERC20_TOKEN_TRANSFERS": 198273645,
+    "⛓️ PULSECHAIN_TX_LEDGER": 2127491758
+  },
+  "pulsechain_tx_ledger": {
+    "source_files": {
+      "metamask_main_0x8eF0": "1__AMRmkkOnPtsBYKP931zhS4q5Hl8huW2sP8ggTF7_4",
+      "ledger_nano_x_0x7cEd": "1-8gsef8pty2KEzuy3Ck-4IydFo0r_ihDHbSpK-molek",
+      "metamask_0x4D8a": "1GEUJzsqqzIkxyaMXML0ZXe2i4NzlLb5EDZKd3X1hKTE"
+    },
+    "raw_rows_ingested": 2422,
+    "deduplicated_unique_txs": 2396,
+    "successful_txs": 2357,
+    "error_txs": 39,
+    "inter_wallet_moves": 38,
+    "total_value_pls": 113964496.296589,
+    "total_fee_pls": 680055.314275,
+    "block_range": [11594259, 22024035],
+    "script_file": "scripts/gas/import_pulsechain_explorer_csvs.gs",
+    "merges": 0
   },
   "etherscan_v2_engine": {
     "chain_id": "1",
@@ -45,21 +78,5 @@
     "DEBT_TO_ASSET_PCT"
   ],
   "signal_bus_rows": "346:349",
-  "live_kpis": {
-    "true_net_worth_usd": 38.72,
-    "liquid_capital_usd": 38.72,
-    "unrealized_pnl_usd": -1801.47,
-    "saboteur_hijack_risk": 64.3,
-    "execution_guardrail": "⚠️ HIJACK RISK >= 60 — DCA ONLY / NO IMPULSE TRADES",
-    "context_in_authorized": true
-  },
-  "live_fallback_prices_usd": {
-    "AMP": 0.00042896,
-    "HEX": 0.00088423,
-    "PLS": 0.00000394,
-    "PLSX": 0.00000278
-  },
-  "formula_errors": 0,
-  "total_merges": 0,
-  "hide_gridlines_all": true
+  "formula_errors": 0
 }

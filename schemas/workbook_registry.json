@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-06T23:05:00Z",
+  "last_updated_utc": "2026-12-08T00:39:00Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4212,29 +4212,48 @@
       "primary_tab": "📊 PORTFOLIO_HUD",
       "live_tabs": [
         "📊 PORTFOLIO_HUD",
+        "👛 ETH_WALLETS",
         "⛓️ ETHERSCAN_ONCHAIN",
+        "👛 WALLET_REGISTRY",
+        "⛓️ MULTICHAIN_ONCHAIN",
         "📒 UNIFIED_TRADE_LEDGER",
         "📈 HOLDINGS_&_PRICES",
         "📡 PRICE_FEED",
         "🏦 BALANCE_SHEET_&_DEBT",
-        "📤 SIGNALS_OUT"
+        "💳 VENMO_CASHFLOW_LEDGER",
+        "CONTEXT_IN",
+        "MODULE_META",
+        "📤 SIGNALS_OUT",
+        "🏛️ FINANCIAL_HIERARCHY",
+        "🖼️ NFT_&_LP_REGISTRY",
+        "🪙 ERC20_TOKEN_TRANSFERS",
+        "⛓️ PULSECHAIN_TX_LEDGER"
       ],
       "all_tabs": [
         "📊 PORTFOLIO_HUD",
+        "👛 ETH_WALLETS",
         "⛓️ ETHERSCAN_ONCHAIN",
+        "👛 WALLET_REGISTRY",
+        "⛓️ MULTICHAIN_ONCHAIN",
         "📒 UNIFIED_TRADE_LEDGER",
         "📈 HOLDINGS_&_PRICES",
         "📡 PRICE_FEED",
         "🏦 BALANCE_SHEET_&_DEBT",
+        "💳 VENMO_CASHFLOW_LEDGER",
         "CONTEXT_IN",
         "MODULE_META",
-        "📤 SIGNALS_OUT"
+        "📤 SIGNALS_OUT",
+        "🏛️ FINANCIAL_HIERARCHY",
+        "🖼️ NFT_&_LP_REGISTRY",
+        "🪙 ERC20_TOKEN_TRANSFERS",
+        "⛓️ PULSECHAIN_TX_LEDGER"
       ],
-      "tab_count": 9,
+      "tab_count": 17,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "last_snapshot_utc": "2026-12-06T21:21:00Z",
-      "last_audited_utc": "2026-12-06T21:21:00Z"
+      "last_snapshot_utc": "2026-12-08T00:39:00Z",
+      "last_audited_utc": "2026-12-08T00:39:00Z",
+      "pulsechain_script_ref": "scripts/gas/import_pulsechain_explorer_csvs.gs"
     },
     "ID_COGNITIVE_REASONING": {
       "title": "🧩 Cognitive_Reasoning_Brick",
