@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-08T08:23:20Z",
+  "last_updated_utc": "2026-12-08T08:37:35Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -14,7 +14,12 @@
       "domain": "Psychometrics / MBTI Cognitive Stack",
       "live_tabs": [
         "Scoring_Engine",
-        "Overall_Averages"
+        "Overall_Averages",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Myers-Briggs Test",
@@ -23,7 +28,7 @@
         "MBTI"
       ],
       "schema_ref": "schemas/mbti_cognitive_stack_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:41:54Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83d\udcca MBTI_Dashboard",
         "\ud83e\udded DYNAMIC_ADVISORY",
@@ -35,6 +40,7 @@
         "State_vs_Trait_Volatility",
         "OCEAN_Bridge",
         "Scoring_Engine",
+        "LOOKER_MBTI",
         "\ud83d\udccb MODULE_META",
         "\ud83d\udce5 CONTEXT_IN",
         "\ud83d\udce4 SIGNALS_OUT",
@@ -43,15 +49,21 @@
         "Form Responses 1",
         "Import Bio Meta Traits ",
         "Import Norm Percentages",
-        "Subject"
+        "Subject",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 19,
+      "tab_count": 25,
       "linked_forms": [
         {
           "name": "Myers-Briggs Test",
           "form_id": "1t2CoDf1VqsPHRhZyozPrWBr8K2uCkX8TZGUIKm_t8aY"
         }
-      ]
+      ],
+      "law_9_compliant": true
     },
     "ID_PQ": {
       "title": "\ud83c\udfad PQ_Saboteur_Brick",
@@ -64,7 +76,12 @@
         "\ud83c\udfad PQ_DASHBOARD",
         "Saboteur_Wanted_Poster",
         "LOOKER_PQ_SABOTEURS",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Saboteur Assessment (PQ)",
@@ -73,7 +90,7 @@
         "Saboteur"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-26T16:17:19Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83c\udfad PQ_DASHBOARD",
         "Saboteur_Wanted_Poster",
@@ -83,9 +100,14 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 9,
+      "tab_count": 14,
       "linked_forms": [
         {
           "name": "Saboteur Assessment",
@@ -96,7 +118,8 @@
       "primary_tab": "\ud83c\udfad PQ_DASHBOARD",
       "looker_tab": "LOOKER_PQ_SABOTEURS",
       "tab_color_coded": true,
-      "universal_brick_compliant": true
+      "universal_brick_compliant": true,
+      "law_9_compliant": true
     },
     "ID_HD": {
       "title": "Human Design OS",
@@ -108,7 +131,12 @@
       "live_tabs": [
         "HD_DECISION_ENGINE",
         "ADVISORY_MATRIX",
-        "HD_CONFIG_BUS"
+        "HD_CONFIG_BUS",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Human Design OS",
@@ -116,25 +144,25 @@
         "Human Design"
       ],
       "schema_ref": "schemas/human_design_os_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:42:05Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83d\udca0 HD_DASHBOARD",
         "ADVISORY_MATRIX",
-        "HD_CENTERS_9",
-        "HD_CHANNELS_36",
-        "HD_PHS_VARIABLES",
-        "HD_ENERGY_TRANSIT_HUD",
-        "HD_DECISION_ENGINE",
-        "HD_WHEEL_64",
+        "DECISION_&_BATTERY_ENGINE",
+        "CENTERS_&_CHANNELS",
+        "WHEEL_64_&_PHS",
         "HD_CONFIG_BUS",
+        "LOOKER_HUMAN_DESIGN",
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Core Components",
-        "The Projector",
-        "HD_BLUEPRINT"
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 10,
+      "tab_count": 15,
       "tabs": [
         "\ud83d\udca0 HD_DASHBOARD",
         "ADVISORY_MATRIX",
@@ -156,7 +184,8 @@
       ],
       "tab_color_coded": true,
       "last_audited_utc": "2026-11-27T02:50:59Z",
-      "name": "Human Design OS"
+      "name": "Human Design OS",
+      "law_9_compliant": true
     },
     "ID_ZODIAC": {
       "title": "Zodiac OS",
@@ -169,7 +198,12 @@
         "OPS_GOVERNOR",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Zodiac OS",
@@ -177,24 +211,27 @@
         "Zodiac"
       ],
       "schema_ref": "schemas/zodiac_brick_schema.json",
-      "last_snapshot_utc": "2026-11-23T16:16:12Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
-        "CONFIG_HUB",
-        "LUMINARIES_PLANETS",
-        "HOUSES_ARENAS",
-        "ASPECTS_GEOMETRY",
-        "ELEMENT_MODALITY_ENGINE",
+        "\u2648 ZODIAC_HUD",
+        "TRANSIT_RADAR",
+        "LUMINARIES_&_HOUSES",
+        "ASPECTS_&_ELEMENTS",
+        "HD_GATE_WHEEL_64",
         "CROSS_PSYCHOMETRIC_BRIDGE",
-        "OPS_GOVERNOR",
-        "Aries Overview",
+        "OPS_GOVERNOR_&_ADVISORY",
+        "CONFIG_HUB",
+        "LOOKER_ZODIAC",
         "MODULE_META",
         "CONTEXT_IN",
-        "NATAL_BLUEPRINT",
-        "TRANSIT_RADAR",
-        "ADVISORY_MATRIX",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 12,
+      "tab_count": 17,
       "universal_brick_compliant": true,
       "name": "Zodiac OS",
       "tabs": [
@@ -213,7 +250,8 @@
       ],
       "looker_tab": "LOOKER_ZODIAC",
       "primary_tab": "\u2648 ZODIAC_HUD",
-      "last_audited_utc": "2026-11-27T01:26:15Z"
+      "last_audited_utc": "2026-11-27T01:26:15Z",
+      "law_9_compliant": true
     },
     "ID_GRIT": {
       "title": "Grit Score Assessment",
@@ -230,7 +268,12 @@
         "Scoring_Engine",
         "LOOKER_GRIT",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Grit Score Assessment",
@@ -238,9 +281,10 @@
         "Grit"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-27T00:06:23Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83d\udd25 GRIT_DASHBOARD",
+        "GRIT_SNAPSHOT_ARCHIVE",
         "OCEAN_Bridge",
         "Item_Drift_Matrix",
         "Timeline_Progression",
@@ -249,9 +293,14 @@
         "CONTEXT_IN",
         "SIGNALS_OUT",
         "MODULE_META",
-        "Grit_Intake"
+        "Grit_Intake",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 10,
+      "tab_count": 16,
       "linked_forms": [
         {
           "name": "Life OS // Angela Duckworth Grit Assessment (Grit-O & Grit-S)",
@@ -266,7 +315,8 @@
       "primary_tab": "\ud83d\udd25 GRIT_DASHBOARD",
       "looker_tab": "LOOKER_GRIT",
       "tab_color_coded": true,
-      "last_audited_utc": "2026-11-27T00:06:23Z"
+      "last_audited_utc": "2026-11-27T00:06:23Z",
+      "law_9_compliant": true
     },
     "ID_RIASEC": {
       "title": "\ud83e\udded RIASEC_Brick",
@@ -282,7 +332,12 @@
         "RIASEC_Scoring_Engine",
         "LOOKER_RIASEC",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "\ud83e\udded RIASEC_Brick",
@@ -293,19 +348,27 @@
         "ID_RIASEC"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-27T00:41:21Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83e\udded RIASEC_DASHBOARD",
+        "RIASEC_SNAPSHOT_ARCHIVE",
         "Career_Juxtaposition",
+        "Chart1",
+        "Chart2",
         "RIASEC_5Pillar_Codex",
         "RIASEC_Scoring_Engine",
         "LOOKER_RIASEC",
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "RIASEC_Intake"
+        "RIASEC_Intake",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 9,
+      "tab_count": 17,
       "linked_forms": [
         {
           "name": "RIASEC 5-Pillar Vocational & Congruence Diagnostic",
@@ -319,7 +382,8 @@
       "deleted_legacy_tabs": [
         "LifeOS_Ledger_Sync"
       ],
-      "last_audited_utc": "2026-11-27T00:41:21Z"
+      "last_audited_utc": "2026-11-27T00:41:21Z",
+      "law_9_compliant": true
     },
     "LifeOS_Master_Bus": {
       "title": "LifeOS_Master_Bus",
@@ -387,7 +451,13 @@
       "layer": "brick",
       "domain": "Psychometrics / Big Five OCEAN (IPIP-50)",
       "live_tabs": [
-        "Executive_Dashboard"
+        "Executive_Dashboard",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_BIG_FIVE_OCEAN_TELEMETRY"
       ],
       "search_aliases": [
         "Big Five",
@@ -397,7 +467,7 @@
         "OCEAN"
       ],
       "schema_ref": "schemas/big_five_ocean_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:42:38Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "Executive_Dashboard",
         "\ud83e\udded DYNAMIC_ADVISORY",
@@ -417,15 +487,22 @@
         "Item_Inversion",
         "MBTI_Raw_Ingest",
         "Form Responses 1",
-        "Subject"
+        "Subject",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_BIG_FIVE_OCEAN_TELEMETRY"
       ],
-      "tab_count": 19,
+      "tab_count": 25,
       "linked_forms": [
         {
           "name": "Big-Five Personality Assessment",
           "form_id": "1wn9lM2e5oAvMEtN4AUPszR4_bOI-meh6pnGXrK2WcuI"
         }
-      ]
+      ],
+      "law_9_compliant": true
     },
     "ID_ENNEAGRAM": {
       "title": "Enneagram Assessment (Responses)",
@@ -438,7 +515,12 @@
         "\ud83d\udd2f ENNEAGRAM_DASHBOARD",
         "Enneagram_Scoring_Engine",
         "LOOKER_ENNEAGRAM",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Enneagram Assessment",
@@ -448,7 +530,7 @@
         "Enneagram"
       ],
       "schema_ref": "schemas/enneagram_tritype_schema.json",
-      "last_snapshot_utc": "2026-11-25T17:05:00Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83d\udd2f ENNEAGRAM_DASHBOARD",
         "\ud83e\udded DYNAMIC_ADVISORY",
@@ -460,9 +542,14 @@
         "\ud83d\udccb MODULE_META",
         "\ud83d\udce5 CONTEXT_IN",
         "\ud83d\udce4 SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 11,
+      "tab_count": 16,
       "linked_forms": [
         {
           "name": "Enneagram Assessment",
@@ -483,7 +570,8 @@
         "Subject"
       ],
       "tab_color_coded": true,
-      "universal_brick_compliant": true
+      "universal_brick_compliant": true,
+      "law_9_compliant": true
     },
     "ID_XP_HUB": {
       "title": "XP Leveler",
@@ -543,7 +631,12 @@
       "layer": "brick",
       "domain": "Pillar 6 Esoteric Self / 10 Sephirot + Da'at & 22 Paths",
       "live_tabs": [
-        "Kabbalah_Live_Telemetry"
+        "Kabbalah_Live_Telemetry",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Kaballah Tree of Life OS Engine",
@@ -552,25 +645,28 @@
         "Kabbalah"
       ],
       "schema_ref": "schemas/kabbalah_tree_of_life_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:42:58Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83c\udf33 KABBALAH_DASHBOARD",
+        "Chart1",
         "Tree_of_Life_Glyph",
         "\ud83e\udded DYNAMIC_ADVISORY",
         "Sefirot_10_&_Daat",
         "Pillars_Triads_&_Worlds",
         "22_Connecting_Paths",
-        "Kabbalah_Gamification_Bus",
-        "Kabbalah_Live_Telemetry",
         "Longitudinal_Analytics",
+        "LOOKER_KABBALAH",
         "\ud83d\udccb MODULE_META",
         "\ud83d\udce5 CONTEXT_IN",
         "\ud83d\udce4 SIGNALS_OUT",
         "Form_Intake_Archive",
-        "LifeOS_Feed_Hub",
-        "Master_Bus_Mirror"
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 12,
+      "tab_count": 18,
       "tabs": [
         "\ud83c\udf33 KABBALAH_DASHBOARD",
         "Tree_of_Life_Glyph",
@@ -595,7 +691,8 @@
         "Master_Bus_Mirror"
       ],
       "tab_color_coded": true,
-      "last_audited_utc": "2026-11-25T06:17:01Z"
+      "last_audited_utc": "2026-11-25T06:17:01Z",
+      "law_9_compliant": true
     },
     "ID_16PF": {
       "title": "Life OS // Cattell 16PF (Responses)",
@@ -608,7 +705,12 @@
         "16PF_Profile",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Life OS // Cattell 16PF (Responses)",
@@ -617,23 +719,24 @@
         "16 Personality Factors"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-23T16:16:12Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
-        "Form Responses 4",
-        "16PF_Intake_Log",
+        "\ud83d\udcca 16PF_HUD",
         "16PF_Profile",
         "16PF_Nexus_Bridge",
-        "Import_OCEAN",
-        "Import_PQ",
-        "Import_Enneagram",
-        "Import_HD",
-        "Import_Zodiac",
-        "Import_MBTI",
+        "LOOKER_16PF",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "16PF_Intake_Log",
+        "Form Responses 4",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 9,
+      "tab_count": 14,
       "linked_forms": [
         {
           "name": "Life OS // Cattell 16PF Psychometric Intake (IPIP-160)",
@@ -655,7 +758,8 @@
         "Import_Zodiac",
         "Import_MBTI"
       ],
-      "privacy_boundary": "STRICT_ZERO_PII"
+      "privacy_boundary": "STRICT_ZERO_PII",
+      "law_9_compliant": true
     },
     "ID_BELIEF_TRACKER": {
       "title": "Belief & Stance Tracker (Life OS)",
@@ -672,7 +776,12 @@
         "Stance_Timeline",
         "LOOKER_BELIEF_STANCE",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Belief & Stance Tracker (Life OS)",
@@ -681,7 +790,7 @@
         "ID_BELIEF_STANCE"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-27T00:22:59Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\u2696\ufe0f BELIEF_DASHBOARD",
         "Ranked_Ideas",
@@ -695,9 +804,14 @@
         "SIGNALS_OUT",
         "MODULE_META",
         "Form Responses 1",
-        "Form Responses 2"
+        "Form Responses 2",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 13,
+      "tab_count": 18,
       "linked_forms": [
         {
           "name": "Form A: Initial Prompt & Belief Intake",
@@ -715,7 +829,8 @@
       "deleted_legacy_tabs": [
         "Subject"
       ],
-      "last_audited_utc": "2026-11-27T00:22:59Z"
+      "last_audited_utc": "2026-11-27T00:22:59Z",
+      "law_9_compliant": true
     },
     "ID_CAREER_INTAKE": {
       "title": "LifeOS Career and Experience Intake (Responses)",
@@ -730,7 +845,12 @@
         "LOOKER_CAREER",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "LifeOS Career and Experience Intake (Responses)",
@@ -739,7 +859,7 @@
         "Career Intake"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-25T21:16:00Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "Career_Dashboard",
         "Education_Dashboard",
@@ -753,9 +873,14 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 13,
+      "tab_count": 18,
       "linked_forms": [
         {
           "name": "LifeOS Career and Experience Intake",
@@ -782,7 +907,8 @@
       "secondary_tab": "Education_Dashboard",
       "looker_tab": "LOOKER_CAREER",
       "tab_color_coded": true,
-      "last_audited_utc": "2026-11-25T21:16:00Z"
+      "last_audited_utc": "2026-11-25T21:16:00Z",
+      "law_9_compliant": true
     },
     "ID_TRAVEL": {
       "title": "\ud83c\udf0d Travel_Tracker_Brick",
@@ -805,7 +931,12 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "TRAVEL_CODEX_SNAPSHOT"
+        "TRAVEL_CODEX_SNAPSHOT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "\ud83c\udf0d Travel_Tracker_Brick",
@@ -813,7 +944,7 @@
         "Travel Tracker"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-26T19:15:11Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "Form Responses 2",
         "Form Responses 1",
@@ -831,9 +962,14 @@
         "SIGNALS_OUT",
         "IMPORTS",
         "BUCKET_LIST_MILESTONES",
-        "LOOKER_TRAVEL"
+        "LOOKER_TRAVEL",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 17,
+      "tab_count": 22,
       "linked_forms": [
         {
           "name": "Travel_Tracker_Form_A_Trips",
@@ -859,7 +995,8 @@
           "role": "Layer 1 Private Traveler Codex Silo (93 Prompts -> TRAVEL_CODEX_SNAPSHOT; zero PII/incident prose exported)",
           "auth_anchor": "BUCKET_LIST_MILESTONES!P4"
         }
-      ]
+      ],
+      "law_9_compliant": true
     },
     "ID_FEED_HUB": {
       "title": "LifeOS_feed_hub",
@@ -1817,14 +1954,20 @@
         "Pyramid_&_Waves",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_MASLOW_HIERARCHY_SPOKE_TELEMETRY"
       ],
       "search_aliases": [
         "Maslow's Hierarchy of Needs (Responses)",
         "Maslow's Hierarchy (Spoke)"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-23T16:16:12Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "Maslow_Live_Telemetry",
         "Pyramid_&_Waves",
@@ -1838,16 +1981,23 @@
         "Last Updated",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_MASLOW_HIERARCHY_SPOKE_TELEMETRY"
       ],
-      "tab_count": 13,
+      "tab_count": 19,
       "linked_forms": [
         {
           "name": "Maslow's Hierarchy of Needs",
           "form_id": "1VgKUR-u5Erx5htlsrU_aqXFUTwQpV3FRKe5lYRdkI_4"
         }
       ],
-      "universal_brick_compliant": true
+      "universal_brick_compliant": true,
+      "law_9_compliant": true
     },
     "ID_DOPPELGANGER": {
       "title": "Doppelganger_Brick",
@@ -1861,22 +2011,35 @@
         "ADVISORY_MATRIX",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_DOPPELGANGER_BRICK_TELEMETRY"
       ],
       "search_aliases": [
         "Doppelganger_Brick",
         "Doppelg\u00e4nger_Score"
       ],
       "schema_ref": "schemas/doppelganger_brick_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:47:36Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "SHADOW_ARENA",
         "ADVISORY_MATRIX",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_DOPPELGANGER_BRICK_TELEMETRY"
       ],
-      "tab_count": 5
+      "tab_count": 11,
+      "law_9_compliant": true
     },
     "ID_DYNAMIC_STRESS": {
       "title": "Dynamic_Stress_Brick",
@@ -1890,21 +2053,34 @@
         "ADVISORY_MATRIX",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_DYNAMIC_STRESS_BRICK_TELEMETRY"
       ],
       "search_aliases": [
         "Dynamic_Stress_Brick"
       ],
       "schema_ref": "schemas/dynamic_stress_brick_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:47:39Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "STRESS_ASSESSMENT",
         "ADVISORY_MATRIX",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_DYNAMIC_STRESS_BRICK_TELEMETRY"
       ],
-      "tab_count": 5
+      "tab_count": 11,
+      "law_9_compliant": true
     },
     "ID_FOUR_TEMPERAMENTS": {
       "title": "Four_Temperaments_Brick",
@@ -1918,21 +2094,34 @@
         "ADVISORY_MATRIX",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "Four_Temperaments_Brick"
       ],
       "schema_ref": "schemas/four_temperaments_brick_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:47:41Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
+        "\ud83c\udfad TEMPERAMENTS_HUD",
         "TEMPERAMENT_ASSESSMENT",
         "ADVISORY_MATRIX",
+        "LOOKER_TEMPERAMENTS",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 5
+      "tab_count": 12,
+      "law_9_compliant": true
     },
     "ID_WEEKLY_MASLOW_PULSE": {
       "title": "Weekly_Maslow_Pulse",
@@ -1945,20 +2134,33 @@
         "WEEKLY_PULSE_LOG",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_WEEKLY_MASLOW_PULSE_TELEMETRY"
       ],
       "search_aliases": [
         "Weekly_Maslow_Pulse"
       ],
       "schema_ref": "schemas/weekly_maslow_pulse_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:47:43Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "WEEKLY_PULSE_LOG",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_WEEKLY_MASLOW_PULSE_TELEMETRY"
       ],
-      "tab_count": 4
+      "tab_count": 10,
+      "law_9_compliant": true
     },
     "ID_DAILY_INTAKE": {
       "title": "\ud83e\udded Daily_Intake_Brick",
@@ -1976,25 +2178,36 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "DAILY INTAKE FORM (Responses)",
         "Daily_Intake_Brick"
       ],
       "schema_ref": "schemas/daily_intake_brick_schema.json",
-      "last_snapshot_utc": "2026-11-23T07:47:46Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "\ud83e\udded DAILY_HUD",
         "SCORING_ENGINE",
+        "AFFORMATION_DECK",
         "LEGACY_DAYLIO_BASELINE",
         "LOOKER_DAILY_INTAKE",
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 8,
+      "tab_count": 14,
       "tabs": [
         "\ud83e\udded DAILY_HUD",
         "SCORING_ENGINE",
@@ -2010,7 +2223,8 @@
       "privacy_boundary": "STRICT_ZERO_PROSE_ZERO_PII",
       "last_audited_utc": "2026-11-28T02:10:00Z",
       "legacy_daylio_tab": "LEGACY_DAYLIO_BASELINE",
-      "legacy_daylio_gid": 330870141
+      "legacy_daylio_gid": 330870141,
+      "law_9_compliant": true
     },
     "ID_DAILY_STATE_PULSE": {
       "title": "Daily_State_Pulse",
@@ -2046,54 +2260,36 @@
         "Category_Looks_Validation",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
-        "Form Responses 1",
-        "Subject",
-        "Answers",
-        "Compilation",
-        "Sex Logistics",
-        "Sexual Compatibility Rubric",
-        "Sex Rubric",
-        "Interaction_Rubric",
-        "MATH_Logistics_Aggregator",
-        "Abroad Rubric",
-        "MATH_Age_Decay",
-        "Hair Color Rubic",
-        "Hair Texture Rubric",
-        "Hair Length Rubric",
-        "MATH_Hair",
-        "Ethnicity Rubic",
-        "MATH_Ethnicity",
-        "MATH_Height",
-        "Height Rubic",
-        "Math",
-        "Values_Rubric",
-        "MATH_Values_Aggregator",
-        "Logistics_Risk_Rubric",
-        "MATH_Sex_Aggregator",
-        "Sexual Compatibility Rubic",
-        "MATH_Looks_Aggregator",
-        "Overall Score",
-        "Overall Looks Ranking",
-        "Category_Looks_Validation",
-        "MATH_Body_Type",
-        "Complexion Rubric",
-        "MATH_Complexion",
-        "Body Type Rubric",
-        "Body Type Calibration",
-        "List of Names",
-        "Final List",
-        "Body_Count_Legacy_Data",
+        "\u2764\ufe0f BODY_COUNT_DASHBOARD",
+        "MASTER_LEADERBOARD_ENGINE",
+        "CATEGORY_&_COHORT_LEADERBOARDS",
+        "ALL_TIME_UNIFIED_ARCHIVE",
+        "AESTHETIC_&_BODY_RUBRICS",
+        "COMPATIBILITY_&_RISK_RUBRICS",
         "Love_Life_Revisited_Data",
-        "LEGACY_NORMALIZED",
+        "LOOKER_BODY_COUNT",
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "CRM_LOVE_LIFE_REF"
+        "CRM_LOVE_LIFE_REF",
+        "Form Responses 1",
+        "Body_Count_Legacy_Data",
+        "Sex Logistics",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 15,
+      "tab_count": 20,
       "linked_forms": [
         {
           "name": "Body Count",
@@ -2105,7 +2301,7 @@
         "Body Count"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-24T01:51:53Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "universal_brick_compliant": true,
       "tabs": [
         "\u2764\ufe0f BODY_COUNT_DASHBOARD",
@@ -2129,7 +2325,8 @@
       "redundant_tabs_deleted_count": 35,
       "tab_color_coded": true,
       "privacy_boundary": "STRICT_AGGREGATE_ONLY_ZERO_PII",
-      "last_audited_utc": "2026-11-25T07:12:14Z"
+      "last_audited_utc": "2026-11-25T07:12:14Z",
+      "law_9_compliant": true
     },
     "ID_MOVIES": {
       "title": "\ud83c\udfac Cinema_Intelligence_Brick",
@@ -2145,7 +2342,12 @@
         "CAST_CREW_&_GENRE_ENGINE",
         "LOOKER_CINEMA",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
         "\ud83c\udfac CINEMA_HUD",
@@ -2160,9 +2362,14 @@
         "Form Responses 2",
         "Form Responses 3",
         "Form Responses 4",
-        "Form Responses 5"
+        "Form Responses 5",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 13,
+      "tab_count": 18,
       "linked_forms": [
         {
           "name": "Movie Input Form",
@@ -2194,7 +2401,7 @@
         "ID_CINEMA"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-27T00:32:31Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "universal_brick_compliant": true,
       "primary_tab": "\ud83c\udfac CINEMA_HUD",
       "looker_tab": "LOOKER_CINEMA",
@@ -2232,7 +2439,8 @@
         "CALC_Genre_Power",
         "Preference_Analytics"
       ],
-      "last_audited_utc": "2026-11-27T00:32:31Z"
+      "last_audited_utc": "2026-11-27T00:32:31Z",
+      "law_9_compliant": true
     },
     "ID_BIO_CORE": {
       "title": "\ud83e\ude7a BIO_CORE",
@@ -2249,7 +2457,13 @@
         "RAW_DATA_Biometrics",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_BIO_CORE_TELEMETRY"
       ],
       "all_tabs": [
         "BIO_DASHBOARD",
@@ -2257,11 +2471,18 @@
         "RAW_DATA_Biometrics",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_BIO_CORE_TELEMETRY"
       ],
-      "tab_count": 6,
-      "last_snapshot_utc": "2026-11-23T23:49:35Z",
-      "snapshot_file": "schemas/live_snapshots/ID_BIO_CORE.json"
+      "tab_count": 12,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "snapshot_file": "schemas/live_snapshots/ID_BIO_CORE.json",
+      "law_9_compliant": true
     },
     "ID_PILLAR_1": {
       "title": "\ud83d\udc9a Pillar_1_Health",
@@ -2535,17 +2756,30 @@
         "Google Contacts Sync Master",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_MASTER_CONTACTS_SYNC_TELEMETRY"
       ],
       "all_tabs": [
         "Google Contacts Sync Master",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_MASTER_CONTACTS_SYNC_TELEMETRY"
       ],
-      "tab_count": 4,
-      "last_snapshot_utc": "2026-11-24T01:51:53Z",
-      "snapshot_file": "schemas/live_snapshots/ID_MASTER_CONTACTS_SYNC.json"
+      "tab_count": 10,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "snapshot_file": "schemas/live_snapshots/ID_MASTER_CONTACTS_SYNC.json",
+      "law_9_compliant": true
     },
     "ID_PURGED_CONTACTS_VAULT": {
       "title": "\ud83d\uddc4\ufe0f Purged_Contacts_Vault",
@@ -2562,18 +2796,31 @@
         "PURGED_LEDGER",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_PURGED_CONTACTS_VAULT_TELEMETRY"
       ],
       "all_tabs": [
         "VAULT_SUMMARY",
         "PURGED_LEDGER",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_PURGED_CONTACTS_VAULT_TELEMETRY"
       ],
-      "tab_count": 5,
-      "last_snapshot_utc": "2026-11-24T01:35:20Z",
-      "snapshot_file": "schemas/live_snapshots/ID_PURGED_CONTACTS_VAULT.json"
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "snapshot_file": "schemas/live_snapshots/ID_PURGED_CONTACTS_VAULT.json",
+      "law_9_compliant": true
     },
     "ID_CORE_CRM": {
       "title": "\ud83d\udcc7 Core_CRM",
@@ -2601,7 +2848,12 @@
         "REF_CROSS_BRICKS",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
         "CRM_DASHBOARD",
@@ -2616,14 +2868,20 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "LOOKER_CRM_FUNNELS"
+        "LOOKER_CRM_FUNNELS",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 13,
-      "last_snapshot_utc": "2026-11-24T06:07:43Z",
+      "tab_count": 18,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "snapshot_file": "schemas/live_snapshots/ID_CORE_CRM.json",
       "looker_tabs": [
         "LOOKER_CRM_FUNNELS"
-      ]
+      ],
+      "law_9_compliant": true
     },
     "ID_NOTEBOOKLM_SOCIAL": {
       "title": "\ud83d\udcd3 NotebookLM_Social_Workbook",
@@ -2640,18 +2898,31 @@
         "CROSS_BRICK_NETWORK_DIGEST",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_NOTEBOOKLM_SOCIAL_WORKBO_TELEMETRY"
       ],
       "all_tabs": [
         "ACTIVE_SOCIAL_PROFILES",
         "CROSS_BRICK_NETWORK_DIGEST",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_NOTEBOOKLM_SOCIAL_WORKBO_TELEMETRY"
       ],
-      "tab_count": 5,
-      "last_snapshot_utc": "2026-11-24T02:17:04Z",
-      "snapshot_file": "schemas/live_snapshots/ID_NOTEBOOKLM_SOCIAL.json"
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "snapshot_file": "schemas/live_snapshots/ID_NOTEBOOKLM_SOCIAL.json",
+      "law_9_compliant": true
     },
     "ID_PILLAR_5": {
       "title": "\ud83c\udfc6 Pillar_5_Experience_Legacy",
@@ -3256,7 +3527,12 @@
         "Stats",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "\ud83c\udfc5 Achievements_Engine_Brick",
@@ -3265,7 +3541,7 @@
         "Achievements"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-24T20:23:05Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "DASHBOARD",
         "MASTER_ACHIEVEMENTS_LEDGER",
@@ -3297,9 +3573,14 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 31,
+      "tab_count": 36,
       "linked_forms": [
         {
           "name": "Achievements",
@@ -3312,7 +3593,8 @@
       ],
       "scripts": {
         "form_dropdown_sync": "src/bricks_sync/achievements_form_sync.gs"
-      }
+      },
+      "law_9_compliant": true
     },
     "ID_LOVE_STYLES": {
       "title": "\ud83d\udc9e Love_Styles_&_Languages_Brick",
@@ -3330,7 +3612,12 @@
         "CONTEXT_IN",
         "SIGNALS_OUT",
         "IMPORTS",
-        "PHYSICAL_TOUCH_PROFILE"
+        "PHYSICAL_TOUCH_PROFILE",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "\ud83d\udc9e Love_Styles_&_Languages_Brick",
@@ -3339,7 +3626,7 @@
         "7 Love Styles"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-26T20:03:00Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "DASHBOARD",
         "PHYSICAL_TOUCH_PROFILE",
@@ -3350,9 +3637,14 @@
         "CONTEXT_IN",
         "SIGNALS_OUT",
         "IMPORTS",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 10,
+      "tab_count": 15,
       "linked_forms": [
         {
           "name": "7 LOVE STYLES TEST",
@@ -3377,7 +3669,8 @@
           "role": "Layer 1 Private Sense of Touch Silo (15 items -> PHYSICAL_TOUCH_PROFILE; sanitized status flag only -> Hub)",
           "auth_anchor": "IMPORTS!L2"
         }
-      ]
+      ],
+      "law_9_compliant": true
     },
     "RAW_DATA_LoveLanguage": {
       "title": "RAW_DATA_LoveLanguage",
@@ -3421,7 +3714,12 @@
         "LOOKER_EQ_PROFILE",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "\ud83e\udde0 Emotional_Intelligence_Brick",
@@ -3430,7 +3728,7 @@
         "EQ Brick"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-25T00:56:59Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "DASHBOARD",
         "EQ_HISTORICAL_LEDGER",
@@ -3440,15 +3738,21 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 9,
+      "tab_count": 14,
       "linked_forms": [],
       "form_status": "Awaiting Custom Form Attachment (Form Responses 1 pre-wired)",
       "universal_brick_compliant": true,
       "looker_tabs": [
         "LOOKER_EQ_PROFILE"
-      ]
+      ],
+      "law_9_compliant": true
     },
     "ID_CHARACTER_HUD": {
       "title": "\ud83c\udfae CHARACTER_PROFILE_HUD",
@@ -3463,7 +3767,12 @@
         "LOOKER_CHARACTER_HUD",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "search_aliases": [
         "\ud83c\udfae CHARACTER_PROFILE_HUD",
@@ -3472,7 +3781,7 @@
         "Character Profile HUD"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-25T01:15:05Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "all_tabs": [
         "CHARACTER_HUD",
         "DOSSIER_ENGINE",
@@ -3480,9 +3789,14 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 7,
+      "tab_count": 12,
       "linked_forms": [
         {
           "name": "\ud83c\udfae CHARACTER CREATION: THE STATIC DOSSIER",
@@ -3492,7 +3806,8 @@
       "universal_brick_compliant": true,
       "looker_tabs": [
         "LOOKER_CHARACTER_HUD"
-      ]
+      ],
+      "law_9_compliant": true
     },
     "ID_RAW_101_TRAVELER": {
       "title": "RAW_DATA_101_Traveler",
@@ -3592,19 +3907,30 @@
         "SCORING_ENGINE",
         "TAXONOMY_&_ADVISORY",
         "LOOKER_SOVEREIGNTY_DESIRE",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
         "\u2696\ufe0f SOVEREIGNTY_HUD",
+        "SNAPSHOT_ARCHIVE",
         "SCORING_ENGINE",
         "TAXONOMY_&_ADVISORY",
         "LOOKER_SOVEREIGNTY_DESIRE",
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 8,
+      "tab_count": 14,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
       "linked_forms": [
@@ -3613,8 +3939,9 @@
           "form_id": "1-a-vSCiBrDuKnwTqZI5I-OxTOVsYoCXvtsRVqOzlOpo"
         }
       ],
-      "last_snapshot_utc": "2026-11-26T20:49:32Z",
-      "last_audited_utc": "2026-11-26T20:49:32Z"
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "last_audited_utc": "2026-11-26T20:49:32Z",
+      "law_9_compliant": true
     },
     "ID_CIVIC_SOVEREIGNTY": {
       "title": "\ud83c\udfdb\ufe0f Civic_Sovereignty_Brick",
@@ -3630,19 +3957,30 @@
         "SCORING_ENGINE",
         "TAXONOMY_&_RUBRIC",
         "LOOKER_CIVIC_SOVEREIGNTY",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
         "\ud83c\udfdb\ufe0f CIVIC_SOVEREIGNTY_HUD",
+        "SNAPSHOT_ARCHIVE",
         "SCORING_ENGINE",
         "TAXONOMY_&_RUBRIC",
         "LOOKER_CIVIC_SOVEREIGNTY",
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form Responses 1"
+        "Form Responses 1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 8,
+      "tab_count": 14,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
       "linked_forms": [
@@ -3651,8 +3989,9 @@
           "form_id": "1_TzoBT8sMzuG2r0N6dmi5oZkU2U-jzHdIHerLMqMPYA"
         }
       ],
-      "last_snapshot_utc": "2026-11-26T21:32:42Z",
-      "last_audited_utc": "2026-11-26T21:32:42Z"
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "last_audited_utc": "2026-11-26T21:32:42Z",
+      "law_9_compliant": true
     },
     "ID_RAW_PAST_REFLECTIONS": {
       "title": "RAW_DATA_PastReflections",
@@ -3679,7 +4018,7 @@
       "spreadsheet_id": "1wpZFBrMwMyOvIfp2K9TQ8UrhOCmlRcE8m4BwgrpiN_8",
       "name": "\ud83d\udd22 Numerology_OS_Brick",
       "status": "ACTIVE",
-      "tab_count": 8,
+      "tab_count": 13,
       "tabs": [
         "\ud83d\udd22 NUMEROLOGY_HUD",
         "NUMEROLOGY_MATRIX",
@@ -3692,7 +4031,31 @@
       ],
       "primary_tab": "\ud83d\udd22 NUMEROLOGY_HUD",
       "looker_tab": "LOOKER_NUMEROLOGY",
-      "last_audited_utc": "2026-11-27T03:51:00Z"
+      "last_audited_utc": "2026-11-27T03:51:00Z",
+      "all_tabs": [
+        "\ud83d\udd22 NUMEROLOGY_HUD",
+        "NUMEROLOGY_MATRIX",
+        "ALIGNMENT_LOG",
+        "CHALDEAN_GEMATRIA_REF",
+        "LOOKER_NUMEROLOGY",
+        "MODULE_META",
+        "CONTEXT_IN",
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
+      ],
+      "live_tabs": [
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
+      ],
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "law_9_compliant": true
     },
     "RAW_RELATIONS_OTHERS": {
       "id": "1Rn-0iDzAwa25T9sHVbPcycPyK2KzghCbQ7gbhnyLeWs",
@@ -3862,7 +4225,12 @@
         "LOOKER_MOC_BEHAVIOR",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
         "\ud83e\udde0 MOC_BEHAVIOR_HUD",
@@ -3874,9 +4242,14 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "Form_Responses_1"
+        "Form_Responses_1",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 10,
+      "tab_count": 15,
       "search_aliases": [
         "\ud83e\udde0 Consciousness_Behavior_Brick",
         "Consciousness_Behavior_Brick",
@@ -3916,7 +4289,9 @@
       "pyramid_tab": "\ud83d\udd3a MOC_PYRAMID_FUNNEL",
       "pyramid_gid": 1480675174,
       "levels_chart_tab": "\ud83d\udcdc LEVELS_OF_CONSCIOUSNESS_CHART",
-      "levels_chart_gid": 1386875903
+      "levels_chart_gid": 1386875903,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "law_9_compliant": true
     },
     "LEGACY_CAREER_REFLECTIONS": {
       "title": "ARCHIVE_Career (Responses)",
@@ -4041,9 +4416,15 @@
         "LOOKER_DISC",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
+        "Form Responses 1",
         "\ud83c\udfaf DISC_HUD",
         "DISC_SCORING_ENGINE",
         "COMMUNICATION_&_COACHING_MATRIX",
@@ -4052,9 +4433,14 @@
         "CONTEXT_IN",
         "SIGNALS_OUT",
         "Form_Responses_1",
-        "LEGACY_2023_BASELINE"
+        "LEGACY_2023_BASELINE",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 9,
+      "tab_count": 15,
       "form_generator_script": "scripts/gas/ID_DISC_create_form.gs",
       "cadence_ttl_hours": 672,
       "signals_published": [
@@ -4087,7 +4473,9 @@
       "tab_color_coded": true,
       "universal_brick_compliant": true,
       "privacy_boundary": "STRICT_ZERO_PII",
-      "last_audited_utc": "2026-11-28T03:02:00Z"
+      "last_audited_utc": "2026-11-28T03:02:00Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "law_9_compliant": true
     },
     "LEGACY_DISC_2023": {
       "title": "ARCHIVE_2023_DISC Assessment (Responses)",
@@ -4126,7 +4514,12 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "PSYCH_OS_INGEST"
+        "PSYCH_OS_INGEST",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "all_tabs": [
         "\ud83e\udde0 PSYCH_HUD",
@@ -4135,9 +4528,14 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "PSYCH_OS_INGEST"
+        "PSYCH_OS_INGEST",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 7,
+      "tab_count": 12,
       "bound_script": "scripts/gas/ID_PSYCH_OS.gs",
       "cadence_ttl_hours": 24,
       "signals_published": [
@@ -4171,7 +4569,9 @@
       "tab_color_coded": true,
       "universal_brick_compliant": true,
       "privacy_boundary": "STRICT_ZERO_PII",
-      "last_audited_utc": "2026-11-28T04:02:00Z"
+      "last_audited_utc": "2026-11-28T04:02:00Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "law_9_compliant": true
     },
     "ID_YOUTUBE_ANALYTICS": {
       "name": "YouTube_Analytics_Engine",
@@ -4185,7 +4585,12 @@
         "\ud83e\udd16 HUD_GILDED_AI",
         "\ud83d\udcb0 YPP_MONETIZATION_RADAR",
         "LOOKER_YOUTUBE",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
       "looker_export_tab": "LOOKER_YOUTUBE",
       "privacy_boundary": "STRICT_ZERO_PII",
@@ -4215,11 +4620,17 @@
         "\ud83d\udcdc EXPORT_HIST_TOP500",
         "\u26a1 EXPORT_RECENT_2025",
         "\ud83d\udcda EXPORT_MASTER_1512",
-        "\u23f1\ufe0f EXPORT_DAILY_1219"
+        "\u23f1\ufe0f EXPORT_DAILY_1219",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS"
       ],
-      "tab_count": 26,
-      "last_snapshot_utc": "2026-12-03T22:00:00Z",
-      "last_audited_utc": "2026-12-03T22:00:00Z"
+      "tab_count": 31,
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
+      "last_audited_utc": "2026-12-03T22:00:00Z",
+      "law_9_compliant": true
     },
     "ID_RUBRIC_GOVERNOR": {
       "title": "\ud83c\udf9b\ufe0f LifeOS_Rubric_Governor",
@@ -4312,7 +4723,13 @@
         "\ud83c\udfdb\ufe0f FINANCIAL_HIERARCHY",
         "\ud83d\uddbc\ufe0f NFT_&_LP_REGISTRY",
         "\ud83e\ude99 ERC20_TOKEN_TRANSFERS",
-        "\u26d3\ufe0f PULSECHAIN_TX_LEDGER"
+        "\u26d3\ufe0f PULSECHAIN_TX_LEDGER",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_PORTFOLIO_NETWORTH_BRICK_TELEMETRY"
       ],
       "all_tabs": [
         "\ud83d\udcca PORTFOLIO_HUD",
@@ -4331,14 +4748,21 @@
         "\ud83c\udfdb\ufe0f FINANCIAL_HIERARCHY",
         "\ud83d\uddbc\ufe0f NFT_&_LP_REGISTRY",
         "\ud83e\ude99 ERC20_TOKEN_TRANSFERS",
-        "\u26d3\ufe0f PULSECHAIN_TX_LEDGER"
+        "\u26d3\ufe0f PULSECHAIN_TX_LEDGER",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_PORTFOLIO_NETWORTH_BRICK_TELEMETRY"
       ],
-      "tab_count": 17,
+      "tab_count": 23,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "last_snapshot_utc": "2026-12-08T00:39:00Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "last_audited_utc": "2026-12-08T00:39:00Z",
-      "pulsechain_script_ref": "scripts/gas/import_pulsechain_explorer_csvs.gs"
+      "pulsechain_script_ref": "scripts/gas/import_pulsechain_explorer_csvs.gs",
+      "law_9_compliant": true
     },
     "ID_COGNITIVE_REASONING": {
       "title": "\ud83e\udde9 Cognitive_Reasoning_Brick",
@@ -4356,19 +4780,31 @@
         "Norm_Table",
         "CONTEXT_IN",
         "MODULE_META",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_COGNITIVE_REASONING_BRIC_TELEMETRY"
       ],
       "all_tabs": [
+        "Form Responses 2",
         "\ud83e\udde9 COGNITIVE_HUD",
-        "Form Responses 1",
         "Item_Bank",
         "Scoring_Engine",
         "Norm_Table",
         "CONTEXT_IN",
         "MODULE_META",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "LOOKER_COGNITIVE_REASONING_BRIC_TELEMETRY"
       ],
-      "tab_count": 8,
+      "tab_count": 14,
       "search_aliases": [
         "\ud83e\udde9 Cognitive_Reasoning_Brick",
         "Cognitive_Reasoning_Brick",
@@ -4395,11 +4831,12 @@
       "master_bus_directory_row": 79,
       "script_ref": "scripts/gas/deploy_cognitive_reasoning_brick.gs",
       "snapshot_ref": "schemas/live_snapshots/ID_COGNITIVE_REASONING.json",
-      "last_snapshot_utc": "2026-12-06T23:04:30Z",
+      "last_snapshot_utc": "2026-12-08T08:37:35Z",
       "last_audited_utc": "2026-12-06T23:04:30Z",
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "privacy_boundary": "STRICT_ZERO_PII"
+      "privacy_boundary": "STRICT_ZERO_PII",
+      "law_9_compliant": true
     }
   },
   "unmapped_discovered": [
