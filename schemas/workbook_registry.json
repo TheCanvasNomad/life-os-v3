@@ -877,14 +877,15 @@
         "SWORD_VIEW",
         "MASLOW_ENGINE",
         "DOPPELGANGER",
-        "AI_Synthesis_Report"
+        "AI_Synthesis_Report",
+        "📖 LIFEOS_LEXICON"
       ],
       "search_aliases": [
         "LifeOS_feed_hub",
         "LifeOS Feed Hub"
       ],
       "schema_ref": "schemas/lifeos_feed_hub_schema.json",
-      "last_snapshot_utc": "2026-11-25T01:15:05Z",
+      "last_snapshot_utc": "2026-12-08T07:58:00Z",
       "all_tabs": [
         "SIGNAL_BUS",
         "MODULE_REGISTRY",
@@ -898,9 +899,11 @@
         "LOGGED_EVENT_IDS",
         "LOOKER_PILLARS_&_MASLOW",
         "LOOKER_SYSTEM_TELEMETRY",
-        "PUBLIC_DATA"
+        "PUBLIC_DATA",
+        "⚙️ ANTIGRAVITY_RUN_LOG",
+        "📖 LIFEOS_LEXICON"
       ],
-      "tab_count": 14,
+      "tab_count": 15,
       "temporal_bridge": {
         "calendar_name": "Life OS",
         "calendar_id_cell": "RULES_ENGINE!B121",
