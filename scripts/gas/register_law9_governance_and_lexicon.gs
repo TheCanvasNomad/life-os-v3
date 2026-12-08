@@ -192,11 +192,19 @@ function tryOpenLaw9Workbook_(title, propKey) {
       try { return SpreadsheetApp.openById(id); } catch (e) {}
     }
   }
-  try {
-    const it = DriveApp.searchFiles(
-      'title = "' + title.replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
-    );
-    if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
-  } catch (e) {}
+  const aliases = {
+    'LifeOS_feed_hub': 'LifeOS :: Core :: Feed_Hub',
+    'LifeOS_Master_Bus': 'LifeOS :: Core :: Master_Bus',
+    'LifeOS_Rubric_Governor': 'LifeOS :: Core :: Rubric_Governor'
+  };
+  const candidates = aliases[title] ? [aliases[title], title] : [title];
+  for (let i = 0; i < candidates.length; i++) {
+    try {
+      const it = DriveApp.searchFiles(
+        'title = "' + candidates[i].replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
+      );
+      if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
+    } catch (e) {}
+  }
   return null;
 }

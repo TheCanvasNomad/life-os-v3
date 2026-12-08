@@ -642,10 +642,15 @@ function resolveLaw9PillarWorkbook_(cfg) {
       try { return SpreadsheetApp.openById(id); } catch (e) {}
     }
   }
-  const it = DriveApp.searchFiles(
-    'title = "' + cfg.title.replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
-  );
-  if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
+  const num = String(cfg.code || '').replace(/^P/i, '');
+  const altTitle = 'LifeOS :: Pillar ' + num + ' :: ' + String(cfg.title || '').replace(/^[^\w]*Pillar_\d+_/i, '');
+  const candidates = [altTitle, cfg.title];
+  for (let i = 0; i < candidates.length; i++) {
+    const it = DriveApp.searchFiles(
+      'title = "' + candidates[i].replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
+    );
+    if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
+  }
   throw new Error('Could not locate pillar workbook: ' + cfg.title);
 }
 
@@ -656,7 +661,7 @@ function tryResolveLaw9Hub_() {
   }
   try {
     const it = DriveApp.searchFiles(
-      'title = "' + LAW9_PILLARS_CFG.HUB_TITLE + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
+      '(title = "LifeOS :: Core :: Feed_Hub" or title = "' + LAW9_PILLARS_CFG.HUB_TITLE + '") and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
     );
     if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
   } catch (e) {}

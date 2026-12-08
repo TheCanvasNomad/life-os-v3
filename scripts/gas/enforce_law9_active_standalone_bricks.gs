@@ -212,10 +212,13 @@ function openBrickByRegistryOrTitle_(bInfo) {
   if (bInfo.spreadsheetId) {
     try { return SpreadsheetApp.openById(bInfo.spreadsheetId); } catch (e) {}
   }
-  const it = DriveApp.searchFiles(
-    'title = "' + bInfo.name.replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
-  );
-  if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
+  const candidates = ['LifeOS :: Brick :: ' + bInfo.name, bInfo.name];
+  for (let i = 0; i < candidates.length; i++) {
+    const it = DriveApp.searchFiles(
+      'title = "' + candidates[i].replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
+    );
+    if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
+  }
   throw new Error('Could not open active brick workbook: ' + bInfo.name);
 }
 
@@ -666,7 +669,7 @@ function resolveLaw9HubWorkbook_() {
     try { return SpreadsheetApp.openById(id); } catch (e) {}
   }
   const it = DriveApp.searchFiles(
-    'title = "' + LAW9_BRICKS_CFG.HUB_TITLE + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
+    '(title = "LifeOS :: Core :: Feed_Hub" or title = "' + LAW9_BRICKS_CFG.HUB_TITLE + '") and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
   );
   if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
   throw new Error('Could not locate hub workbook: ' + LAW9_BRICKS_CFG.HUB_TITLE);

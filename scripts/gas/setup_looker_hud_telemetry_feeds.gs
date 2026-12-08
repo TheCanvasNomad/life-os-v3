@@ -211,11 +211,19 @@ function tryResolveWorkbookByTitleOrProp_(title, propKey) {
       try { return SpreadsheetApp.openById(id); } catch (e) {}
     }
   }
-  try {
-    const it = DriveApp.searchFiles(
-      'title = "' + title.replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
-    );
-    if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
-  } catch (e) {}
+  const aliases = {
+    'LifeOS_feed_hub': 'LifeOS :: Core :: Feed_Hub',
+    '🛠️ Pillar_4_Skills_Mission': 'LifeOS :: Pillar 4 :: Skills_Mission',
+    'Pillar_4_Skills_Mission': 'LifeOS :: Pillar 4 :: Skills_Mission'
+  };
+  const candidates = aliases[title] ? [aliases[title], title] : [title];
+  for (let i = 0; i < candidates.length; i++) {
+    try {
+      const it = DriveApp.searchFiles(
+        'title = "' + candidates[i].replace(/"/g, '\\"') + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false'
+      );
+      if (it.hasNext()) return SpreadsheetApp.openById(it.next().getId());
+    } catch (e) {}
+  }
   return null;
 }
