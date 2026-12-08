@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-08T09:10:08Z",
+  "last_updated_utc": "2026-12-08T09:20:06Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -424,7 +424,7 @@
         "ID_MASTER_BUS"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-11-26T23:58:49Z",
+      "last_snapshot_utc": "2026-12-08T09:19:13Z",
       "all_tabs": [
         "\u26a1 SYMBIOSIS_HUD",
         "SYMBIOSIS_BUS",
@@ -1061,7 +1061,7 @@
         "LifeOS Feed Hub"
       ],
       "schema_ref": "schemas/lifeos_feed_hub_schema.json",
-      "last_snapshot_utc": "2026-12-08T09:00:54Z",
+      "last_snapshot_utc": "2026-12-08T09:19:13Z",
       "all_tabs": [
         "SIGNAL_BUS",
         "MODULE_REGISTRY",
@@ -2626,7 +2626,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_DAILYCHECKIN_AUDIT"
+        "LOOKER_RAW_DAILYCHECKIN_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "all_tabs": [
         "Form Responses 2",
@@ -2640,15 +2641,17 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_DAILYCHECKIN_AUDIT"
+        "LOOKER_RAW_DAILYCHECKIN_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 12,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "tab_count": 13,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "snapshot_file": "schemas/live_snapshots/ID_RAW_DAILY_CHECKIN.json",
       "linked_form_id": "1wJV0-OBFUHnCQVK9M3-nKh1EX_eLh842HAkMcU9b77U",
       "linked_form_url": "https://docs.google.com/forms/d/1wJV0-OBFUHnCQVK9M3-nKh1EX_eLh842HAkMcU9b77U/viewform",
       "linked_form_edit_url": "https://docs.google.com/forms/d/1wJV0-OBFUHnCQVK9M3-nKh1EX_eLh842HAkMcU9b77U/edit",
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_PILLAR_3": {
       "title": "\ud83d\udc9e Pillar_3_Relationships",
@@ -2810,7 +2813,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_INTAKE_AUDIT"
+        "LOOKER_RAW_INTAKE_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "all_tabs": [
         "Form Responses 1",
@@ -2822,12 +2826,14 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_INTAKE_AUDIT"
+        "LOOKER_RAW_INTAKE_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "snapshot_file": "schemas/live_snapshots/ID_RAW_INTAKE.json",
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_RAW_EVENTLOG": {
       "title": "RAW_DATA_EventLog",
@@ -2849,7 +2855,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_EVENTLOG_AUDIT"
+        "LOOKER_RAW_EVENTLOG_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "all_tabs": [
         "Form Responses 1",
@@ -2861,12 +2868,14 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_EVENTLOG_AUDIT"
+        "LOOKER_RAW_EVENTLOG_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "snapshot_file": "schemas/live_snapshots/ID_RAW_EVENTLOG.json",
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_MASTER_CONTACTS_SYNC": {
       "title": "\ud83d\udcf1 Master_Contacts_Sync",
@@ -3147,7 +3156,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_QUESTS_AUDIT"
+        "LOOKER_RAW_QUESTS_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "all_tabs": [
         "Form Responses 1",
@@ -3159,12 +3169,14 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_QUESTS_AUDIT"
+        "LOOKER_RAW_QUESTS_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "snapshot_file": "schemas/live_snapshots/ID_RAW_QUESTS.json",
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_RAW_ANNUAL_REVIEW": {
       "title": "RAW_DATA_AnnualReview",
@@ -3185,7 +3197,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_ANNUALREVIEW_AUDIT"
+        "LOOKER_RAW_ANNUALREVIEW_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "all_tabs": [
         "Form Responses 1",
@@ -3197,12 +3210,14 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_ANNUALREVIEW_AUDIT"
+        "LOOKER_RAW_ANNUALREVIEW_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "snapshot_file": "schemas/live_snapshots/ID_RAW_ANNUAL_REVIEW.json",
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_PILLAR_4": {
       "title": "\ud83d\udee0\ufe0f Pillar_4_Skills_Mission",
@@ -3324,7 +3339,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_CAREERREVIEW_AUDIT"
+        "LOOKER_RAW_CAREERREVIEW_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "all_tabs": [
         "Form Responses 1",
@@ -3336,12 +3352,14 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_CAREERREVIEW_AUDIT"
+        "LOOKER_RAW_CAREERREVIEW_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "snapshot_file": "schemas/live_snapshots/ID_RAW_CAREER_REVIEW.json",
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_PILLAR_2": {
       "title": "\ud83d\udcb0 Pillar_2_Wealth",
@@ -3427,14 +3445,15 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_FINANCIALREVIEW_AUDIT"
+        "LOOKER_RAW_FINANCIALREVIEW_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "search_aliases": [
         "RAW_DATA_FinancialReview",
         "Financial Review Raw"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "all_tabs": [
         "Form Responses 1",
         "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
@@ -3445,9 +3464,10 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_FINANCIALREVIEW_AUDIT"
+        "LOOKER_RAW_FINANCIALREVIEW_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
+      "tab_count": 11,
       "linked_forms": [
         {
           "name": "Life OS - Financial Review Form",
@@ -3455,7 +3475,8 @@
         }
       ],
       "universal_brick_compliant": false,
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_PILLAR_0": {
       "title": "\ud83c\udf11 Pillar_0_Shadow_Self",
@@ -3618,14 +3639,15 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_SHADOWJOURNAL_AUDIT"
+        "LOOKER_RAW_SHADOWJOURNAL_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "search_aliases": [
         "RAW_DATA_ShadowJournal",
         "Shadow Journal Raw"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "all_tabs": [
         "Form Responses 1",
         "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
@@ -3636,9 +3658,10 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_SHADOWJOURNAL_AUDIT"
+        "LOOKER_RAW_SHADOWJOURNAL_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
+      "tab_count": 11,
       "linked_forms": [
         {
           "name": "Life OS - Shadow Journal Form",
@@ -3646,7 +3669,8 @@
         }
       ],
       "universal_brick_compliant": false,
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_PILLAR_6": {
       "title": "\ud83d\udd2e Pillar_6_Esoteric_Self",
@@ -3718,7 +3742,8 @@
         "\ud83d\udcd0 RUBRIC_GENERATOR",
         "\ud83c\udf33 SKILL_TREE",
         "\ud83d\udcd6 LEXICON",
-        "CALCULATIONS"
+        "CALCULATIONS",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "search_aliases": [
         "RAW_DATA_TravelBucketList",
@@ -3726,7 +3751,7 @@
         "Travel Bucket List"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "all_tabs": [
         "Form Responses 1",
         "DASHBOARD",
@@ -3742,11 +3767,13 @@
         "\ud83d\udcd0 RUBRIC_GENERATOR",
         "\ud83c\udf33 SKILL_TREE",
         "\ud83d\udcd6 LEXICON",
-        "CALCULATIONS"
+        "CALCULATIONS",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 15,
+      "tab_count": 16,
       "universal_brick_compliant": false,
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_RAW_BUCKET_LIST_AUDIT": {
       "title": "RAW_DATA_BucketListAudit",
@@ -3765,7 +3792,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_BUCKETLISTAUDIT_AUDIT"
+        "LOOKER_RAW_BUCKETLISTAUDIT_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "search_aliases": [
         "RAW_DATA_BucketListAudit",
@@ -3773,7 +3801,7 @@
         "Bucket List Audit"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "all_tabs": [
         "Form Responses 1",
         "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
@@ -3784,9 +3812,10 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_BUCKETLISTAUDIT_AUDIT"
+        "LOOKER_RAW_BUCKETLISTAUDIT_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
+      "tab_count": 11,
       "linked_forms": [
         {
           "name": "Bucket List",
@@ -3794,7 +3823,8 @@
         }
       ],
       "universal_brick_compliant": false,
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_ACHIEVEMENTS": {
       "title": "\ud83c\udfc5 Achievements_Engine_Brick",
@@ -3980,14 +4010,15 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_LOVELANGUAGE_AUDIT"
+        "LOOKER_RAW_LOVELANGUAGE_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "search_aliases": [
         "RAW_DATA_LoveLanguage",
         "Love Language (Responses)"
       ],
       "schema_ref": null,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
       "all_tabs": [
         "Form Responses 1",
         "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
@@ -3998,16 +4029,18 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_LOVELANGUAGE_AUDIT"
+        "LOOKER_RAW_LOVELANGUAGE_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
+      "tab_count": 11,
       "linked_forms": [
         {
           "name": "Love Language",
           "form_id": "1SGPej8nYQNR9sYL2bSPW-66CfpmqwRZZ2m0JR3kKCcE"
         }
       ],
-      "law_9_compliant": true
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_EQ": {
       "title": "\ud83e\udde0 Emotional_Intelligence_Brick",
@@ -4145,7 +4178,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_101_TRAVELER_AUDIT"
+        "LOOKER_RAW_101_TRAVELER_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "linked_forms": [
         {
@@ -4168,11 +4202,13 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_101_TRAVELER_AUDIT"
+        "LOOKER_RAW_101_TRAVELER_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 14,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
-      "law_9_compliant": true
+      "tab_count": 15,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_RAW_REGRET_AUDIT": {
       "title": "RAW_DATA_RegretAudit",
@@ -4194,7 +4230,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_REGRETAUDIT_AUDIT"
+        "LOOKER_RAW_REGRETAUDIT_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "linked_forms": [
         {
@@ -4216,11 +4253,13 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_REGRETAUDIT_AUDIT"
+        "LOOKER_RAW_REGRETAUDIT_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 13,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
-      "law_9_compliant": true
+      "tab_count": 14,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_RAW_SENSE_OF_TOUCH": {
       "title": "RAW_DATA_SenseOfTouch",
@@ -4242,7 +4281,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_SENSEOFTOUCH_AUDIT"
+        "LOOKER_RAW_SENSEOFTOUCH_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "linked_forms": [
         {
@@ -4261,11 +4301,13 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_SENSEOFTOUCH_AUDIT"
+        "LOOKER_RAW_SENSEOFTOUCH_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 10,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
-      "law_9_compliant": true
+      "tab_count": 11,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_RAW_FEAR_INSECURITIES": {
       "title": "RAW_DATA_FearInsecurities",
@@ -4287,7 +4329,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_FEARINSECURITIES_AUDIT"
+        "LOOKER_RAW_FEARINSECURITIES_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "linked_forms": [
         {
@@ -4307,11 +4350,13 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_FEARINSECURITIES_AUDIT"
+        "LOOKER_RAW_FEARINSECURITIES_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 11,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
-      "law_9_compliant": true
+      "tab_count": 12,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_SOVEREIGNTY_DESIRE": {
       "title": "\u2696\ufe0f Sovereignty_Desire_Brick",
@@ -4439,7 +4484,8 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_PASTREFLECTIONS_AUDIT"
+        "LOOKER_RAW_PASTREFLECTIONS_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
       "linked_forms": [
         {
@@ -4463,11 +4509,13 @@
         "CONTEXT_IN",
         "MODULE_META",
         "SIGNALS_OUT",
-        "LOOKER_RAW_PASTREFLECTIONS_AUDIT"
+        "LOOKER_RAW_PASTREFLECTIONS_AUDIT",
+        "\u2696\ufe0f SCORING_ENGINE"
       ],
-      "tab_count": 15,
-      "last_snapshot_utc": "2026-12-08T08:49:47Z",
-      "law_9_compliant": true
+      "tab_count": 16,
+      "last_snapshot_utc": "2026-12-08T09:20:06Z",
+      "law_9_compliant": true,
+      "schema_version": "3.2.0"
     },
     "ID_NUMEROLOGY": {
       "spreadsheet_id": "1wpZFBrMwMyOvIfp2K9TQ8UrhOCmlRcE8m4BwgrpiN_8",

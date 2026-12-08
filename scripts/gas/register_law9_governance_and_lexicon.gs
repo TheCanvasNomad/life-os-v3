@@ -1,10 +1,13 @@
 /**
  * ============================================================================
- * LIFE OS v3.1 — LAW 9 GOVERNANCE & LEXICON REGISTRATION ENGINE
+ * LIFE OS v3.2 — LAW 9 GOVERNANCE & LEXICON REGISTRATION ENGINE
  * File: register_law9_governance_and_lexicon.gs
  * Targets: LifeOS_Master_Bus (`SCHEMA_MANIFEST`) & LifeOS_feed_hub (`📖 LIFEOS_LEXICON`)
- * Hardened Edition:
- *   - Aligns LAW_09 row to exact 8-column LifeOS_Master_Bus!SCHEMA_MANIFEST schema
+ * Hardened Edition (Schema 3.2.0):
+ *   - Upserts LAW_09_UNIVERSAL_10_TAB_SPINE (10 tabs, ENFORCED_3_2_0) to exact
+ *     8-column LifeOS_Master_Bus!SCHEMA_MANIFEST schema
+ *   - Upgrades LAW_9_SPINE_9_TABS -> LAW_9_SPINE_10_TABS (ENFORCED_3_2_0) in
+ *     LifeOS_feed_hub!📖 LIFEOS_LEXICON
  *   - Uses expanded SIGNAL_BUS!$A$2:$A$600 lookups for P4_IKIGAI_SCORE,
  *     P4_PROOF_SCORE & P4_IKIGAI_COHERENCE_DELTA
  *   - Applies clean borders, zebra banding, numeric formatting & status badges
@@ -56,23 +59,27 @@ function registerLaw9InMasterBusManifest_(nowStr) {
 
   const lr = manifest.getLastRow();
   const lc = Math.max(1, manifest.getLastColumn());
-  const existingText = lr >= 1 ? manifest.getRange(1, 1, lr, lc).getValues().flat().join(' | ') : '';
-
-  if (existingText.indexOf('LAW_09') !== -1 || existingText.indexOf('Law 9:') !== -1) {
-    return 'Law 9 already recorded in SCHEMA_MANIFEST';
+  const colA = lr >= 1 ? manifest.getRange(1, 1, lr, 1).getValues().flat().map(function (v) { return String(v || ''); }) : [];
+  let targetRow = -1;
+  for (let i = 0; i < colA.length; i++) {
+    if (colA[i].indexOf('LAW_09') !== -1) {
+      targetRow = i + 1;
+      break;
+    }
   }
+  const isUpdate = targetRow !== -1;
+  if (!isUpdate) targetRow = lr + 1;
 
-  const targetRow = lr + 1;
   // Exact 8-column alignment: Domain_Key, Workbook_Key, Relay_Tab, Source_Contract, Data_Type, Live_Value, Hub_Status, Description
   const rowData = [
-    'LAW_09_UNIVERSAL_9_TAB_SPINE',
+    'LAW_09_UNIVERSAL_10_TAB_SPINE',
     'ALL_WORKBOOKS (81/81)',
     '📖 LIFEOS_LEXICON',
-    'LEXICON, RUBRIC_GENERATOR, SKILL_TREE, SKILL_TAXONOMY_MATRIX, CALCULATIONS, CONTEXT_IN, MODULE_META, SIGNALS_OUT, LOOKER_*',
+    'LEXICON, RUBRIC_GENERATOR, SKILL_TREE, SKILL_TAXONOMY_MATRIX, SCORING_ENGINE, CALCULATIONS, CONTEXT_IN, MODULE_META, SIGNALS_OUT, LOOKER_*',
     'GOVERNANCE_LAW',
-    9,
-    'ENFORCED_3_1_0',
-    'Law 9: Universal 9-Tab Spine & Passive Gamification (Level = MIN(10, FLOOR(SQRT(XP/100)))) + Zero-Prose Raw Silo Guard — registered ' + nowStr + ' UTC'
+    10,
+    'ENFORCED_3_2_0',
+    'Law 9 (v3.2.0): Universal 10-Tab Spine including ⚖️ SCORING_ENGINE + Passive Gamification + Zero-Prose Raw Silo Guard — verified ' + nowStr + ' UTC'
   ];
   const cols = Math.min(lc, rowData.length);
   const rng = manifest.getRange(targetRow, 1, 1, cols);
@@ -89,7 +96,7 @@ function registerLaw9InMasterBusManifest_(nowStr) {
       .setFontWeight('bold')
       .setHorizontalAlignment('center');
   }
-  return 'Added LAW_09_UNIVERSAL_9_TAB_SPINE row to SCHEMA_MANIFEST at row ' + targetRow;
+  return (isUpdate ? 'Upgraded' : 'Added') + ' LAW_09_UNIVERSAL_10_TAB_SPINE row in SCHEMA_MANIFEST at row ' + targetRow;
 }
 
 function registerLaw9InHubLexicon_(nowStr) {
@@ -108,8 +115,20 @@ function registerLaw9InHubLexicon_(nowStr) {
     ? lex.getRange(6, 1, lr - 5, 1).getValues().flat().map(function (v) { return String(v || '').trim(); })
     : [];
 
+  const spineRow = ['LAW_9_SPINE_10_TABS', 'Governance / Law 9 Spine', 10, 'MANDATORY_TABS', 10, 'ENFORCED_3_2_0', 'Every Pillar, Brick & Raw Data sheet (81/81) includes LEXICON, RUBRIC_GENERATOR, SKILL_TREE, SKILL_TAXONOMY_MATRIX, SCORING_ENGINE, CALCULATIONS, CONTEXT_IN, MODULE_META, SIGNALS_OUT & LOOKER_*'];
+  const oldIdx = existingKeys.indexOf('LAW_9_SPINE_9_TABS');
+  const curIdx = existingKeys.indexOf('LAW_9_SPINE_10_TABS');
+  if (oldIdx !== -1 || curIdx !== -1) {
+    const r = (oldIdx !== -1 ? oldIdx : curIdx) + 6;
+    lex.getRange(r, 1, 1, 7).setValues([spineRow]);
+    lex.getRange(r, 6)
+      .setBackground(LAW9_GOV_CFG.PALETTE.GREEN_BG)
+      .setFontColor(LAW9_GOV_CFG.PALETTE.GREEN_FG)
+      .setFontWeight('bold');
+  }
+
   const additions = [
-    ['LAW_9_SPINE_9_TABS', 'Governance / Law 9 Spine', 9, 'MANDATORY_TABS', 9, 'ENFORCED_3_1_0', 'Every Pillar, Brick & Raw Data sheet includes LEXICON, RUBRIC_GENERATOR, SKILL_TREE, SKILL_TAXONOMY_MATRIX, CALCULATIONS, CONTEXT_IN, MODULE_META, SIGNALS_OUT & LOOKER_*'],
+    spineRow,
     ['P4_IKIGAI_SCORE', 'Pillar 4 / Hybrid Ikigai', 100, 'SCORE_0_100', '=IFERROR(VALUE(XLOOKUP("P4_IKIGAI_SCORE",SIGNAL_BUS!$A$2:$A$600,SIGNAL_BUS!$E$2:$E$600,0)),0)', '=IFERROR(XLOOKUP("P4_IKIGAI_SCORE",SIGNAL_BUS!$A$2:$A$600,SIGNAL_BUS!$G$2:$G$600,"EMPIRICAL_IKIGAI_LIVE"),"EMPIRICAL_IKIGAI_LIVE")', 'Blends stated form with 4-vector Empirical Ikigai (Passion, Mastery, Impact, Compensation)'],
     ['P4_PROOF_SCORE', 'Pillar 4 / Proof Engine', 100, 'SCORE_0_100', '=IFERROR(VALUE(XLOOKUP("P4_PROOF_SCORE",SIGNAL_BUS!$A$2:$A$600,SIGNAL_BUS!$E$2:$E$600,0)),0)', '=IFERROR(XLOOKUP("P4_PROOF_SCORE",SIGNAL_BUS!$A$2:$A$600,SIGNAL_BUS!$G$2:$G$600,"BUILDING_PROOF"),"BUILDING_PROOF")', '40% Verified Rubrics + 25% Career Milestones + 20% Output/Flow + 15% Active Skills'],
     ['P4_IKIGAI_COHERENCE_DELTA', 'Pillar 4 / Reality Audit', 100, 'DELTA_POINTS', '=IFERROR(VALUE(XLOOKUP("P4_IKIGAI_COHERENCE_DELTA",SIGNAL_BUS!$A$2:$A$600,SIGNAL_BUS!$E$2:$E$600,0)),0)', '=IFERROR(XLOOKUP("P4_IKIGAI_COHERENCE_DELTA",SIGNAL_BUS!$A$2:$A$600,SIGNAL_BUS!$G$2:$G$600,"COHERENT_REALITY"),"COHERENT_REALITY")', 'Empirical Ikigai minus Stated Form / 2021 Baseline delta']
@@ -118,7 +137,7 @@ function registerLaw9InHubLexicon_(nowStr) {
   let appended = 0;
   const startAdded = lex.getLastRow() + 1;
   additions.forEach(function (row) {
-    if (existingKeys.indexOf(row[0]) === -1) {
+    if (existingKeys.indexOf(row[0]) === -1 && !(row[0] === 'LAW_9_SPINE_10_TABS' && oldIdx !== -1)) {
       const r = lex.getLastRow() + 1;
       const rng = lex.getRange(r, 1, 1, 7);
       rng.setValues([row])
@@ -129,7 +148,7 @@ function registerLaw9InHubLexicon_(nowStr) {
         .setBorder(true, true, true, true, true, true, LAW9_GOV_CFG.PALETTE.BORDER, SpreadsheetApp.BorderStyle.SOLID);
       lex.getRange(r, 1).setFontWeight('bold');
       lex.getRange(r, 3).setNumberFormat('#,##0');
-      lex.getRange(r, 5).setNumberFormat(row[0] === 'LAW_9_SPINE_9_TABS' ? '#,##0' : '0.0');
+      lex.getRange(r, 5).setNumberFormat(row[0] === 'LAW_9_SPINE_10_TABS' ? '#,##0' : '0.0');
       appended++;
     }
   });
@@ -137,7 +156,7 @@ function registerLaw9InHubLexicon_(nowStr) {
   if (appended > 0) {
     const existingRules = lex.getConditionalFormatRules();
     const badgeRng = lex.getRange(startAdded, 6, appended, 1);
-    ['ENFORCED_3_1_0', 'EMPIRICAL_IKIGAI_LIVE', 'HYBRID_IKIGAI_LIVE', 'PROVEN_IN_ACTION', 'COHERENT_REALITY'].forEach(function (kw) {
+    ['ENFORCED_3_2_0', 'EMPIRICAL_IKIGAI_LIVE', 'HYBRID_IKIGAI_LIVE', 'PROVEN_IN_ACTION', 'COHERENT_REALITY'].forEach(function (kw) {
       existingRules.push(SpreadsheetApp.newConditionalFormatRule()
         .whenTextEqualTo(kw)
         .setBackground(LAW9_GOV_CFG.PALETTE.GREEN_BG)

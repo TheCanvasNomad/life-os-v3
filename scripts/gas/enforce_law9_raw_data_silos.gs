@@ -1,8 +1,10 @@
 /**
  * ============================================================================
- * LIFE OS v3.1 — LAW 9 UNIVERSAL 9-TAB SPINE ENFORCER (RAW_DATA_* SILOS)
+ * LIFE OS v3.2 — LAW 9 UNIVERSAL 10-TAB SPINE ENFORCER (RAW_DATA_* SILOS)
  * File: enforce_law9_raw_data_silos.gs
- * Hardened Edition:
+ * Hardened Edition (Schema 3.2.0):
+ *   - Provisions ⚖️ SCORING_ENGINE (10th spine tab) with 3 weighted zero-prose
+ *     components summing to 100.0%, live =NOW() timestamp & conditional badges
  *   - Fixed nested '=' syntax bug via buildSubmissionCountExpr_() (expression
  *     without leading '=' so MIN/IF formulas parse cleanly with zero #ERROR!)
  *   - Law 8 compliant: zero merged cells (uses OVERFLOW_CELL banners)
@@ -21,7 +23,7 @@ const LAW9_RAW_CFG = {
   CURSOR_PROP_KEY: 'LAW9_RAW_SILO_CURSOR',
   BATCH_SIZE: 8,
   MAX_AUTO_RUNTIME_MS: 270000,
-  SCHEMA_VERSION: '3.1.0',
+  SCHEMA_VERSION: '3.2.0',
   LAW9_RESERVED_TABS: [
     '📖 LEXICON',
     '📖 P4_LEXICON',
@@ -29,6 +31,7 @@ const LAW9_RAW_CFG = {
     '🌳 SKILL_TREE',
     'SKILL_TREE',
     '🧬 SKILL_TAXONOMY_MATRIX',
+    '⚖️ SCORING_ENGINE',
     'CALCULATIONS',
     'CONTEXT_IN',
     'MODULE_META',
@@ -87,6 +90,7 @@ function enforceLaw9RawSilosBatch() {
       actions.push(ensureRawSiloSkillTree_(ss, siloName, code));
       actions.push(ensureRawSiloLexicon_(ss, siloName, code, formTabName));
       actions.push(ensureRawSiloCalculations_(ss, siloName, code, formTabName));
+      actions.push(ensureRawSiloScoringEngine_(ss, siloName, code));
       actions.push(ensureRawSiloContextIn_(ss));
       actions.push(ensureRawSiloModuleMeta_(ss, siloName, code, formTabName));
       actions.push(ensureRawSiloSignalsOut_(ss, siloName, code, busSheet));
@@ -591,6 +595,144 @@ function ensureRawSiloCalculations_(ss, siloName, code, formTabName) {
   return 'Ensured CALCULATIONS Law 9 block';
 }
 
+function ensureRawSiloScoringEngine_(ss, siloName, code) {
+  const tabName = '⚖️ SCORING_ENGINE';
+  let sh = ss.getSheetByName(tabName);
+  if (sh && sh.getLastRow() >= 8) return tabName + ' already present';
+  if (!sh) sh = ss.insertSheet(tabName);
+
+  const stRef = ss.getSheetByName('SKILL_TREE') ? 'SKILL_TREE' : '\'🌳 SKILL_TREE\'';
+  const rubRef = '\'📐 RUBRIC_GENERATOR\'';
+
+  // Law 8 compliant unmerged executive banner across A1:I1
+  sh.getRange('A1:I1')
+    .setBackground(LAW9_RAW_CFG.PALETTE.HEADER_BG)
+    .setFontColor(LAW9_RAW_CFG.PALETTE.HEADER_FG)
+    .setFontWeight('bold')
+    .setFontSize(12)
+    .setWrapStrategy(SpreadsheetApp.WrapStrategy.OVERFLOW);
+  sh.getRange('A1').setValue('⚖️ ' + siloName + ' — ZERO-PROSE SCORING ENGINE (LAW 9 v3.2.0)');
+
+  sh.getRange('A2:I2').setValues([[
+    'Composite_Score_0_100',
+    'Total_Weight_Check',
+    'Target_Mastery_Gate',
+    'Scoring_Grade_Status',
+    'Total_Skill_XP',
+    'Silo_Proof_Score',
+    'Submission_Count',
+    'Schema_Version',
+    'Last_Calculated_UTC'
+  ]]).setBackground(LAW9_RAW_CFG.PALETTE.SUBHEADER_BG)
+    .setFontColor(LAW9_RAW_CFG.PALETTE.SUBHEADER_FG)
+    .setFontWeight('bold');
+
+  sh.getRange('A3:I3').setValues([[
+    '=IFERROR(ROUND(SUM(F6:F20),1),0)',
+    '=IFERROR(ROUND(SUM(C6:C20),2),1)',
+    0.9,
+    '=IF(A3>=85,"OPTIMAL_SCORE",IF(A3>=55,"PROGRESSING","BUILDING"))',
+    '=IFERROR(SUM(' + stRef + '!D2:D10),0)',
+    '=IFERROR(ROUND((' + rubRef + '!$D$3*0.7)+(MIN(100,AVERAGE(' + stRef + '!C2:C10)*25)*0.3),1),0)',
+    '=IFERROR(CALCULATIONS!B4,0)',
+    LAW9_RAW_CFG.SCHEMA_VERSION,
+    '=NOW()'
+  ]]).setBackground(LAW9_RAW_CFG.PALETTE.KPI_BG).setFontWeight('bold');
+  sh.getRange('A3').setNumberFormat('0.0');
+  sh.getRange('B3:C3').setNumberFormat('0.0%');
+  sh.getRange('E3').setNumberFormat('#,##0');
+  sh.getRange('F3').setNumberFormat('0.0');
+  sh.getRange('G3').setNumberFormat('#,##0');
+  sh.getRange('I3').setNumberFormat('yyyy-mm-dd hh:mm:ss');
+
+  sh.getRange('A5:I5').setValues([[
+    'Component_ID',
+    'Component_Name',
+    'Weight_Pct',
+    'Raw_Input_Score',
+    'Normalized_0_100',
+    'Weighted_Points',
+    'Target_Gate_0_100',
+    'Component_Status',
+    'Scoring_Formula_Spec'
+  ]]).setBackground(LAW9_RAW_CFG.PALETTE.HEADER_BG)
+    .setFontColor(LAW9_RAW_CFG.PALETTE.HEADER_FG)
+    .setFontWeight('bold');
+  sh.setFrozenRows(5);
+
+  const rows = [
+    [
+      code + '_CMP_01',
+      'Zero-Prose Submission Volume Index',
+      0.40,
+      '=IFERROR(MIN(100,CALCULATIONS!B4*10),0)',
+      '=MIN(100,MAX(0,IFERROR(VALUE(D6),0)))',
+      '=ROUND(C6*E6,1)',
+      90,
+      '=IF(E6>=G6,"GATE_MET",IF(E6>=50,"PROGRESSING","BELOW_TARGET"))',
+      'Non-blank submission count scaled 0–100 (zero raw prose read)'
+    ],
+    [
+      code + '_CMP_02',
+      'Verified Rubric Proof Rate',
+      0.35,
+      '=' + rubRef + '!$D$3',
+      '=MIN(100,MAX(0,IFERROR(VALUE(D7),0)))',
+      '=ROUND(C7*E7,1)',
+      90,
+      '=IF(E7>=G7,"GATE_MET",IF(E7>=50,"PROGRESSING","BELOW_TARGET"))',
+      'Share of verified silo continuity criteria in RUBRIC_GENERATOR'
+    ],
+    [
+      code + '_CMP_03',
+      'Passive Skill Tree Mastery Index',
+      0.25,
+      '=IFERROR(ROUND(MIN(100,AVERAGE(' + stRef + '!C2:C10)*25),1),0)',
+      '=MIN(100,MAX(0,IFERROR(VALUE(D8),0)))',
+      '=ROUND(C8*E8,1)',
+      90,
+      '=IF(E8>=G8,"GATE_MET",IF(E8>=50,"PROGRESSING","BELOW_TARGET"))',
+      'Average passive skill level scaled to 0–100'
+    ]
+  ];
+
+  sh.getRange(6, 1, rows.length, 9).setValues(rows)
+    .setBorder(true, true, true, true, true, true, LAW9_RAW_CFG.PALETTE.BORDER, SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange(6, 3, rows.length, 1).setNumberFormat('0.0%');
+  sh.getRange(6, 4, rows.length, 4).setNumberFormat('0.0');
+
+  const rules = sh.getConditionalFormatRules();
+  const statusRanges = [sh.getRange('D3'), sh.getRange('H6:H8')];
+  ['OPTIMAL_SCORE', 'GATE_MET'].forEach(function (kw) {
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo(kw)
+      .setBackground(LAW9_RAW_CFG.PALETTE.GREEN_BG)
+      .setFontColor(LAW9_RAW_CFG.PALETTE.GREEN_FG)
+      .setBold(true)
+      .setRanges(statusRanges)
+      .build());
+  });
+  rules.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo('PROGRESSING')
+    .setBackground(LAW9_RAW_CFG.PALETTE.AMBER_BG)
+    .setFontColor(LAW9_RAW_CFG.PALETTE.AMBER_FG)
+    .setBold(true)
+    .setRanges(statusRanges)
+    .build());
+  ['BUILDING', 'BELOW_TARGET'].forEach(function (kw) {
+    rules.push(SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo(kw)
+      .setBackground(LAW9_RAW_CFG.PALETTE.RED_BG)
+      .setFontColor(LAW9_RAW_CFG.PALETTE.RED_FG)
+      .setBold(true)
+      .setRanges(statusRanges)
+      .build());
+  });
+  sh.setConditionalFormatRules(rules);
+
+  return 'Provisioned ' + tabName + ' (Schema ' + LAW9_RAW_CFG.SCHEMA_VERSION + ')';
+}
+
 function ensureRawSiloContextIn_(ss) {
   let ctx = ss.getSheetByName('CONTEXT_IN');
   if (!ctx) {
@@ -619,8 +761,8 @@ function ensureRawSiloModuleMeta_(ss, siloName, code, formTabName) {
       ['Silo_Name', siloName, 'Layer 1 Raw Data Silo'],
       ['Registry_Key', 'ID_' + code, 'Raw data silo identifier'],
       ['Form_Intake_Tab', formTabName || 'Write-Only Intake', 'Untouched form-linked tab'],
-      ['Schema_Version', LAW9_RAW_CFG.SCHEMA_VERSION + ' (Laws 1–9 Universal 9-Tab Spine)', 'Law 9 compliant'],
-      ['Law_9_Compliance', 'COMPLIANT (9-Tab Zero-Prose Spine)', 'Verified by Law 9 Raw Silo Enforcer'],
+      ['Schema_Version', LAW9_RAW_CFG.SCHEMA_VERSION + ' (Laws 1–9 Universal 10-Tab Spine)', 'Law 9 compliant'],
+      ['Law_9_Compliance', 'COMPLIANT (10-Tab Zero-Prose Spine)', 'Verified by Law 9 Raw Silo Enforcer'],
       ['Privacy_Contract', 'ZERO_RAW_PROSE_EXPORT', 'Strict zero raw text or PII exported'],
       ['Last_Synced', nowStr, 'Updated by Law 9 Raw Silo Enforcer']
     ]);
@@ -631,12 +773,15 @@ function ensureRawSiloModuleMeta_(ss, siloName, code, formTabName) {
   const keys = lr >= 2 ? meta.getRange(2, 1, lr - 1, 1).getValues().flat().map(function (v) { return String(v || '').trim(); }) : [];
   const idxVer = keys.indexOf('Schema_Version');
   if (idxVer !== -1) {
-    meta.getRange(idxVer + 2, 2).setValue(LAW9_RAW_CFG.SCHEMA_VERSION + ' (Laws 1–9 Universal 9-Tab Spine)');
+    meta.getRange(idxVer + 2, 2).setValue(LAW9_RAW_CFG.SCHEMA_VERSION + ' (Laws 1–9 Universal 10-Tab Spine)');
   } else {
-    meta.getRange(meta.getLastRow() + 1, 1, 1, 3).setValues([['Schema_Version', LAW9_RAW_CFG.SCHEMA_VERSION + ' (Laws 1–9 Universal 9-Tab Spine)', 'Law 9 compliant']]);
+    meta.getRange(meta.getLastRow() + 1, 1, 1, 3).setValues([['Schema_Version', LAW9_RAW_CFG.SCHEMA_VERSION + ' (Laws 1–9 Universal 10-Tab Spine)', 'Law 9 compliant']]);
   }
-  if (keys.indexOf('Law_9_Compliance') === -1) {
-    meta.getRange(meta.getLastRow() + 1, 1, 1, 3).setValues([['Law_9_Compliance', 'COMPLIANT (9-Tab Zero-Prose Spine)', 'Verified by Law 9 Raw Silo Enforcer']]);
+  const idxComp = keys.indexOf('Law_9_Compliance');
+  if (idxComp !== -1) {
+    meta.getRange(idxComp + 2, 2).setValue('COMPLIANT (10-Tab Zero-Prose Spine)');
+  } else {
+    meta.getRange(meta.getLastRow() + 1, 1, 1, 3).setValues([['Law_9_Compliance', 'COMPLIANT (10-Tab Zero-Prose Spine)', 'Verified by Law 9 Raw Silo Enforcer']]);
   }
   return 'Upgraded MODULE_META to Schema ' + LAW9_RAW_CFG.SCHEMA_VERSION;
 }
@@ -748,7 +893,7 @@ function ensureRawSiloLookerAudit_(ss, siloName, code, formTabName) {
 }
 
 function styleRawSiloLaw9Tabs_(ss) {
-  const tabs = ['📖 LEXICON', '📐 RUBRIC_GENERATOR', '🌳 SKILL_TREE', '🧬 SKILL_TAXONOMY_MATRIX'];
+  const tabs = ['📖 LEXICON', '📐 RUBRIC_GENERATOR', '🌳 SKILL_TREE', '🧬 SKILL_TAXONOMY_MATRIX', '⚖️ SCORING_ENGINE'];
   tabs.forEach(function (name) {
     const sh = ss.getSheetByName(name);
     if (!sh) return;
