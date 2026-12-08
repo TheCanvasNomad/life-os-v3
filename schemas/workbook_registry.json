@@ -2739,7 +2739,10 @@
         "IMPORTS",
         "MODULE_META",
         "CONTEXT_IN",
-        "SIGNALS_OUT"
+        "SIGNALS_OUT",
+        "🧬 SKILL_TAXONOMY_MATRIX",
+        "📐 RUBRIC_GENERATOR",
+        "📖 P4_LEXICON"
       ],
       "all_tabs": [
         "DASHBOARD",
@@ -2754,10 +2757,13 @@
         "MODULE_META",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "LOOKER_SKILLS_&_FLOW"
+        "LOOKER_SKILLS_&_FLOW",
+        "🧬 SKILL_TAXONOMY_MATRIX",
+        "📐 RUBRIC_GENERATOR",
+        "📖 P4_LEXICON"
       ],
-      "tab_count": 15,
-      "last_snapshot_utc": "2026-11-25T07:27:02Z",
+      "tab_count": 16,
+      "last_snapshot_utc": "2026-12-08T08:04:03Z",
       "snapshot_file": "schemas/live_snapshots/ID_PILLAR_4.json",
       "looker_tabs": [
         "LOOKER_SKILLS_&_FLOW"
