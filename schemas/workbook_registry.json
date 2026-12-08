@@ -900,7 +900,7 @@
         "LOOKER_SYSTEM_TELEMETRY",
         "PUBLIC_DATA"
       ],
-      "tab_count": 13,
+      "tab_count": 14,
       "temporal_bridge": {
         "calendar_name": "Life OS",
         "calendar_id_cell": "RULES_ENGINE!B121",
@@ -929,7 +929,8 @@
         "LOOKER_PILLARS_&_MASLOW",
         "LOOKER_SYSTEM_TELEMETRY",
         "PUBLIC_DATA",
-        "LOGGED_EVENT_IDS"
+        "LOGGED_EVENT_IDS",
+        "⚙️ ANTIGRAVITY_RUN_LOG"
       ],
       "module_count": 40,
       "signal_count": 230,
