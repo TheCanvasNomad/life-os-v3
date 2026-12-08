@@ -2753,7 +2753,7 @@
         "SIGNALS_OUT",
         "LOOKER_SKILLS_&_FLOW"
       ],
-      "tab_count": 13,
+      "tab_count": 15,
       "last_snapshot_utc": "2026-11-25T07:27:02Z",
       "snapshot_file": "schemas/live_snapshots/ID_PILLAR_4.json",
       "looker_tabs": [
@@ -2785,7 +2785,24 @@
       ],
       "career_reflections_tab": "CAREER_REFLECTIONS_LOG",
       "career_reflections_gid": 1370152687,
-      "last_audited_utc": "2026-11-28T02:05:00Z"
+      "last_audited_utc": "2026-11-28T02:05:00Z",
+      "tabs": [
+        "DASHBOARD",
+        "SKILL_TREE",
+        "FLOW_LOG",
+        "DATABASE",
+        "LEGACY_IKIGAI_BASELINE",
+        "CAREER_REFLECTIONS_LOG",
+        "CALCULATIONS",
+        "P4_CONFIG",
+        "IMPORTS",
+        "MODULE_META",
+        "CONTEXT_IN",
+        "SIGNALS_OUT",
+        "LOOKER_SKILLS_&_FLOW",
+        "🧬 SKILL_TAXONOMY_MATRIX",
+        "📐 RUBRIC_GENERATOR"
+      ]
     },
     "ID_RAW_CAREER_REVIEW": {
       "title": "RAW_DATA_CareerReview",
