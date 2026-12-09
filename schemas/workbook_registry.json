@@ -262,10 +262,10 @@
       ],
       "looker_tab": "LOOKER_ZODIAC",
       "primary_tab": "\u2648 ZODIAC_HUD",
-      "last_audited_utc": "2026-11-27T01:26:15Z",
+      "last_audited_utc": "2026-12-09T04:29:36Z",
       "law_9_compliant": true,
-      "schema_version": "3.6.0",
-      "law_9_mode": "10SKILL_AE_LH_RADAR_WAVE_5TAB_SYMBIOSIS"
+      "schema_version": "3.6.1",
+      "law_9_mode": "10SKILL_HD64_AE_LH_RADAR_WAVE_5TAB_SYMBIOSIS"
     },
     "ID_GRIT": {
       "title": "LifeOS :: Brick :: Grit_Assessment",
