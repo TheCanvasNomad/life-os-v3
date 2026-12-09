@@ -222,7 +222,7 @@
         "Zodiac"
       ],
       "schema_ref": "schemas/zodiac_brick_schema.json",
-      "last_snapshot_utc": "2026-12-08T23:45:38Z",
+      "last_snapshot_utc": "2026-12-09T03:55:03Z",
       "all_tabs": [
         "\u2648 ZODIAC_HUD",
         "TRANSIT_RADAR",
@@ -264,8 +264,8 @@
       "primary_tab": "\u2648 ZODIAC_HUD",
       "last_audited_utc": "2026-11-27T01:26:15Z",
       "law_9_compliant": true,
-      "schema_version": "3.4.0",
-      "law_9_mode": "3_REGIME_SKY_WAVE_5TAB_SYMBIOSIS"
+      "schema_version": "3.4.1",
+      "law_9_mode": "7COMP_TRANSIT_RADAR_SKY_WAVE_5TAB_SYMBIOSIS"
     },
     "ID_GRIT": {
       "title": "LifeOS :: Brick :: Grit_Assessment",
