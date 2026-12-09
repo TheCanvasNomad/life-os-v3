@@ -262,10 +262,10 @@
       ],
       "looker_tab": "LOOKER_ZODIAC",
       "primary_tab": "\u2648 ZODIAC_HUD",
-      "last_audited_utc": "2026-12-09T04:59:42Z",
+      "last_audited_utc": "2026-12-09T05:06:31Z",
       "law_9_compliant": true,
-      "schema_version": "3.7.0",
-      "law_9_mode": "FULL_HUD_5TAB_OPS_PSYCH_HD64_AE_LH_RADAR_WAVE"
+      "schema_version": "3.7.1",
+      "law_9_mode": "RUBRIC_GOV_SYMBIOSIS_FULL_HUD_5TAB"
     },
     "ID_GRIT": {
       "title": "LifeOS :: Brick :: Grit_Assessment",
@@ -5246,7 +5246,8 @@
         "\ud83c\udfc6 XP_ABSORPTION",
         "\ud83c\udf00 XP_144_LADDER",
         "\ud83d\udce4 SIGNALS_OUT",
-        "LAW_9_5TAB_SPEC"
+        "LAW_9_5TAB_SPEC",
+        "\u2648 ZODIAC_OS_SYMBIOSIS"
       ],
       "all_tabs": [
         "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
@@ -5259,17 +5260,18 @@
         "\ud83d\udce1 HUB_SIGNAL_INGEST",
         "\ud83e\udde9 MODULE_META",
         "\ud83d\udce4 SIGNALS_OUT",
-        "LAW_9_5TAB_SPEC"
+        "LAW_9_5TAB_SPEC",
+        "\u2648 ZODIAC_OS_SYMBIOSIS"
       ],
-      "tab_count": 10,
+      "tab_count": 14,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "last_snapshot_utc": "2026-12-09T04:17:21Z",
-      "last_audited_utc": "2026-12-06T01:12:00Z",
+      "last_snapshot_utc": "2026-12-09T05:06:31Z",
+      "last_audited_utc": "2026-12-09T05:06:31Z",
       "search_aliases": [
         "\ud83c\udf9b\ufe0f LifeOS_Rubric_Governor"
       ],
-      "schema_version": "3.5.0"
+      "schema_version": "3.7.1"
     },
     "ID_CRYPTO_BRICK": {
       "title": "\ud83e\ude99 Crypto_Portfolio_Brick",
