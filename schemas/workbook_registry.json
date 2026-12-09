@@ -192,10 +192,11 @@
         "HD_BLUEPRINT"
       ],
       "tab_color_coded": true,
-      "last_audited_utc": "2026-11-27T02:50:59Z",
+      "last_audited_utc": "2026-12-09T05:17:22Z",
       "name": "Human Design OS",
       "law_9_compliant": true,
-      "schema_version": "3.2.0"
+      "schema_version": "3.7.0",
+      "law_9_mode": "10SKILL_HD_BLUEPRINT_SKY_WAVE_RUBRIC_GOV"
     },
     "ID_ZODIAC": {
       "title": "LifeOS :: Brick :: Zodiac_OS",
