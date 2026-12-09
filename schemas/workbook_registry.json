@@ -5245,7 +5245,8 @@
         "\u26a1 RULES_&_SYNERGY_ENGINE",
         "\ud83c\udfc6 XP_ABSORPTION",
         "\ud83c\udf00 XP_144_LADDER",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "LAW_9_5TAB_SPEC"
       ],
       "all_tabs": [
         "\ud83c\udf9b\ufe0f RUBRIC_COMMAND_HUD",
@@ -5257,16 +5258,18 @@
         "\ud83c\udf00 XP_144_LADDER",
         "\ud83d\udce1 HUB_SIGNAL_INGEST",
         "\ud83e\udde9 MODULE_META",
-        "\ud83d\udce4 SIGNALS_OUT"
+        "\ud83d\udce4 SIGNALS_OUT",
+        "LAW_9_5TAB_SPEC"
       ],
       "tab_count": 10,
       "tab_color_coded": true,
       "universal_brick_compliant": true,
-      "last_snapshot_utc": "2026-12-08T20:34:45Z",
+      "last_snapshot_utc": "2026-12-09T04:17:21Z",
       "last_audited_utc": "2026-12-06T01:12:00Z",
       "search_aliases": [
         "\ud83c\udf9b\ufe0f LifeOS_Rubric_Governor"
-      ]
+      ],
+      "schema_version": "3.5.0"
     },
     "ID_CRYPTO_BRICK": {
       "title": "\ud83e\ude99 Crypto_Portfolio_Brick",
