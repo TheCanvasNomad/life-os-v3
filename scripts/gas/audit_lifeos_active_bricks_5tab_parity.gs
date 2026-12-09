@@ -192,6 +192,30 @@ function lookupKpiByHeader_(sh, headerPatterns, fallbackCell) {
   return null;
 }
 
+function sumColumnByRow1Header_(sh, headerPattern) {
+  if (!sh) return null;
+  const lr = sh.getLastRow();
+  const lc = Math.max(1, sh.getLastColumn());
+  if (lr < 2) return null;
+  const r1 = sh.getRange(1, 1, 1, lc).getDisplayValues()[0];
+  for (let c = 0; c < r1.length; c++) {
+    if (headerPattern.test(String(r1[c] || '').trim())) {
+      const colVals = sh.getRange(2, c + 1, lr - 1, 1).getValues();
+      let sum = 0;
+      let found = false;
+      for (let r = 0; r < colVals.length; r++) {
+        const num = parseKpiNumber_(colVals[r][0]);
+        if (num !== null) {
+          sum += num;
+          found = true;
+        }
+      }
+      return found ? Math.round(sum * 100) / 100 : null;
+    }
+  }
+  return null;
+}
+
 function inspectSingleBrick5TabParity_(ss, fallbackName) {
   const actualName = ss.getName() || fallbackName;
   const taxSh = ss.getSheetByName('🧬 SKILL_TAXONOMY_MATRIX');
@@ -241,21 +265,25 @@ function inspectSingleBrick5TabParity_(ss, fallbackName) {
     }
   });
 
-  // Header-aware KPI resolution supports v3.2.0, v3.3.0, v3.3.1, and v3.4.1 seamlessly
-  const taxXp = lookupKpiByHeader_(taxSh, [/^Grand_Total_Passive_XP$/i, /Total_Passive_XP|Total.*Skill.*XP/i], 'F3');
-  const treeXp = lookupKpiByHeader_(treeSh, [/^Total_.*XP$/i, /Skill_XP/i], 'D3');
+  // Supports BOTH v3.3+/v3.4+ Executive KPI Strips (Row 2->3) AND v3.2.0 Universal Spine tables (Row 1 headers)
+  const taxXp = lookupKpiByHeader_(taxSh, [/^Grand_Total_Passive_XP$/i, /^Total_Passive_XP$/i], null) !== null
+    ? lookupKpiByHeader_(taxSh, [/^Grand_Total_Passive_XP$/i, /^Total_Passive_XP$/i], null)
+    : sumColumnByRow1Header_(taxSh, /^Total_Passive_XP$/i);
+  const treeXp = lookupKpiByHeader_(treeSh, [/^Total_.*XP$/i, /Skill_XP/i], null) !== null
+    ? lookupKpiByHeader_(treeSh, [/^Total_.*XP$/i, /Skill_XP/i], null)
+    : sumColumnByRow1Header_(treeSh, /^(Current_XP|Total_XP)$/i);
   const engXp = lookupKpiByHeader_(engSh, [/^Local_Skill_XP$/i, /Skill_XP|Total.*XP/i], 'E3');
-  const lexXp = lookupKpiByHeader_(lexSh, [/^Total_.*XP$/i, /Skill_XP/i], 'B3');
-  const rubXp = lookupKpiByHeader_(rubSh, [/Skill_XP$/i], 'I3');
+  const lexXp = lookupKpiByHeader_(lexSh, [/^Total_.*XP$/i, /^Total_Skill_Points$/i, /Skill_XP/i], 'B3');
+  const rubXp = lookupKpiByHeader_(rubSh, [/Skill_XP_Total$/i, /Skill_XP$/i], 'H3');
 
   const xpValues = [taxXp, treeXp, engXp, lexXp, rubXp].filter(function (v) { return v !== null && !isNaN(v); });
   const minXp = xpValues.length ? Math.min.apply(null, xpValues) : 0;
   const maxXp = xpValues.length ? Math.max.apply(null, xpValues) : 0;
   const xpSpread = Math.abs(maxXp - minXp);
-  const xpParityOk = (missingTabs.length === 0 && xpValues.length >= 2 && xpSpread < 0.05);
+  const xpParityOk = (missingTabs.length === 0 && xpValues.length >= 4 && xpSpread < 0.05);
 
   const engProof = lookupKpiByHeader_(engSh, [/^Local_Proof_Score$/i, /Proof_Score/i], 'F3');
-  const treeProof = lookupKpiByHeader_(treeSh, [/Proof_Score/i], 'F3');
+  const treeProof = lookupKpiByHeader_(treeSh, [/Proof_Score/i], null);
   const lexProof = lookupKpiByHeader_(lexSh, [/Proof_Score/i], 'D3');
   const proofVals = [engProof, treeProof, lexProof].filter(function (v) { return v !== null && !isNaN(v); });
   const proofSpread = proofVals.length >= 2
@@ -266,6 +294,9 @@ function inspectSingleBrick5TabParity_(ss, fallbackName) {
   const schemaVer = engSh
     ? String(lookupSchemaVersion_(engSh) || '3.2.0')
     : 'UNKNOWN';
+  const layoutTier = (treeProof !== null && lookupKpiByHeader_(taxSh, [/^Grand_Total_Passive_XP$/i], null) !== null)
+    ? 'V33_PLUS_EXECUTIVE_5TAB'
+    : 'V32_UNIVERSAL_SPINE';
 
   const healthStatus = (missingTabs.length > 0)
     ? 'INCOMPLETE_5_TABS'
@@ -278,6 +309,7 @@ function inspectSingleBrick5TabParity_(ss, fallbackName) {
   return {
     brick: actualName,
     schemaVersion: schemaVer,
+    layoutTier: layoutTier,
     healthStatus: healthStatus,
     cellsScanned: cellsScanned,
     missingTabs: missingTabs,
@@ -322,14 +354,15 @@ function logBrick5TabAuditToHub_(hubSs, report) {
     if (!sh) {
       sh = hubSs.insertSheet(BRICK_5TAB_AUDIT_CFG.RUN_LOG_TAB);
       sh.getRange(1, 1, 1, 8).setValues([[
-        'Run_ID', 'Logged_At_UTC', 'Batch_Range', 'Brick_Name', 'Status', 'Duration_Ms', 'Summary', 'Error_Message'
+        'Run_ID', 'Logged_At_UTC', 'Step', 'Target_Label', 'Function_Name', 'Status', 'Duration_Ms', 'Summary'
       ]]).setFontWeight('bold').setBackground('#16213E').setFontColor('#FFFFFF');
       sh.setFrozenRows(1);
     }
 
     const rows = [];
     report.results.forEach(function (r) {
-      const summary = 'Schema=' + r.schemaVersion +
+      const summary = 'Range=' + report.processedRange +
+        ' | Schema=' + r.schemaVersion +
         ' | XP_Spread=' + r.xpParity.spread.toFixed(1) +
         ' | Proof_Spread=' + r.proofParity.spread.toFixed(1) +
         ' | Formula_Errors=' + r.formulaErrorCount +
@@ -337,23 +370,23 @@ function logBrick5TabAuditToHub_(hubSs, report) {
       rows.push([
         report.runId,
         report.timestampUtc,
-        report.processedRange,
+        'LAW9_5TAB_BRICK_AUDIT',
         r.brick,
+        'auditActiveBricks5TabBatch',
         r.healthStatus,
         r.durationMs || 0,
-        summary,
-        ''
+        summary
       ]);
     });
     report.errors.forEach(function (e) {
       rows.push([
         report.runId,
         report.timestampUtc,
-        report.processedRange,
+        'LAW9_5TAB_BRICK_AUDIT',
         e.brick,
+        'auditActiveBricks5TabBatch',
         e.healthStatus,
         e.durationMs || 0,
-        '',
         e.errorMessage
       ]);
     });
