@@ -5454,6 +5454,51 @@
       "privacy_boundary": "STRICT_ZERO_PII",
       "law_9_compliant": true,
       "schema_version": "3.2.0"
+    },
+    "ID_SOUL_ANATOMY": {
+      "title": "LifeOS :: Brick :: SOUL_ANATOMY_BRICK",
+      "name": "Soul Anatomy Brick",
+      "spreadsheet_id": "1VyAQau6JOFXR3-_QYazx5ygD_gwylSBG1xALVAb5Vtk",
+      "drive_url": "https://docs.google.com/spreadsheets/d/1VyAQau6JOFXR3-_QYazx5ygD_gwylSBG1xALVAb5Vtk/edit",
+      "status": "ACTIVE",
+      "layer": "brick",
+      "domain": "Pillar 6 Esoteric Self & Pillar 0 Shadow Self / Soul Anatomy State Machine",
+      "primary_tab": "\ud83d\udd2e SOUL_GLYPH_MAP",
+      "live_tabs": [
+        "\ud83d\udd2e SOUL_GLYPH_MAP",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\u2696\ufe0f SCORING_ENGINE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "CONTEXT_IN",
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83d\udccb MODULE_META"
+      ],
+      "all_tabs": [
+        "\ud83d\udd2e SOUL_GLYPH_MAP",
+        "\ud83e\uddec SKILL_TAXONOMY_MATRIX",
+        "\ud83d\udcd0 RUBRIC_GENERATOR",
+        "\ud83c\udf33 SKILL_TREE",
+        "\u2696\ufe0f SCORING_ENGINE",
+        "\ud83d\udcd6 LEXICON",
+        "CALCULATIONS",
+        "CONTEXT_IN",
+        "\ud83d\udce4 SIGNALS_OUT",
+        "\ud83d\udccb MODULE_META"
+      ],
+      "tab_count": 10,
+      "search_aliases": [
+        "SOUL_ANATOMY_BRICK",
+        "Soul Anatomy",
+        "Esoteric Constitution",
+        "Alma Espiritual"
+      ],
+      "last_audited_utc": "2026-12-15T05:15:07Z",
+      "law_9_compliant": true,
+      "schema_version": "3.7.6",
+      "law_9_mode": "10STRATA_SOUL_ANATOMY_GLYPH_WAVE_SYMBIOSIS"
     }
   },
   "unmapped_discovered": [
