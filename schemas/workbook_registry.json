@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-15T15:57:35Z",
+  "last_updated_utc": "2026-12-15T19:00:07Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -5510,9 +5510,10 @@
       "layer": "brick",
       "domain": "Pillar 4 / 5 / 0 Biographical Dossier (Strict Zero-PII Export)",
       "privacy_boundary": "STRICT_ZERO_PII",
-      "schema_version": "3.7.6",
-      "last_audited_utc": "2026-12-15T15:57:35Z",
+      "schema_version": "3.7.7",
+      "last_audited_utc": "2026-12-15T19:00:07Z",
       "live_tabs": [
+        "\ud83e\udeaa PROFILE_OVERVIEW",
         "Personal & Biographical Details",
         "Academic & Professional Background",
         "Financial Information",
@@ -5524,12 +5525,14 @@
         "SIGNALS_OUT",
         "BIO_CORE_META"
       ],
-      "tab_count": 24,
+      "tab_count": 25,
       "search_aliases": [
         "Chris Jack Profile",
         "BIO_CORE_DOSSIER",
         "Biographical Dossier"
-      ]
+      ],
+      "primary_tab": "\ud83e\udeaa PROFILE_OVERVIEW",
+      "beautified_tabs_count": 23
     }
   },
   "unmapped_discovered": [
