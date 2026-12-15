@@ -66,9 +66,9 @@
         }
       ],
       "law_9_compliant": true,
-      "schema_version": "3.7.5",
-      "last_audited_utc": "2026-12-15T04:41:33Z",
-      "law_9_mode": "10SKILL_20GATE_8CMP_WAVE_CALC_MBTI_SYMBIOSIS"
+      "schema_version": "3.7.6",
+      "last_audited_utc": "2026-12-15T04:50:12Z",
+      "law_9_mode": "10SKILL_20GATE_8CMP_WAVE_DUAL_OVERVIEW_MBTI"
     },
     "ID_PQ": {
       "title": "LifeOS :: Brick :: PQ_Saboteur_Brick",
