@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-08T23:19:09Z",
+  "last_updated_utc": "2026-12-15T15:57:35Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4203,7 +4203,9 @@
         "LOOKER_CHARACTER_HUD"
       ],
       "law_9_compliant": true,
-      "schema_version": "3.2.0"
+      "schema_version": "3.2.0",
+      "last_audited_utc": "2026-12-15T15:57:35Z",
+      "bio_core_dossier_synced": true
     },
     "ID_RAW_101_TRAVELER": {
       "title": "LifeOS :: Raw_Data :: 101_Traveler",
@@ -5499,6 +5501,35 @@
       "law_9_compliant": true,
       "schema_version": "3.7.6",
       "law_9_mode": "10STRATA_SOUL_ANATOMY_GLYPH_WAVE_SYMBIOSIS"
+    },
+    "ID_BIO_CORE_PROFILE": {
+      "title": "Chris Jack Profile",
+      "spreadsheet_id": "1xriAo9FIjTSUOWQVfhLKkFZapqL1OsuVX4PNUv2yv3k",
+      "drive_url": "https://docs.google.com/spreadsheets/d/1xriAo9FIjTSUOWQVfhLKkFZapqL1OsuVX4PNUv2yv3k/edit",
+      "status": "ACTIVE",
+      "layer": "brick",
+      "domain": "Pillar 4 / 5 / 0 Biographical Dossier (Strict Zero-PII Export)",
+      "privacy_boundary": "STRICT_ZERO_PII",
+      "schema_version": "3.7.6",
+      "last_audited_utc": "2026-12-15T15:57:35Z",
+      "live_tabs": [
+        "Personal & Biographical Details",
+        "Academic & Professional Background",
+        "Financial Information",
+        "Strategic Path & Guardrails",
+        "Life Goals & Aspirations",
+        "The Canvas Nomad (Content Details)",
+        "CONTEXT_IN",
+        "CALCULATIONS",
+        "SIGNALS_OUT",
+        "BIO_CORE_META"
+      ],
+      "tab_count": 24,
+      "search_aliases": [
+        "Chris Jack Profile",
+        "BIO_CORE_DOSSIER",
+        "Biographical Dossier"
+      ]
     }
   },
   "unmapped_discovered": [
