@@ -243,7 +243,7 @@ function upgradeChaldeanSandboxNonDestructive_(numSs) {
     const sumFormula = '=IF(TRIM(A' + r + '&"")="","",IF(ISNUMBER(A' + r + '),A' + r + ',LET(v_s,REGEXREPLACE(UPPER(TRIM(REGEXREPLACE(A' + r + '&"","(?i)^sample:\\s*",""))),"[^A-Z]",""),IF(LEN(v_s)=0,"",SUM(ARRAYFORMULA(IFERROR(XLOOKUP(MID(v_s,SEQUENCE(LEN(v_s)),1),$A$5:$A$30,$B$5:$B$30,0),0)))))))';
     const rootFormula = '=IF(NOT(ISNUMBER(B' + r + ')),"",IF(OR(B' + r + '=11,B' + r + '=22,B' + r + '=33),B' + r + ',MOD(B' + r + '-1,9)+1))';
     const digit18Formula = '=IF(NOT(ISNUMBER(B' + r + ')),"",MOD(B' + r + '-1,8)+1)';
-    const meaningFormula = '=IF(NOT(ISNUMBER(D' + r + ')),"",IFERROR(XLOOKUP(D' + r + ',$C$5:$C$12,$E$5:$E$12&" — "&$F$5:$F$12,""),""))';
+    const meaningFormula = '=IF(NOT(ISNUMBER(D' + r + ')),"",IFERROR(XLOOKUP(D' + r + ',$C$5:$C$12,$E$5:$E$12,"")&" — "&XLOOKUP(D' + r + ',$C$5:$C$12,$F$5:$F$12,""),""))';
     const resonanceFormula = '=IF(NOT(ISNUMBER(C' + r + ')),"",IF(OR(C' + r + '=1,C' + r + '=6,C' + r + '=8),"★ DIRECT CONSTRUCT (1/6/8)",IF(OR(C' + r + '=7,C' + r + '=9),"HARMONIC SEEKER/SAGE (7/9)",IF(OR(C' + r + '=11,C' + r + '=22,C' + r + '=33),"MASTER VIBRATION","CATALYTIC / NEUTRAL"))))';
     scratchRows.push([
       label,
