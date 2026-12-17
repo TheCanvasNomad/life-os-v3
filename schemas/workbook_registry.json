@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "system": "LifeOS-v3",
   "policy": "MANDATORY READ BEFORE CREATING OR MODIFYING ANY GOOGLE SHEET OR APPS SCRIPT PROJECT. Never create duplicate workbooks when a matching registry entry exists.",
-  "last_updated_utc": "2026-12-15T19:00:07Z",
+  "last_updated_utc": "2026-12-17T18:19:37Z",
   "snapshots_dir": "schemas/live_snapshots",
   "workbooks": {
     "ID_MBTI": {
@@ -4604,7 +4604,7 @@
       ],
       "primary_tab": "\ud83d\udd22 NUMEROLOGY_HUD",
       "looker_tab": "LOOKER_NUMEROLOGY",
-      "last_audited_utc": "2026-11-27T03:51:00Z",
+      "last_audited_utc": "2026-12-17T18:19:37Z",
       "all_tabs": [
         "\ud83d\udd22 NUMEROLOGY_HUD",
         "NUMEROLOGY_MATRIX",
@@ -4631,11 +4631,12 @@
       ],
       "last_snapshot_utc": "2026-12-08T20:34:45Z",
       "law_9_compliant": true,
-      "schema_version": "3.2.0",
+      "schema_version": "3.7.7",
       "search_aliases": [
         "\ud83d\udd22 Numerology_OS_Brick"
       ],
-      "title": "LifeOS :: Brick :: Numerology_OS_Brick"
+      "title": "LifeOS :: Brick :: Numerology_OS_Brick",
+      "law_9_mode": "10SKILL_10GATE_7CMP_WAVE_CONSTRUCT_NUMEROLOGY"
     },
     "RAW_RELATIONS_OTHERS": {
       "id": "1Rn-0iDzAwa25T9sHVbPcycPyK2KzghCbQ7gbhnyLeWs",
