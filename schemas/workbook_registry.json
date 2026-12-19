@@ -547,7 +547,8 @@
         "\ud83c\udf33 SKILL_TREE",
         "\ud83d\udcd6 LEXICON",
         "CALCULATIONS",
-        "\u2696\ufe0f SCORING_ENGINE"
+        "\u2696\ufe0f SCORING_ENGINE",
+        "QUESTION_SIGNAL_MAP"
       ],
       "search_aliases": [
         "Enneagram Assessment",
@@ -575,9 +576,10 @@
         "\ud83c\udf33 SKILL_TREE",
         "\ud83d\udcd6 LEXICON",
         "CALCULATIONS",
-        "\u2696\ufe0f SCORING_ENGINE"
+        "\u2696\ufe0f SCORING_ENGINE",
+        "QUESTION_SIGNAL_MAP"
       ],
-      "tab_count": 17,
+      "tab_count": 18,
       "linked_forms": [
         {
           "name": "Enneagram Assessment",
@@ -600,7 +602,9 @@
       "tab_color_coded": true,
       "universal_brick_compliant": true,
       "law_9_compliant": true,
-      "schema_version": "3.2.0"
+      "schema_version": "3.7.7",
+      "last_audited_utc": "2026-12-19T15:59:43Z",
+      "law_9_mode": "50Q_SIGNAL_MAP_MICRO_DELTAS_HUB_IMPORTRANGE"
     },
     "ID_XP_HUB": {
       "title": "XP Leveler",
