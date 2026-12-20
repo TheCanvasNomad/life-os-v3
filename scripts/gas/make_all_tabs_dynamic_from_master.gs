@@ -124,7 +124,7 @@ function wireEntityUnpackTab_(ss, tabName, headers, feedCol) {
   // Output   = [5=eid, 6=name, 7=role, 8=note, 2=belief, 3=engine, 4=echelon, 1=tid, 9=count]
   const formula =
     '=IFERROR(LET(' +
-    'mask,\'02_Master_Chart\'!' + feedCol + '2:' + feedCol + '200<>"",' +
+    'mask,ARRAYFORMULA(\'02_Master_Chart\'!' + feedCol + '2:' + feedCol + '200<>""),' +
     'ids,FILTER(\'02_Master_Chart\'!A2:A200,mask),' +
     'bel,FILTER(\'02_Master_Chart\'!AW2:AW200,mask),' +
     'eng,FILTER(\'02_Master_Chart\'!AX2:AX200,mask),' +
