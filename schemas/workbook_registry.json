@@ -5547,9 +5547,10 @@
       "layer": "brick",
       "domain": "Epistemics / Research Matrix & Power-Filter Forensics (Sibling to Belief_Stance_Tracker)",
       "primary_tab": "01_Dashboard",
-      "tab_count": 36,
+      "tab_count": 37,
       "all_tabs": [
         "01_Dashboard",
+        "00_Missing_Inputs_Report",
         "02_Master_Chart",
         "All_Entities_Index",
         "03_Rank_Attention",
@@ -5620,7 +5621,8 @@
         "Entities_Places",
         "Entities_Things",
         "18_Six_Pillars",
-        "19_Links_And_Lineage"
+        "19_Links_And_Lineage",
+        "00_Missing_Inputs_Report"
       ],
       "search_aliases": [
         "Research_Matrix",
@@ -5632,8 +5634,8 @@
       "universal_brick_compliant": true,
       "law_9_compliant": true,
       "schema_version": "3.7.7",
-      "law_9_mode": "36TAB_100PCT_DYNAMIC_SINGLE_SOURCE_142COL_MASTER_FEED",
-      "last_audited_utc": "2026-12-20T19:24:30Z",
+      "law_9_mode": "37TAB_100PCT_DYNAMIC_SINGLE_SOURCE_142COL_MASTER_FEED",
+      "last_audited_utc": "2026-12-20T19:33:36Z",
       "master_chart_columns": 142
     }
   },
