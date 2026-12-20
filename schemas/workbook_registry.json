@@ -5609,7 +5609,14 @@
         "15_Master_AZ_Index",
         "16_Iceberg_Visual",
         "09_Cross_Links_Queue",
-        "17_Filter_Rubric_Audit"
+        "17_Filter_Rubric_Audit",
+        "04_Sources_Evidence",
+        "05_Actors_Capital",
+        "06_Claims_Tests",
+        "07_Timeline_Events",
+        "Entities_People",
+        "Entities_Places",
+        "Entities_Things"
       ],
       "search_aliases": [
         "Research_Matrix",
@@ -5621,8 +5628,8 @@
       "universal_brick_compliant": true,
       "law_9_compliant": true,
       "schema_version": "3.7.7",
-      "law_9_mode": "34TAB_UNIFIED_108COL_SINGLE_SOURCE_MASTER_FEED_PROOF_GATED",
-      "last_audited_utc": "2026-12-20T08:45:20Z",
+      "law_9_mode": "34TAB_100PCT_DYNAMIC_SINGLE_SOURCE_108COL_MASTER_FEED",
+      "last_audited_utc": "2026-12-20T08:59:29Z",
       "master_chart_columns": 108
     }
   },
