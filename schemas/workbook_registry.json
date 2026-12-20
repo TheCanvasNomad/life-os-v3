@@ -5621,8 +5621,8 @@
       "universal_brick_compliant": true,
       "law_9_compliant": true,
       "schema_version": "3.7.7",
-      "law_9_mode": "34TAB_PHASE2_BLOOM_FILTER_RUBRIC_AUDIT_PYRAMID_ICEBERG_AZ_CHRONO",
-      "last_audited_utc": "2026-12-20T08:32:39Z"
+      "law_9_mode": "34TAB_PROOF_GATED_36_CHECKBOX_RUBRIC_PYRAMID_ICEBERG_AZ_CHRONO",
+      "last_audited_utc": "2026-12-20T08:38:14Z"
     }
   },
   "unmapped_discovered": [
