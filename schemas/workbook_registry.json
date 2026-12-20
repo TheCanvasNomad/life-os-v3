@@ -5547,7 +5547,7 @@
       "layer": "brick",
       "domain": "Epistemics / Research Matrix & Power-Filter Forensics (Sibling to Belief_Stance_Tracker)",
       "primary_tab": "01_Dashboard",
-      "tab_count": 27,
+      "tab_count": 30,
       "all_tabs": [
         "01_Dashboard",
         "02_Master_Chart",
@@ -5567,6 +5567,9 @@
         "08_Lists_Rubric",
         "09_Cross_Links_Queue",
         "10_Feed_Hub_Sync",
+        "11_Pyramid_Visual",
+        "12_Chomsky_Engine",
+        "13_GameTheory_Engine",
         "CALCULATIONS",
         "RUBRIC_GENERATOR",
         "SKILL_TAXONOMY_MATRIX",
@@ -5594,7 +5597,10 @@
         "SCORING_ENGINE",
         "CONTEXT_IN",
         "SIGNALS_OUT",
-        "MODULE_META"
+        "MODULE_META",
+        "11_Pyramid_Visual",
+        "12_Chomsky_Engine",
+        "13_GameTheory_Engine"
       ],
       "search_aliases": [
         "Research_Matrix",
@@ -5606,8 +5612,8 @@
       "universal_brick_compliant": true,
       "law_9_compliant": true,
       "schema_version": "3.7.7",
-      "law_9_mode": "27TAB_5SKILL_5GATE_EPISTEMIC_POWER_FILTER_RESEARCH_MATRIX",
-      "last_audited_utc": "2026-12-20T07:12:35Z"
+      "law_9_mode": "30TAB_DUAL_PYRAMID_CHOMSKY_GAMETHEORY_5SKILL_RESEARCH_MATRIX",
+      "last_audited_utc": "2026-12-20T07:40:17Z"
     }
   },
   "unmapped_discovered": [
